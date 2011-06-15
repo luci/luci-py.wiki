@@ -1,0 +1,207 @@
+#summary Configuration Dimensions Explained.
+
+= Introduction =
+
+This page enumerates the Configuration Dimensions used to request specific machines from a machine provider.
+
+= Details =
+
+We use a dictionary structure with the following section titles for keys, and the list of values in the first column of the table for each keys. The *bold* values are used by default when this dimension isn't specified. Some values are an alias for another one as specified in the 3rd column.
+
+For example, a configuration dimension might look like this:
+{{{
+{
+  'os': 'win-xp',
+  'cpu': 'intel',
+  'browser': 'ie-7',
+  'lang': 'en-US',
+}
+}}}
+
+==os==
+|| *Value* || *Description* || *Alias for* ||
+||win-xp||Windows XP Latest||win-xp-sp3||
+||win-xp-rtm||Windows XP RTM|| ||
+||win-xp-sp2||Windows XP SP2|| ||
+||win-xp-sp3||Windows XP SP3|| ||
+||win-vista||Windows Vista Latest||win-vista-sp2||
+||win-vista-rtm||Windows Vista RTM|| ||
+||win-vista-sp1||Windows Vista SP1|| ||
+||win-vista-sp2||Windows Vista SP2|| ||
+||win-7||Windows 7 Latest||win-7-sp1||
+||win-7-rc||Windows 7 RC|| ||
+||win-7-rtm||Windows 7 RTM|| ||
+||win-7-sp1||Windows 7 SP1|| ||
+||win-7-starter||Windows 7 Starter||win-7-starter-rtm||
+||win-7-starter-rtm||Windows 7 Starter RTM|| ||
+||mac-osx||Mac OSX Latest||mac-osx-leopard||
+||mac-osx-tiger||Mac OSX Tiger Latest||mac-osx-tiger-10.4.11||
+||mac-osx-tiger-10.4||Mac OSX Tiger 10.4.0|| ||
+||mac-osx-tiger-10.4.1||Mac OSX Tiger 10.4.1|| ||
+||mac-osx-tiger-10.4.2||Mac OSX Tiger 10.4.2|| ||
+||mac-osx-tiger-10.4.3||Mac OSX Tiger 10.4.3|| ||
+||mac-osx-tiger-10.4.4||Mac OSX Tiger 10.4.4|| ||
+||mac-osx-tiger-10.4.5||Mac OSX Tiger 10.4.5|| ||
+||mac-osx-tiger-10.4.6||Mac OSX Tiger 10.4.6|| ||
+||mac-osx-tiger-10.4.7||Mac OSX Tiger 10.4.7|| ||
+||mac-osx-tiger-10.4.8||Mac OSX Tiger 10.4.8|| ||
+||mac-osx-tiger-10.4.9||Mac OSX Tiger 10.4.9|| ||
+||mac-osx-tiger-10.4.10||Mac OSX Tiger 10.4.10|| ||
+||mac-osx-tiger-10.4.11||Mac OSX Tiger 10.4.11|| ||
+||mac-osx-leopard||Mac OSX Leopard Latest|| ||
+||mac-osx-leopard-10.5||Mac OSX Leopard 10.5.0|| ||
+||mac-osx-leopard-10.5.1||Mac OSX Leopard 10.5.1|| ||
+||mac-osx-leopard-10.5.2||Mac OSX Leopard 10.5.2|| ||
+||mac-osx-leopard-10.5.3||Mac OSX Leopard 10.5.3|| ||
+||mac-osx-leopard-10.5.4||Mac OSX Leopard 10.5.4|| ||
+||mac-osx-leopard-10.5.5||Mac OSX Leopard 10.5.5|| ||
+||mac-osx-leopard-10.5.6||Mac OSX Leopard 10.5.6|| ||
+||mac-osx-leopard-10.5.7||Mac OSX Leopard 10.5.7|| ||
+||mac-osx-leopard-10.5.8||Mac OSX Leopard 10.5.8|| ||
+||mac-osx-snowleopard-10.6.0||Mac OSX Snow Leopard 10.6.0|| ||
+||linux||Linux Latest||linux-ubuntu||
+||linux-ubuntu||Ubuntu Linux Latest||linux-ubuntu-8.04||
+||linux-ubuntu-6.10||Ubuntu Linux 6.10|| ||
+||linux-ubuntu-7.04||Ubuntu Linux 7.04|| ||
+||linux-ubuntu-8.04||Ubuntu Linux 8.04|| ||
+||linux-ubuntu-9.04||Ubuntu Linux 9.04|| ||
+||linux-ubuntu-ghardy||Goobuntu Hardy|| ||
+||linux-ubuntu-glucid||Goobuntu Lucid|| ||
+||chromeos||Chrome OS||chromeos-official||
+||chromeos-official||Chrome OS - Official|| ||
+||chromeos-release||Chrome OS - Release|| ||
+||chromeos-dogfood||Chrome OS (Dogfood)|| ||
+||android||Android||android-froyo||
+||android-donut||Android Donut|| ||
+||android-eclair||Android Eclair|| ||
+||android-froyo||Android Froyo|| ||
+||android-gingerbread||Android Gingerbread|| ||
+||android-honeycomb||Android Honeycomb|| ||
+||ios-4||iOS 4|| ||
+
+==browser==
+|| *Value* || *Description* || *Alias for* ||
+||ie||Internet Explorer Latest||ie-9||
+||ie-6||Internet Explorer 6|| ||
+||ie-7||Internet Explorer 7|| ||
+||ie-8||Internet Explorer 8|| ||
+||ie-9||Internet Explorer 9|| ||
+||firefox||Firefox Latest||firefox-4.0||
+||firefox-1.5||Firefox 1.5|| ||
+||firefox-2||Firefox 2|| ||
+||firefox-3||Firefox 3|| ||
+||firefox-3.5||Firefox 3.5|| ||
+||firefox-3.6||Firefox 3.6|| ||
+||firefox-4.0||Firefox 4.0|| ||
+||opera||Opera Latest|| ||
+||opera-10||Opera 10|| ||
+||safari||Safari Latest|| ||
+||safari-2||Safari 2|| ||
+||safari-3||Safari 3|| ||
+||safari-4||Safari 4|| ||
+||safari-5||Safari 5|| ||
+||chrome||Chrome Latest||chrome-1.0||
+||chrome-0.4||Chrome 0.4|| ||
+||chrome-1.0||Chrome Stable|| ||
+||chrome-4.0||ChromeOS|| ||
+
+==project==
+|| *Value* || *Description* || *Alias for* ||
+||eggplant||Eggplant|| ||
+||client3d||Client 3D|| ||
+||selenium||Selenium Farm|| ||
+
+==lang==
+|| *Value* || *Description* || *Alias for* ||
+||de-DE||German|| ||
+||en-GB||English (GB)|| ||
+|| *en-US* ||English (US)|| ||
+||es-ES||Spanish|| ||
+||fr-FR||French|| ||
+||it-IT||Italian|| ||
+||ja-JP||Japanese|| ||
+||ko-KR||Korean|| ||
+||zh-Hans-CN||Chinese (Simplified Han)|| ||
+
+==cpu==
+|| *Value* || *Description* || *Alias for* ||
+||intel||Intel||intel-32||
+|| *intel-32* ||Intel 32bit|| ||
+||intel-64||Intel 64bit|| ||
+||ppc||PowerPC||ppc-g5||
+||ppc-g3||PowerPC G3|| ||
+||ppc-g4||PowerPC G4|| ||
+||ppc-g5||PowerPC G5|| ||
+
+==software==
+|| *Value* || *Description* || *Alias for* ||
+||outlook||Outlook Latest||outlook-2010||
+||outlook-2003||Outlook 2003|| ||
+||outlook-2007||Outlook 2007|| ||
+||outlook-2010||Outlook 2010|| ||
+||office||Office Latest||office-2007||
+||office-2010||Office 2010|| ||
+||office-2007||Office 2007|| ||
+||office-2003||Office 2003|| ||
+||vwd||Visual Web Developer Latest||VWD-2010||
+||vwd-2010||Visual Web Developer 2010|| ||
+
+==gpu==
+|| *Value* || *Description* || *Alias for* ||
+||ati-firegl-v5200||ATI FireGL v5200|| ||
+||ati-radeon-hd2400-prosb||ATI Radeon HD2400 ProSB|| ||
+||ati-radeon-hd2600-pro||ATI Radeon HD2600 Pro|| ||
+||ati-radeon-hd3450||ATI Radeon HD3450|| ||
+||ati-radeon-hd3650-sapphire||ATI Radeon HD3650 Sapphire|| ||
+||ati-radeon-hd3850||ATI Radeon HD3850|| ||
+||ati-radeon-hd4850||ATI Radeon HD4850|| ||
+||ati-radeon-x1550||ATI Radeon X1550|| ||
+||ati-radeon-x1650||ATI Radeon X1650|| ||
+||ati-radeon-x200||ATI Radeon X200|| ||
+||nvidia-geforce-6200-le||Nvidia GeForce 6200 LE|| ||
+||nvidia-geforce-6800||Nvidia GeForce 6800|| ||
+||nvidia-geforce-7300-se||Nvidia GeForce 7300 SE|| ||
+||nvidia-geforce-8400-gs||Nvidia GeForce 8400 GS|| ||
+||nvidia-geforce-8500-gt||Nvidia GeForce 8500 GT|| ||
+||nvidia-geforce-8600-gt||Nvidia GeForce 8600 GT|| ||
+||nvidia-geforce-8800-gt||Nvidia GeForce 8800 GT|| ||
+||nvidia-geforce-9600-gt||Nvidia GeForce 9600 GT|| ||
+||nvidia-geforce-gtx-260||Nvidia GeForce GTX 260|| ||
+||nvidia-quadrofx-1100||Nvidia Quadro FX 1100|| ||
+||nvidia-quadrofx-1500||Nvidia Quadro FX 1500|| ||
+||nvidia-quadrofx-570||Nvidia Quadro FX 570|| ||
+
+==virtual==
+|| *Value* || *Description* || *Alias for* ||
+||yes||Yes|| ||
+||no||No|| ||
+
+==model==
+|| *Value* || *Description* || *Alias for* ||
+||imac-g4||iMac G4|| ||
+||imac-intel||iMac Intel|| ||
+||mini-intel-rev-a||Mac Mini (Intel) Rev. A|| ||
+||mini-intel-rev-b||Mac Mini (Intel) Rev. B|| ||
+||mini-intel-rev-c||Mac Mini (Intel) Rev. C|| ||
+||mini-intel-rev-d||Mac Mini (Intel) Rev. D|| ||
+||mac-pro-rev-a||Mac Pro Rev. A|| ||
+||mac-pro-rev-b||Mac Pro Rev. B|| ||
+||mac-pro-rev-c||Mac Pro Rev. C|| ||
+||powermac-g3||PowerMac G3|| ||
+||powermac-g4||PowerMac G4|| ||
+||powermac-g5||PowerMac G5|| ||
+||atom-n270||Atom N270|| ||
+||atom-n450||Atom N450|| ||
+||dream||HTC Dream|| ||
+||sapphire||HTC Sapphire|| ||
+||passion||HTC Passion|| ||
+||sholes||Motorola Sholes|| ||
+||crespo||Samsung Crespo|| ||
+||stingray||Motorola Stingray|| ||
+||iphone-3gs||iPhone 3GS|| ||
+
+==net==
+|| *Value* || *Description* || *Alias for* ||
+||wired||Wired network connection|| ||
+||wifi||WiFi network connection|| ||
+||mobile||Mobile carrier network connection|| ||
