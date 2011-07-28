@@ -1,0 +1,10 @@
+#summary This User Guide described how to use Swarming.
+
+= Introduction =
+
+WORK IN PROGRESS
+
+
+= Details =
+
+http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
