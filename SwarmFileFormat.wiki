@@ -1,15 +1,218 @@
 #summary Swarm File Format
 
 = Introduction =
-
 This page describes the format of a Swarm file containing a message accepted by the Swarm Server and the Local Runner. The Swarm Case flavor of these messages inform the server what needs to be run and on which configurations to run it, whereas the Swarm Run flavor is provided to specify what is to be run on a single configuration by the local runner.
 
 This format is meant to be independent from the modules that can handle it. The only link from this format to the outside world is the fact that it uses a Python syntax, and it also reuses the concept of ConfigurationDimensions. It also currently implies that the data strings are URL to zipped files.
 
 = Details =
-
 == Swarm Message ==
-
 A Swarm file contains a single message, which is a text string that describes a set of actions (commands to run), the set of files needed to execute these actions, and the machine configurations to execute them on. The format for this text string is a subset of the python syntax to create a dictionary, which has all the data members of either a Swarm Case or a Swarm Run object.
 
-The Swarm Case is meant to be sent to the Swarm Server  to one or more configurations. The SwarmRun is sent to a single machine to execute actions on it using the local runner. When the Swarm server receives a SwarmCase request, it creates a SwarmRun request for each machine that it needs to run on.
+The Swarm Case is meant to be sent to the Swarm Server with multiple configurations of machines to execute actions on. The Swarm Run is sent to a single machine to execute actions on it using the local runner. When the Swarm server receives a Swarm Case, it creates a Swarm Run for each machine configuration that it needs to run on.
+
+== Swarm Case Object ==
+Each Swarm Case object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
+
+|| *Name* || *Description* ||
+||`case_name`||A user visible name for this Swarm Case. The name can appear in the Swarm Server console or in log files. Required.||
+||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. Optional.||
+||`env_vars`||A dictionary of string keys to string values representing Environment Variables using the keys for the variable names and the values for the values. Optional.||
+||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
+||`admin`||Any value that evaluates to `True` specifies that the all the actions should be executed with admin privilege. Optional. Defaults to False.||
+||`virgin`||Any value that evaluates to `True` specifies that the actions should be executed on a fresh/virgin machines. Optional. Defaults to False.||
+||`actions`||A list of Action objects that describe the list of actions to execute. See below for a complete description of this object. Optional.||
+||`configurations`||A list of Configuration objects that describe the configurations of the machines where the actions should be executed. See below for a complete description of this object.  Required.||
+||`result_url`||A string containing a URL where the results of the Swarm case are sent with an HTTP POST request if the scheme is `http:`, or as an email body if the scheme is `mailto:` or as a file copy if the scheme is `file:`. The body of the request will contain the stdout and stderr output of the command run for this Swarm case. For the `http:` scheme, CGI parameters will be appended to the URL to specify the exit code of the command or the overall pass/fail of the Swarm case.  Full list of CGI parameters TBD, for now we use:<ul><li>`n = <case_name>` to identify on which Swarm Cases failed/succeeed,</li><li>`s = [true|false]` to quickly identify success/failure,</li><li>`c = <config_name>` to identify on which configuration the actions failed/succeeded,</li><li>`r = <full_result_string>` to identify the output text results of the Swarm case.</li></ul> Optional. Note that these results are always posted back from the local runner to the Swarm server, but won't persist longer than a certain amount of time (TBD: How long should we retain these results?).||
+||`failure_email`||A coma separated list of email addresses where the results are to be emailed for the actions that failed. Optional.||
+||`verbose`||Any value that evaluates to `True` specifies that executing the actions should display verbose logging. Optional. Defaults to False.||
+
+== Actions Object ==
+Each Actions object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
+
+|| *Name* || *Description* ||
+||`action_name`||A user visible name for this Swarm Case. The name can appear in the Swarm Server console or in log files. This name should be unique in the actions list of the Case and Run objects. Required.||
+||`action`||A list of strings used to create a command line that executes the action. This would be similar to what might be typed into a shell to run the command. The list should follow the same rules as the args argument to the [http://docs.python.org/library/subprocess.html subprocess.Popen] function call. Required.||
+||`env_vars`||A dictionary of string keys to string values representing Evironment Variables using the keys for the variable names and the values for the values. Optional.||
+||`decorate_output`||Identifies if the output is to be decorated by the runner so that it follows the standard used by [http://code.google.com/p/googletest googletest]. This attribute is optional and defaults to True. If the attribute's value evaluates to False, no decoration will be added to the stdout of the action. Optional.||
+||`time_out`||A numeric value (float or int) specifying the maximum amount of time the action should run. Use 0 for an infinite timeout. If not specified, a default timeout of 1200 seconds is used (20 minutes). If the action runs for longer than this amount of time it will be aborted. Optional.||
+
+== Configuration Object ==
+Each Configuration object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
+
+|| *Name* || *Description* ||
+||`config_name`||A user visible name for this configuration. The name can appear in the Swarm Server console or in log files.  The name of the configuration must be unique in the configurations list. Required.||
+||`min_instances`||The minimum number of instances of this configuration that should be provisioned as destination machines. Optional. Defaults to 1.||
+||`max_instances`||The maximum number of instances of this configuration that could be provisioned as destination machines. Optional. Defaults to the value set for `min_instances`. CURRENTLY NOT SUPPORTED... TBD...||
+||`dimensions`||A dictionary containing the dimensions of this configuration.  These dimensions are depending on the kind of machine images that are available from the machine provider. Potential values are enumerated on the ConfigurationDimensions page. E.g., `{'os': 'win-7','lang': 'en','browser': 'ie-8','cpu': 'intel-32',}`. Required.||
+||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. If specified, this list augments the list provided in the Swarm case. Optional.||
+||`env_vars`||A dictionary of string keys to string values representing Evironment Variables using the keys for the variable names and the values for the values. Optional.||
+||`actions`||A list of Action objects that describe the list of actions that would be specific to this configuration. The ones listed in the Swarm case will be executed on all configurations. See above for a complete description of the Action object. Optional.||
+
+Although `data` and `actions` are optional in the Swarm Case and Configuration objects, they must be specified in at least once for each configuration. That is, a given configuration must pick up at least one `data` and `action` either from the global attribute or from its own attributes.
+
+The Configuration objects contain `data` and `action` because they could be configuration specific.  For example: a win64 configuration may have different/extra `data` or execute different `actions`. Same thing once we support much different platforms, like Mac and Linux.
+
+== Swarm Run ==
+Each Swarm Run object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
+
+|| *Name* || *Description* ||
+||`run_name`||A user visible name for this Swarm Run. The name can appear in the Swarm Server console or in log files. Required.||
+||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. Optional.||
+||`env_vars`||A dictionary of string keys to string values representing Environment Variables using the keys for the variable names and the values for the values. Optional.||
+||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
+||`actions`||A list of Action objects that describe the list of actions to execute. See above for a complete description of this object. Optional.||
+||`configuration`||A Configuration object that describe this instance executing the actions.  See above for a complete description of this object. The Swarm Run Configuration objects never have data/actions attributes.  Required.||
+||`result_url`||Same thing as the Swarm Case object's `result_url`, except that the `n` CGI parameter contains the `run_name` (as opposed to the `case_name`).||
+||`cleanup`||A string specifying if we should remove the downloaded zip files before running the tests ('zip'), or remove all zips and exploded data after running the commands ('data'), or all the files that end up under the root folder ('root', also, obviously, after running the commands). Optional.||
+
+== Variable Expansion ==
+To properly support test sharding on multiple machine, when the Test Configuration min_instances and/or max_instances fields are set, we must have a way for the test to know on which shard of how many they are running on. So we introduced the following variables that are expanded on all string values of a TestRun using the [http://www.google.com/url?q=http%3A%2F%2Fdocs.python.org%2Flibrary%2Fstdtypes.html%23string-formatting&sa=D&sntz=1&usg=AFrqEzdspEW-LDoKO_7rScHxaifooepFKA Python string formatting] using mapped variable (e.g., %(var_name)s).
+
+|| *Variable name* || *Description* ||
+||`instance_index`||The 0 based index of the instance of this test run.||
+||`num_instances`||The number of instances with the same config as this test run.||
+
+== File Paths ==
+When a Local Runner executes a Swarm Run, it first extracts all the data zip files in the current working directory. The relative path names in the zip files are preserved underneath this root directory. The commands that are constructed from the action attributes will run from the current working directory. All file and path names specified in the action attributes should be relative to this root directory. If an absolute path is provided, it must already exist on the local system where the test is run. Note that all paths will be expanded in case they contain an environment variable, like `%%temp%%` to access the temp folder or things like `'%%programfiles%%\internet explorer\iexplore.exe'`. Note that you must use two `%` symbol because of variables expansion that was explained above, otherwise the single `%` sign would taken for a format directive.
+
+== Samples ==
+This section contains an example Swarm Case and the Swarm Runs created from it. A typical Swarm Case message might look like this:
+{{{
+{
+  'case_name': 'ceee-tests',
+  'data': [
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
+  ],
+  'data': [
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
+  ],
+  'actions': [
+    {
+      'action_name': 'ceee-ie-uinttests',
+      'action':
+        ['src/ceee/testing/run_unittests.py',
+         '--success-file', '%TEMP%/success',
+         '--exe-dir', 'src/chrome/Debug'],
+      'decorate_output': False,
+    },
+    {
+      'action_name': 'ceee-stress-tests',
+      'action':
+        ['src/ceee/testing/automation/stress_tests.py',
+         '--output', 'src/chrome/Debug'],
+    },
+  ],
+  'configurations': [
+    {
+      'config_name': '80% case',
+      'dimensions': {
+        'os': 'win-xp',
+        'lang': 'en',
+        'browser': 'ie-7',
+        'cpu': 'intel-32',
+      },
+    },
+    {
+      'config_name': '20% case',
+      'dimensions': {
+        'os': 'win-7',
+        'lang': 'en',
+        'browser': 'ie-8',
+        'cpu': 'intel-64',
+      },
+    },
+  ],
+  'result_url': 'mailto:god@heaven.com',
+}
+}}}
+This TestCase message will cause the Swarm Server to create two Swarm Runs, one for each configuration. Each of the machine provisioned to the Swarm Server will receive one Swarm Run.
+
+=== Test Run Message 1 ===
+{{{
+{
+  'run_name': 'ceee-tests',
+  'data': [
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
+  ],
+  'actions': [
+    {
+      'action_name': 'ceee-ie-uinttests',
+      'action':
+        ['src/ceee/testing/run_unittests.py',
+         '--success-file', '%TEMP%/success',
+         '--exe-dir', 'src/chrome/Debug'],
+      'decorate_output': False,
+    },
+    {
+      'action_name': 'ceee-stress-tests',
+      'action':
+        ['src/ceee/testing/automation/stress_tests.py',
+         '--output', 'src/chrome/Debug'],
+    },
+  ],
+  'configuration': {
+    'config_name': '80% case',
+    'dimensions': {
+      'os': 'win-xp',
+      'lang': 'en',
+      'browser': 'ie-7',
+      'cpu': 'intel-32',
+    },
+  },
+  'result_url': 'http://test_results.somewhere.com/add_results?id=AD1866',
+}
+}}}
+
+=== Test Run Message 2 ===
+{{{
+{
+  'run_name': 'ceee-tests',
+  'data': [
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
+    'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
+  ],
+  'actions': [
+    {
+      'action_name': 'ceee-ie-uinttests',
+      'action':
+        ['src/ceee/testing/run_unittests.py',
+         '--success-file', '%TEMP%/success',
+         '--exe-dir', 'src/chrome/Debug'],
+      'decorate_output': False,
+    },
+    {
+      'action_name': 'ceee-stress-tests',
+      'action':
+        ['src/ceee/testing/automation/stress_tests.py',
+         '--output', 'src/chrome/Debug'],
+    },
+  ],
+  'configuration': {
+    'config_name': '20% case',
+    'dimensions': {
+      'os': 'win-7',
+      'lang': 'en',
+      'browser': 'ie-8',
+      'cpu': 'intel-64',
+    },
+  },
+  'result_url': 'http://test_results.somewhere.com/add_results?id=AD1966',
+}
+}}}
+
+== Swarm Objects Python classes ==
+
+A python class was written to help generate Swarm files or validate the conversion of text into a test request. You can find this file here: http://code.google.com/p/swarming/source/browse/trunk/src/common/test_request_message.py.
+
+Each project using Swarm may decide to create scripts that will dynamically generate Swarm files based on their needs and could use a class that inherits from an upcoming Swarm Generator which will eventually be found in here too: http://code.google.com/p/swarming/source/browse/trunk/src/common.
+
+Future Improvements
+
+  * We may decide to support other data format transport than just zipped file.
+  * Do we want to allow regex for any of the configuration attributes?
+  * We may add generic modules to generate Swarm files from [http://code.google.com/p/gyp/ GYP] files.
