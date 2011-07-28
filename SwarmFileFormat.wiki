@@ -2,11 +2,14 @@
 
 = Introduction =
 
-This page describes the format of a Swarm file containing a test request messages accepted by the Swarm Server and the Test Runners. The Test Case flavor of these messages inform the server what tests need to be run and on which configurations to run them, whereas the Test Run flavor is provided to specify the tests to be run on a single configuration by the test runner.
+This page describes the format of a Swarm file containing a message accepted by the Swarm Server and the Local Runner. The Swarm Case flavor of these messages inform the server what needs to be run and on which configurations to run it, whereas the Swarm Run flavor is provided to specify what is to be run on a single configuration by the local runner.
 
-This format is meant to be independent from the modules that can handle it. The only link from this format to the outside world is the fact that it uses a Python syntax, and it also reuses the concept of configuration dimensions from Hive. It also implies that the data strings are URL to zipped files that can be uncompressed by 7zip (which is what the virtual machines must use to unzip the data files, though the local test runner can be told which unzipper to use).
-
+This format is meant to be independent from the modules that can handle it. The only link from this format to the outside world is the fact that it uses a Python syntax, and it also reuses the concept of ConfigurationDimensions. It also currently implies that the data strings are URL to zipped files.
 
 = Details =
 
-TBD
+== Swarm Message ==
+
+A Swarm file contains a single message, which is a text string that describes a set of actions (commands to run), the set of files needed to execute these actions, and the machine configurations to execute them on. The format for this text string is a subset of the python syntax to create a dictionary, which has all the data members of either a Swarm Case or a Swarm Run object.
+
+The Swarm Case is meant to be sent to the Swarm Server  to one or more configurations. The SwarmRun is sent to a single machine to execute actions on it using the local runner. When the Swarm server receives a SwarmCase request, it creates a SwarmRun request for each machine that it needs to run on.
