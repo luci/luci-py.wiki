@@ -15,15 +15,15 @@ The Swarm Case is meant to be sent to the Swarm Server with multiple configurati
 Each Swarm Case object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
 
 || *Name* || *Description* ||
-||`case_name`||A user visible name for this Swarm Case. The name can appear in the Swarm Server console or in log files. Required.||
+||`test_case_name`||A user visible name for this Swarm Case. The name can appear in the Swarm Server console or in log files. Required.||
 ||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. Optional.||
 ||`env_vars`||A dictionary of string keys to string values representing Environment Variables using the keys for the variable names and the values for the values. Optional.||
 ||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
 ||`admin`||Any value that evaluates to `True` specifies that the all the actions should be executed with admin privilege. Optional. Defaults to False.||
 ||`virgin`||Any value that evaluates to `True` specifies that the actions should be executed on a fresh/virgin machines. Optional. Defaults to False.||
-||`actions`||A list of Action objects that describe the list of actions to execute. See below for a complete description of this object. Optional.||
+||`tests`||A list of Action objects that describe the list of actions to execute. See below for a complete description of this object. Optional.||
 ||`configurations`||A list of Configuration objects that describe the configurations of the machines where the actions should be executed. See below for a complete description of this object.  Required.||
-||`result_url`||A string containing a URL where the results of the Swarm case are sent with an HTTP POST request if the scheme is `http:`, or as an email body if the scheme is `mailto:` or as a file copy if the scheme is `file:`. The body of the request will contain the stdout and stderr output of the command run for this Swarm case. For the `http:` scheme, CGI parameters will be appended to the URL to specify the exit code of the command or the overall pass/fail of the Swarm case.  Full list of CGI parameters TBD, for now we use:<ul><li>`n = <case_name>` to identify on which Swarm Cases failed/succeeed,</li><li>`s = [true|false]` to quickly identify success/failure,</li><li>`c = <config_name>` to identify on which configuration the actions failed/succeeded,</li><li>`r = <full_result_string>` to identify the output text results of the Swarm case.</li></ul> Optional. Note that these results are always posted back from the local runner to the Swarm server, but won't persist longer than a certain amount of time (TBD: How long should we retain these results?).||
+||`result_url`||A string containing a URL where the results of the Swarm case are sent with an HTTP POST request if the scheme is `http:`, or as an email body if the scheme is `mailto:` or as a file copy if the scheme is `file:`. The body of the request will contain the stdout and stderr output of the command run for this Swarm case. For the `http:` scheme, CGI parameters will be appended to the URL to specify the exit code of the command or the overall pass/fail of the Swarm case.  Full list of CGI parameters TBD, for now we use:<ul><li>`n = <test_case_name>` to identify on which Swarm Cases failed/succeeed,</li><li>`s = [true|false]` to quickly identify success/failure,</li><li>`c = <config_name>` to identify on which configuration the actions failed/succeeded,</li><li>`r = <full_result_string>` to identify the output text results of the Swarm case.</li></ul> Optional. Note that these results are always posted back from the local runner to the Swarm server, but won't persist longer than a certain amount of time (TBD: How long should we retain these results?).||
 ||`failure_email`||A coma separated list of email addresses where the results are to be emailed for the actions that failed. Optional.||
 ||`verbose`||Any value that evaluates to `True` specifies that executing the actions should display verbose logging. Optional. Defaults to False.||
 
@@ -31,7 +31,7 @@ Each Swarm Case object can/must have the following attributes. Whether an attrib
 Each Actions object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
 
 || *Name* || *Description* ||
-||`action_name`||A user visible name for this Swarm Case. The name can appear in the Swarm Server console or in log files. This name should be unique in the actions list of the Case and Run objects. Required.||
+||`test_name`||A user visible name for this Action object. The name can appear in the Swarm Server console or in log files. This name should be unique in the actions list of the Case and Run objects. Required.||
 ||`action`||A list of strings used to create a command line that executes the action. This would be similar to what might be typed into a shell to run the command. The list should follow the same rules as the args argument to the [http://docs.python.org/library/subprocess.html subprocess.Popen] function call. Required.||
 ||`env_vars`||A dictionary of string keys to string values representing Evironment Variables using the keys for the variable names and the values for the values. Optional.||
 ||`decorate_output`||Identifies if the output is to be decorated by the runner so that it follows the standard used by [http://code.google.com/p/googletest googletest]. This attribute is optional and defaults to True. If the attribute's value evaluates to False, no decoration will be added to the stdout of the action. Optional.||
@@ -57,7 +57,7 @@ The Configuration objects contain `data` and `action` because they could be conf
 Each Swarm Run object can/must have the following attributes. Whether an attribute is optional or required is indicated in the description.
 
 || *Name* || *Description* ||
-||`run_name`||A user visible name for this Swarm Run. The name can appear in the Swarm Server console or in log files. Required.||
+||`test_run_name`||A user visible name for this Swarm Run. The name can appear in the Swarm Server console or in log files. Required.||
 ||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. Optional.||
 ||`env_vars`||A dictionary of string keys to string values representing Environment Variables using the keys for the variable names and the values for the values. Optional.||
 ||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
@@ -80,17 +80,15 @@ When a Local Runner executes a Swarm Run, it first extracts all the data zip fil
 This section contains an example Swarm Case and the Swarm Runs created from it. A typical Swarm Case message might look like this:
 {{{
 {
-  'case_name': 'ceee-tests',
+  'test_case_name': 'ceee-tests',
   'data': [
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
-  ],
-  'data': [
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
   ],
-  'actions': [
+  'tests': [
     {
-      'action_name': 'ceee-ie-uinttests',
+      'test_name': 'ceee-ie-uinttests',
       'action':
         ['src/ceee/testing/run_unittests.py',
          '--success-file', '%TEMP%/success',
@@ -98,7 +96,7 @@ This section contains an example Swarm Case and the Swarm Runs created from it. 
       'decorate_output': False,
     },
     {
-      'action_name': 'ceee-stress-tests',
+      'test_name': 'ceee-stress-tests',
       'action':
         ['src/ceee/testing/automation/stress_tests.py',
          '--output', 'src/chrome/Debug'],
@@ -132,15 +130,15 @@ This Swarm Case will cause the Swarm Server to create two Swarm Runs, one for ea
 === Swarm Run Message 1 ===
 {{{
 {
-  'run_name': 'ceee-tests',
+  'test_run_name': 'ceee-tests',
   'data': [
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
   ],
-  'actions': [
+  'tests': [
     {
-      'action_name': 'ceee-ie-uinttests',
+      'test_name': 'ceee-ie-uinttests',
       'action':
         ['src/ceee/testing/run_unittests.py',
          '--success-file', '%TEMP%/success',
@@ -148,7 +146,7 @@ This Swarm Case will cause the Swarm Server to create two Swarm Runs, one for ea
       'decorate_output': False,
     },
     {
-      'action_name': 'ceee-stress-tests',
+      'test_name': 'ceee-stress-tests',
       'action':
         ['src/ceee/testing/automation/stress_tests.py',
          '--output', 'src/chrome/Debug'],
@@ -170,15 +168,15 @@ This Swarm Case will cause the Swarm Server to create two Swarm Runs, one for ea
 === Swarm Run Message 2 ===
 {{{
 {
-  'run_name': 'ceee-tests',
+  'test_run_name': 'ceee-tests',
   'data': [
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-src.zip',
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/chrome-win32.zip',
     'http://build.chromium.org/buildbot/continuous/win/2010-06-07/49076/ceee-win32.zip',
   ],
-  'actions': [
+  'tests': [
     {
-      'action_name': 'ceee-ie-uinttests',
+      'test_name': 'ceee-ie-uinttests',
       'action':
         ['src/ceee/testing/run_unittests.py',
          '--success-file', '%TEMP%/success',
@@ -186,7 +184,7 @@ This Swarm Case will cause the Swarm Server to create two Swarm Runs, one for ea
       'decorate_output': False,
     },
     {
-      'action_name': 'ceee-stress-tests',
+      'test_name': 'ceee-stress-tests',
       'action':
         ['src/ceee/testing/automation/stress_tests.py',
          '--output', 'src/chrome/Debug'],
