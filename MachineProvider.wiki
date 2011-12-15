@@ -1,0 +1,24 @@
+#summary Machine Provider.
+
+= Introduction =
+
+This page describes the machine provider that you can find under [http://code.google.com/p/swarming/source/browse/#svn%2Ftrunk%2Fsrc%2Fsamples%2Fserver samples/server]. This is still just a sample since users can write their own machine provider (though we may decide to promote it to main [replaceable] provider at some point).
+
+= Details =
+
+== Different pieces ==
+The machine provider is broken down in three pieces, the implementation of the machine provider interface that will run from within the [http://code.google.com/p/swarming/source/browse/#svn%2Ftrunk%2Fsrc%2Fserver Swarm server], the machine provider server which takes care of the file I/O, and an xml rpc server to run on the provided machines.
+== Why? ==
+The reason we split the file I/O in another entity is that the Swarm server is written as an AppEngine app that doesn't have direct access to the file system. We could have written the persistence as AppEngine storage, but then we would have needed a UI to modify the content, so we chose the simpler solution to use a JSON string and a separate server to access it.
+== How it works ==
+The machine provider is called directly from the Swarm server. Then it uses HTTP requests to the local host to access the information persisted in the JSON file. So the machine provider server runs on local host and load/save the data in the JSON file based on the query arguments of the HTTP requests, and potentially returns data as a JSON encoded string response.
+== How to use it --
+The constructor of the machine provider can receive a URL for the machine provider server. This URL currently defaults to http://localhost:8001/api (which is what the machine provider server is currently hard coded to).
+
+The machine provider server must be running on the same machine as the Swarm server that it can serve requests sent to the local host. It reads write it's data from a machine_list file in the folder where the script is run for. The machine_list contains an array of machine dictionary. Each machine dictionary contains:
+  * id: a unique identifier for the machine. It must be a non-zero positive integer value.
+  * ip: the IP of the machine.
+  * state: a string with the following values:
+    * DONE: The machine is done and available.
+    * READY: The machine is reserved and ready to use.
+  * dimensions: a dictionary containing the dimensions of the machine, as documented in the ConfigurationDimensions page.
