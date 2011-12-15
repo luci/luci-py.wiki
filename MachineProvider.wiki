@@ -2,7 +2,7 @@
 
 = Introduction =
 
-This page describes the machine provider that you can find under [http://code.google.com/p/swarming/source/browse/#svn%2Ftrunk%2Fsrc%2Fsamples%2Fserver samples/server]. This is still just a sample since users can write their own machine provider (though we may decide to promote it to main [replaceable] provider at some point).
+This page describes the machine provider that you can find under [http://code.google.com/p/swarming/source/browse/#svn%2Ftrunk%2Fsrc%2Fsamples%2Fserver samples/server]. This is still just a sample since users can write their own machine provider (though we may decide to promote it to be the main _replaceable_ provider at some point).
 
 = Details =
 
@@ -11,23 +11,25 @@ The machine provider is broken down in three pieces, the implementation of the m
 == Why? ==
 The reason we split the file I/O in another entity is that the Swarm server is written as an AppEngine app that doesn't have direct access to the file system. We could have written the persistence as AppEngine storage, but then we would have needed a UI to modify the content, so we chose the simpler solution to use a JSON string and a separate server to access it.
 == How it works ==
-The machine provider is called directly from the Swarm server. Then it uses HTTP requests to the local host to access the information persisted in the JSON file. So the machine provider server runs on local host and load/save the data in the JSON file based on the query arguments of the HTTP requests, and potentially returns data as a JSON encoded string response. The machine that are referenced by the JSON file must run the xml rpc server to be usable by the Swarm server.
+The machine provider is called directly from the Swarm server. Then it uses HTTP requests to the local host to access the information persisted in the JSON file. So the machine provider server runs on local host and load/save the data in the JSON file based on the query arguments of the HTTP requests, and potentially returns data as a JSON encoded string response. The machines that are referenced by the JSON file must run the xml rpc server to be usable by the Swarm server.
 == How to use it ==
 === Machine Provider ===
-Simply copy the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server/machine_provider.py machine_provider.py] file under the [http://code.google.com/p/swarming/source/browse/trunk/src/#src%2Fserver swarming/server] folder. Then [re]start the Swarm server.
+Simply copy the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server/machine_provider.py machine_provider.py] file under the [http://code.google.com/p/swarming/source/browse/trunk/src/#src%2Fserver swarming/server] folder. Then re/start the Swarm server.
 
 The constructor of the machine provider can receive a URL for the machine provider server. This URL currently defaults to http://localhost:8001/api (which is what the machine provider server is currently hard coded to).
 === Machine Provider Server ===
-The machine provider server must be running on the same machine as the Swarm server that it can serve requests sent to the local host. It reads write it's data from a machine_list file in the folder where the script is run for.
+The machine provider server must be running on the same machine as the Swarm server, so that it can serve requests sent to the local host. It reads/writes it's data from/to a `machine_list` file in the folder where the script is run from.
 === The machine list file format ===
-The machine_list contains an array of machine dictionary. Each machine dictionary contains:
-  * id: a unique identifier for the machine. It must be a non-zero positive integer value.
-  * ip: the IP of the machine.
-  * state: a string with the following values:
-    * DONE: The machine is done and available.
-    * READY: The machine is reserved and ready to use.
-  * dimensions: a dictionary containing the dimensions of the machine, as documented in the ConfigurationDimensions page.
+The `machine_list` file contains an array of machine dictionaries. Each machine dictionary contains the following fields:
+  * `id`: a unique identifier for the machine. It must be a non-zero positive integer value.
+  * `ip`: the IP of the machine.
+  * `state`: a string with the following values:
+    * `DONE`: The machine is done and available.
+    * `READY`: The machine is reserved and ready to use.
+  * `dimensions`: a dictionary containing the dimensions of the machine, as documented in the ConfigurationDimensions page.
 
 You can update this file while the machine provider server is running since it gets closed after each load/save.
 === The xml rpc server ===
-For the provided machines to be usable by the Swarm server, they must run an xml rpc server which exposes a specific set of methods. These methods are all implemented in the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server/xmlrpc_server.py xmlrpc_server.py] file. So make sure to run this file on boot on all the machines that will be referenced by your machine_list file used by the machine provider server.
+For the provided machines to be usable by the Swarm server, they must run an xml rpc server which exposes a specific set of methods. These methods are all implemented in the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server/xmlrpc_server.py xmlrpc_server.py] file. So make sure to run this file on boot on all the machines that will be referenced by your `machine_list` file used by the machine provider server.
+= Tests = 
+You can read the code within the test files to understand more how to use the machine provider, its server and the xml rpc server.
