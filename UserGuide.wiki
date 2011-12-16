@@ -2,16 +2,153 @@
 
 = Introduction =
 
-WORK IN PROGRESS
-
+The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
 
 = Details =
 
 http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
 
+== 1 Using the server ==
+At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
+
+To run a Swarm server, you can use your own machine provider or take the one from the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server samples/server] folder as described on the MachineProvider page. Then you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/server/start_server.py start_server.py] script to start the server.
+
+You can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file. Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post_test] script to send your Swarm file to the Swarm server.
+
+This way, the Swarm server will ask the machine provider for machines of all the configurations specified in the Swarm file. Then, the data necessary to run the tasks will be downloaded on these machines and the tasks will run. After that, the results will be sent to the result url specified in the Swarm file.
+== 2 Using the remote test runner directly ==
+You can run a single test at a time on a remote machine using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/remote_test_runner.py remote test runner]. This can help you validate that your tests and swarm file are correct.
+
+Again, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file. But this time, the Swarm file would contain a single config and you need to provide the remote machine yourself. Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/remote_test_run.py remote test run] script to send your swarm file to the remote machine.
+
+The data will be downloaded on the remote machine as if it was controlled from the Swarm server, and the task execution results will also be sent to the result url specified in the Swarm file.
+== 3 running directly on the machine ==
+If you need to debug your tasks directly on the machine that runs them, you can still run them in the same environment as Swarm runs them, using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner]. Using the exact same Swarm file as with the remote test runner described above, you can run your tasks locally and debug them as needed.
+= Even more details =
+== Starting the Swarm server ==
+To use the start server script, you need to install the [http://twistedmatrix.com/trac/wiki/Downloads twisted] package for python. Here's what you get if you run with `-h`.
+{{{
+Usage: start_server.py [options]
+
+Options:
+  -h, --help            show this help message and exit
+  -p LOGFILES_PATH, --logfiles_path=LOGFILES_PATH
+                        The absolute path where the logfiles will be saved.
+                        Optional. Defaults to current working folder.
+  -f LOGFILES_BASENAME, --logfiles_basename=LOGFILES_BASENAME
+                        The base for the name of the logfiles. Optional.
+                        Defaults to swarm_logs.
+  -n NUM_LOGFILES, --num_logfiles=NUM_LOGFILES
+                        The number of log files to ring through. Optional.
+                        Defaults to 10.
+  -a APPENGINE_CMDS, --appengine=APPENGINE_CMDS
+                        The command(s) to start the AppEngine launcher. The
+                        --skip_sdk_update_check argument will be added to the
+                        command(s) you specify.
+  -s SWARM_PATH, --swarm=SWARM_PATH
+                        The root path of the Swarm server code.Optional.
+                        Defaults to the current working folder.
+  -o SWARM_SERVER_START_TIMEOUT, --swarm_server_start_timeout=SWARM_SERVER_START_TIMEOUT
+                        How long should we wait (in seconds) for the Swarm
+                        server to start? Optional. Defaults to 60 seconds.
+  -v, --verbose         Set logging level to DEBUG. Optional. Defaults to
+                        ERROR level.
+}}}
+
+So you can specify where you would want to write the log files, how many you want to ring through, as well which base name you would like to use. By default, you will get them called swarm_logs in the current working folder.
+
+Since the Swarm server runs as an AppEngine app, you need to have the [http://code.google.com/appengine/downloads.html AppEngine SDK] installed. Then you can use the `-a` arguments to specify the pieces of the command line to run the development app server. It will run the app you specify.
+== Generating a Swarm file ==
+As described in the file comments:
+{{{
+# The typical usage is to create a derived class that overrides some of the
+# methods like GetTestsArray() (which is like a pure virtual not implemented on
+# the base class) and others like GetDataFilesToZip() and/or
+# GetOtherDataFileUrls() and/or GetOtherLocalDataFiles().
+
+# Then, create a main function that instantiates the derived class and calls
+# Main() on it.
+# 
+# For example:
+
+import sys
+
+import swarm_generator
+
+
+class MySwarm(swarm_generator.SwarmGenerator):
+
+  def GetDataFilesToZip(self):
+    return ['one_file_i_need.py', 'another_file_i_need.dat']
+
+  def GetTestsArray(self):
+    return [
+      {
+        'test_name': 'My Test',
+        'action': [
+          'python',
+          '-u',
+          'one_file_i_need.py',
+          '-i',
+          'another_file_i_need.dat',
+        ],
+      },
+    ]
+
+
+if __name__ == '__main__':
+  my_swarm = MySwarm()
+  sys.exit(my_swarm.Main())
+}}}
+
+You also need to provide a bit more details as command line arguments.
+{{{
+Usage: sg.py [options]
+
+This script simplifies the creation of a test request to run tests on one or
+more configurations. More details on http://goto/swarm.
+
+Options:
+  -h, --help            show this help message and exit
+  -v, --verbose         Set logging level to DEBUG. Optional. Defaults to
+                        ERROR level.
+  -l                    Print the names of the available configs. Takes
+                        precedence over all other options.
+  -r LOCAL_ROOT, --local_root=LOCAL_ROOT
+                        Local root folder (above src) where the files are to
+                        be read from (e.g., d:\src\ceee). Optional, but needed
+                        if there are local files to be read.
+  -s                    Specify that a single config test run should be
+                        created. Optional. Defaults to False for multi-config
+                        test case.
+  -n TEST_NAME, --test_name=TEST_NAME
+                        The name of the test. Also used for zip file base name
+                        and swarm file name. Optional. Defaults to Test.
+  -c CONFIG, --config=CONFIG
+                        Specify a configuration to run the tests on. Can
+                        specify more than once. Optional. Defaults to all if a
+                        multi-config test case is created, and the first
+                        config in the list is chosen for a single-config test
+                        run.
+  -t TARGET, --target=TARGET
+                        Debug|Release target. Optional. Defaults to Debug.
+  -p UNC_BASE_PATH, --unc_base_path=UNC_BASE_PATH
+                        Where to copy the data files.
+  -u HTTP_BASE_URL, --http_base_url=HTTP_BASE_URL
+                        Where to load the data files from.
+  -m FAILURE_EMAIL, --failure_email=FAILURE_EMAIL
+                        The email where to send failed results. Optional.
+  -o RESULT_URL, --result_url=RESULT_URL
+                        Where to post the results of the tests. Optional.
+                        Defaults to http://mad-tests.appspot.com/result.
+  -d DESTINATION_PATH, --destination_path=DESTINATION_PATH
+                        Where to save the swarm file. Optional. Defaults to
+                        current folder and test name.
+  -f, --virgin          Request a fresh/virgin machine for this test case.
+                        Optional. Defaults to False.
+  -b, --verbose_test    Indicates that the Swarm test case should display
+                        verbose logging. Optional. Defaults to False.
+}}}
 
 
 
-
-
-TODO (mad): A tutorial on how to use the Swarm Generator.
