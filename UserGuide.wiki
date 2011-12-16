@@ -4,9 +4,9 @@
 
 The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
 
-= Details =
+= How to =
 http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
-== 1 Using the server ==
+== 1 Use the server ==
 At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
 
 To run a Swarm server, you can use your own machine provider or take the one from the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server samples/server] folder as described on the MachineProvider page. Then you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/server/start_server.py start_server.py] script to start the server.
@@ -14,13 +14,13 @@ To run a Swarm server, you can use your own machine provider or take the one fro
 You can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file. Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post_test] script to send your Swarm file to the Swarm server.
 
 This way, the Swarm server will ask the machine provider for machines of all the configurations specified in the Swarm file. Then, the data necessary to run the tasks will be downloaded on these machines and the tasks will run. After that, the results will be sent to the result url specified in the Swarm file.
-== 2 Using the remote test runner directly ==
+== 2 Use the remote test runner directly ==
 You can run a single test at a time on a remote machine using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/remote_test_runner.py remote test runner]. This can help you validate that your tests and swarm file are correct.
 
 Again, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file. But this time, the Swarm file would contain a single config and you need to provide the remote machine yourself. Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/remote_test_run.py remote test run] script to send your swarm file to the remote machine.
 
 The data will be downloaded on the remote machine as if it was controlled from the Swarm server, and the task execution results will also be sent to the result url specified in the Swarm file.
-== 3 running directly on the machine ==
+== 3 Run directly on the machine ==
 If you need to debug your tasks directly on the machine that runs them, you can still run them in the same environment as Swarm runs them, using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner]. Using the exact same Swarm file as with the remote test runner described above, you can run your tasks locally and debug them as needed.
 = Even more details =
 == Starting the Swarm server ==
