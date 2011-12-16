@@ -1,5 +1,5 @@
 #summary This User Guide described how to use Swarming.
-
+<wiki:toc max_depth="3" />
 = Introduction =
 
 The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
@@ -147,4 +147,47 @@ Options:
   -b, --verbose_test    Indicates that the Swarm test case should display
                         verbose logging. Optional. Defaults to False.
 }}}
+== Posting to the Swarm server ==
+Posting to the Swarm server is as easy as:
+{{{
+import urllib2
 
+result = urllib2.urlopen('http://you.swarm.server/test', your_swarm_file_content).read()
+}}}
+Result will then contain a JSON string array of dictionaries, each containing the following fields:
+  * `test_case_name`: the name of the Swarm Case object you just posted.
+  * `test_keys`: an array of dictionary, on for each configuration in your Case object, with the following fields:
+    * `config_name`: the name of the configuration.
+    * `instance_index`: the index of the configuration in case it was sharded.
+    * `num_instances`: the number of instances that were sharded.
+    * `test_key`: the key that swarm uses to uniquely identify this specific run of your tests.
+
+You could also use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post test] script which will do this for you and print the result on stdout. This script can also loop while waiting for your tests to be completed by calling `http://you.swarm.server/get_result?r=<test_key>`.
+
+Here's the usage description of this script:
+{{{
+Usage: post_test.py [options] [filename]
+
+This script sends a test request to a TRS server.  The request is taken from a
+file as specified on the command line and must be formatted as explained in
+http://code.google.com/p/swarming/wiki/SwarmFileFormat.  If no filename is
+specified, or if - is specified as the filename, standard input is used to
+read the request.  The results of the test will be visible on the TRS web
+interface.
+
+Options:
+  -h, --help            show this help message and exit
+  -w, --wait            Wait for all test to complete and print their output
+  -t SLEEP_TIME, --sleep_time=SLEEP_TIME
+                        The time, in seconds, to wait between each poll.
+                        Defaults to 60 seconds.
+  -v, --verbose         Print verbose logging
+  -n HOSTNAME, --hostname=HOSTNAME
+                        Specify the hostname of the Swarm server. Optional.
+                        Defaults to Localhost
+  -p PORT, --port=PORT  Specify the port of the Swarm server. Optional.
+                        Defaults to 8080
+}}}
+== Using the remote test runner directly ==
+
+== Using the local test runner directly ==
