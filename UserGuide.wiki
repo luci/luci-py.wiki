@@ -22,7 +22,7 @@ Again, you can use the [http://code.google.com/p/swarming/source/browse/trunk/sr
 The data will be downloaded on the remote machine as if it was controlled from the Swarm server, and the task execution results will also be sent to the result url specified in the Swarm file.
 == 3 Run directly on the machine ==
 If you need to debug your tasks directly on the machine that runs them, you can still run them in the same environment as Swarm runs them, using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner]. Using the exact same Swarm file as with the remote test runner described above, you can run your tasks locally and debug them as needed.
-= Even more details =
+= Details =
 == Starting the Swarm server ==
 To use the start server script, you need to install the [http://twistedmatrix.com/trac/wiki/Downloads twisted] package for python. Here's what you get if you run with `-h`.
 {{{
