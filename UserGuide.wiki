@@ -256,3 +256,20 @@ Options:
 The [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner] script is very easy to use. But as for the remote test run script described above, it needs to be copied to the root folder until we fix Issue 6.
 
 Once at the root of the folder (so that it can import modules from under the common and test_runner folders), it simply needs to be given a Swarm file and off it goes.
+
+Here's the usage description:
+{{{
+Usage: local_test_runner.py [options]
+
+Options:
+  -h, --help            show this help message and exit
+  -f REQUEST_FILE_NAME, --request_file_name=REQUEST_FILE_NAME
+                        The name of the request file.
+  -d DATA_FOLDER_NAME, --data_folder_name=DATA_FOLDER_NAME
+                        The name of a subfolder to create in the directory
+                        containing the test runner to use for setting up and
+                        running the tests. Defaults to None.
+  -v, --verbose         Set logging level to INFO. Optional. Defaults to ERROR
+                        level.
+}}}
+Enjoy!
