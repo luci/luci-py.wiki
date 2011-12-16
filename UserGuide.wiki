@@ -5,9 +5,7 @@
 The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
 
 = Details =
-
 http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
-
 == 1 Using the server ==
 At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
 
@@ -149,6 +147,4 @@ Options:
   -b, --verbose_test    Indicates that the Swarm test case should display
                         verbose logging. Optional. Defaults to False.
 }}}
-
-
 
