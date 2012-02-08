@@ -9,7 +9,7 @@ Right now there is only one main swarm server that needs to run, it handles gett
 
 The basic idea would be to split the current swarm server into two components, the request server and the test manager server.
 
-The request server would be responsible for communicating with any machines outside of swarm. It would handle receiving the swarm requests and provide the feedback to users (what machines are currently acquired, what tests are running, where can I see the test logs). There could be multiple instances of this server running to reduce the relevancy on anyone machine.
+The request server would be responsible for communicating with any machines outside of swarm. It would handle receiving the swarm requests and provide the feedback to users (what machines are currently acquired, what tests are running, where can I see the test logs, etc). There could be multiple instances of this server running to reduce the relevancy on any one machine.
 
 The test manager server would be responsible for taking a request, getting a machine from its machine provider and sending that machine the request. Each server would only have one machine provider, but there could be multiple instances of test manager server running at the same time, all working with the same request server.
 
