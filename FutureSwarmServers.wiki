@@ -13,6 +13,4 @@ The request server would be responsible for communicating with any machines outs
 
 The test manager server would be responsible for taking a request, getting a machine from its machine provider and sending that machine the request. Each server would only have one machine provider, but there could be multiple instances of test manager server running at the same time, all working with the same request server.
 
-The servers communicate through a request storage device (probably something like Google cloud storage).  The request server will write out the requests to the storage, and then the various test managers will check the available requests and take any that they can handle (removing them from the storage as they do). 
-
-
+The servers communicate through a request storage device (probably something like Google cloud storage).  The request servers will write out the requests out, and then the test managers will check the available requests and take any that they can handle (removing them from the storage as they do). 
