@@ -10,10 +10,19 @@ http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
 = How to =
 == 1 Use the server ==
 At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
+=== Running the Swarm server ===
+To run a Swarm server, you can use your own machine provider or take the one from the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server samples/server] folder as described on the MachineProvider page. Then you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/server/start_server.py start_server.py] script to start the server. Note that, for historical (or hysterical? :-) reasons, the communication between the Swarm server machine provider are asynchronous, so the Swarm server must regularly poll the machine provider. To do so, you must have some sort of cron job that polls the Swarm server using a command line similar to the following
+{{{
+http://<your_swarm_server_full_url>/_ah/login?email=john@doe.com&admin=True&action=Login
+http://<your_swarm_server_full_url>/tasks/poll
+}}}
+The first call is to make sure you are logged on the AppEngine server with an admin account. Note that you *can* *not* use `localhost` as a Swarm server URL because this is the URL that will be sent to the remote machines as a call back for results.
 
-To run a Swarm server, you can use your own machine provider or take the one from the [http://code.google.com/p/swarming/source/browse/trunk/src/samples/server samples/server] folder as described on the MachineProvider page. Then you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/server/start_server.py start_server.py] script to start the server.
+=== Creating a Swarm file. ===
+You can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file.
 
-You can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file. Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post_test] script to send your Swarm file to the Swarm server.
+=== And off you go... ===
+Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post_test] script to send your Swarm file to the Swarm server.
 
 This way, the Swarm server will ask the machine provider for machines of all the configurations specified in the Swarm file. Then, the data necessary to run the tasks will be downloaded on these machines and the tasks will run. After that, the results will be sent to the result url specified in the Swarm file.
 == 2 Use the remote test runner directly ==
