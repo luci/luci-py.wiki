@@ -1,0 +1,4 @@
+#summary Requirements for Swarm.
+
+= Requirements =
+  * pymox, available from (http://code.google.com/p/pymox/), must be added to your python path if you wish to run all of the tests provided with Swarm
