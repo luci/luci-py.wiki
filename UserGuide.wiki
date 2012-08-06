@@ -3,10 +3,15 @@
 = Introduction =
 The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
 == Birds eye view ==
-The Swarm server app uses the Swarm server module to handle multi-config Swarm Case requests and split them into single-config Swarm runs. For each of these runs, it asks the machine provider for a destination machine. Then, using the remote runner, it uploads the Swarm runs with the local runner module on the destination machine and starts them. The local runner is then responsible to download the necessary files on the destination machine, run the tasks and send the result back to a specified URL (as all prescribed in the Swarm file).
 
-The remote and local runners can also be used directly as needed (e.g., to debug a failure).
+The Swarm server app uses the Swarm server module to deal with both user machines and slave machines. A user machine is one that posts tests to Swarm and expects results. A slave machine is one that runs tests as specified by the user and returns results. Note that user and slave are logical roles, i.e., a single machine can run the Swarm server and act as a user and slave at the same time.
+
 http://swarming.googlecode.com/svn/wiki/Swarm_view.png
+
+Each test is defined in the form of a Swarm file, a multi-config Swarm Case request which contains where to find the test data, what commands and configurations should be used to run the test, and where to send the final results. The Swarm server splits the Swarm file into single-config Swarm runs which will be ready to run on slave machines.
+
+A slave machine has its own configurations, and periodically polls the Swarm server for jobs. When a slave machine is matched with a Swarm run, the server sends the test configurations and local runner script required to run the test to the slave. The local runner is then responsible to download the necessary files on the slave machine, run the tasks and send the result back to a specified URL (as all prescribed in the Swarm file). The local runner can also be used directly as needed (e.g., to debug a failure).
+
 = How to =
 == 1 Use the server ==
 At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
