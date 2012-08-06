@@ -1,7 +1,7 @@
 #summary One-sentence summary of this page.
 How to protect your data from other users and machines.
 
-= Introduction =
+= Simple but Efficient =
 
 To protect user privacy and prevent malicious machines from accessing user data or tampering with tests and results, each user or slave machine should be explicitly authorized by a user to interact with their data (i.e. "whitelist"ed).
 
