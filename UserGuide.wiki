@@ -26,7 +26,7 @@ Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src
 
 === Running Slaves ===
 
-A machine that runs [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/slave_machine.py slave_machine] is a slave machine. You need to provide the slave with its configurations specified by a [http://code.google.com/p/swarming/wiki/ConfigurationDimensions "Dimensions File"]. After that, the slave will periodically poll the Swarm server for tests.
+A machine that runs [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/slave_machine.py slave_machine] is a slave machine. You need to provide the slave with its configurations specified by a [http://code.google.com/p/swarming/wiki/ConfigurationDimensions "Dimensions File"]. After that, the slave will periodically poll the Swarm server for tests and do the rest.
 
 == And off you go ...===
 
