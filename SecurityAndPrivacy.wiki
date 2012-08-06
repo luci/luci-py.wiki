@@ -3,12 +3,8 @@ How to protect your data from other users and machines.
 
 = Introduction =
 
-Add your content here.
+To protect user privacy and prevent malicious machines from accessing user data or tampering with tests and results, each user or slave machine should be explicitly authorized by a user to interact with their data (i.e. "whitelist"ed).
 
+Machines are authenticated based on their IP address, and a user can whitelist a machine by modifying their profile available on the top right corner of the Swarm main webpage. An optional password can be specified for extra security. Whitelisting provides basic security, while avoiding the need to for remote machines to securely login, which would require users to store sensitive username/passwords on remote machines.
 
-= Details =
-
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
+Tip: If the IP address of a remote machine is not known, trying to post tests or polling for jobs will result in a "403 Forbidden" error. This error, along with the IP of the machine, will show up in the errors sections of the main page which can be used to whitelist the machine.
