@@ -6,7 +6,7 @@ The goal of the Swarming project is to simplify running tasks on multiple remote
 The Swarm server app uses the Swarm server module to handle multi-config Swarm Case requests and split them into single-config Swarm runs. For each of these runs, it asks the machine provider for a destination machine. Then, using the remote runner, it uploads the Swarm runs with the local runner module on the destination machine and starts them. The local runner is then responsible to download the necessary files on the destination machine, run the tasks and send the result back to a specified URL (as all prescribed in the Swarm file).
 
 The remote and local runners can also be used directly as needed (e.g., to debug a failure).
-http://swarming.googlecode.com/svn/wiki/SwarmingComponents.png
+http://swarming.googlecode.com/svn/wiki/Swarm_view.png
 = How to =
 == 1 Use the server ==
 At the highest level of automation, you can use the Swarm server to send your tasks to multiple remote machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarm file] containing a Swarm Case object which specifies all the information needed to run the tasks as well as a list of remote machine configurations where the tasks should be run, and where to send the results.
