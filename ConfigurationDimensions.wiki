@@ -2,10 +2,21 @@
 
 = Introduction =
 
-This page enumerates the Configuration Dimensions used to request specific machines from a machine provider.
+This page enumerates the Configuration Dimensions used to register  machines with the Swarm server.
 
 = Details =
+A machine is defined by dictionary of the following attributes:
 
+dimensions: a mandatory dictionary containing the dimensions of the machine, as documented below.
+
+tag: An optional user-specified string associated with the machine. This 
+tag will be displayed on Swarm webpages containing machine information.
+
+username: optional value to use as the username on the machine.
+
+password: optional value to use as the password on the machine.
+
+= Dimensions =
 We use a dictionary structure with the following section titles for keys, and the list of values in the first column of the table for each keys. The *bold* values are used by default when this dimension isn't specified. Some values are an alias for another one as specified in the 3rd column.
 
 For example, a configuration dimension might look like this:
