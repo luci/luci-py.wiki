@@ -1,5 +1,4 @@
-#summary One-sentence summary of this page.
-How to protect your data from other users and machines.
+#summary How to protect your data from other users and machines.
 
 = Whitelists =
 
