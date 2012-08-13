@@ -27,6 +27,8 @@ Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src
 === Running Slaves ===
 A machine that runs [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/slave_machine.py slave_machine] is a slave machine. You need to provide the slave with its configurations specified by a [http://code.google.com/p/swarming/wiki/ConfigurationDimensions "Dimensions File"]. After that, the slave will periodically poll the Swarm server for tests and do the rest.
 
+If you setup your slave machine to run as a cron job, be aware that sometimes some environment variables are correctly set as expected. In one case the LANG variable had no value, even through it was set normally. This resulted in a test that would fail if the slave machine started as a cron job, but pass if it was started manually. See [http://www.logikdev.com/2010/02/02/locale-settings-for-your-cron-job/ "more details"].
+
 == And off you go ...===
 For security and privacy reasons, each user and slave machine should be "whitelisted" by a user to allow them to post tests to their account and run them, respectively. If not, posting tests and polling for jobs will result in a "403 Forbidden" response from Swarm. For details on how to whitelist a machine see [http://code.google.com/p/swarming/wiki/SecurityAndPrivacy].
 
