@@ -1,0 +1,14 @@
+#summary Changes users must make when upgrading
+
+= Introduction =
+
+The swarm code may at times change in a way that requires changes by users. Below you can find a list of CL numbers that require user action,  along with what user action is required. This page should be reviewed whenever you update your version of swarm to see what changes must be made.
+
+= Planned Changes =
+
+ * All swarm requests must be https, http will be rejected
+ * Only app engine admin users will be able to access secure pages
+
+= Changes =
+
+None yet
