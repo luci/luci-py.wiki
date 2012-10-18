@@ -6,9 +6,11 @@ The swarm code may at times change in a way that requires changes by users. Belo
 
 = Planned Changes =
 
- * All swarm requests must be https, http will be rejected
  * Only app engine admin users will be able to access secure pages
 
 = Changes =
 
-None yet
+ *r250
+  * User profiles ares where removed so they database must be cleaned when upgrading
+ *r249
+  * All swarm connections must be made via https
