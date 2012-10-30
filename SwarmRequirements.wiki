@@ -1,4 +1,5 @@
 #summary Requirements for Swarm.
 
 = Requirements =
-  * pymox, available from (http://code.google.com/p/pymox/), must be added to your python path if you wish to run all of the tests provided with Swarm
+  * The src directory must be included in your PYTHONPATH
+  * The google app engine directory must be included in your PYTHONPATH (This code can be downloaded from https://developers.google.com/appengine/downloads)
