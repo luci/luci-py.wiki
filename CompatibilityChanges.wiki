@@ -10,6 +10,8 @@ The swarm code may at times change in a way that requires changes by users. Belo
 
 = Changes =
 
+ *r269
+  */get_matching_test_cases now returns the list of keys as a json string, instead of just a key on each line of the output.
  *r250
   * User profiles ares where removed so they database must be cleaned when upgrading
  *r249
