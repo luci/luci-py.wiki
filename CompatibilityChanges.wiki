@@ -10,6 +10,10 @@ The swarm code may at times change in a way that requires changes by users. Belo
 
 = Changes =
 
+ *r339
+  * Added new required fields to RunnerStats, old runnerstats must be cleared
+ *r336
+  * MachineAssignment was changed to MachineStats, datastore needs to be cleared
  *r301
   * config_hash is a new required part of the TestRunner element, all older values that lack this property must be removed from the database.
  *r269
