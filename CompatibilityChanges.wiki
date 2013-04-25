@@ -10,6 +10,8 @@ The swarm code may at times change in a way that requires changes by users. Belo
 
 = Changes =
 
+ *r347
+  * MachineStats modified to hold the last date the machine was seen, instead of the last time it got a job (MachineStats needs to get cleared)
  *r339
   * Added new required fields to RunnerStats, old runnerstats must be cleared
  *r336
