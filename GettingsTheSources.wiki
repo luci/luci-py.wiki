@@ -1,0 +1,21 @@
+#summary How to checkout the sources.
+
+= Introduction =
+
+A Swarming setup is made up of 4 components to work, each stored in a separate repository. Details are being worked out but in short, there's the swarm server, the isolate server, and the corresponding clients.
+
+= Checking out =
+
+{{{
+git clone https://code.google.com/p/swarming.swarm-server
+}}}
+
+will check out the swarm server code, which is likely what you want.
+
+= Contributors =
+
+If you want to push, you will be asked for your _code.google.com_ credential all the time. You can store this information on disk, assuming you are using either full disk encryption or efscrypt:
+
+{{{
+echo "machine code.google.com login <email address> password <code.google.com password>" >> ~/.netrc
+}}}
