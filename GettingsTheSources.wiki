@@ -4,9 +4,9 @@
 
 A Swarming setup is made up of 3 components to work, each stored in a separate repository:
 
-  * `swarm-server` contains the C&C center and the Swarming slave code. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
-  * `isolate-server` contains the Content-Addressed-Cache server. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
-  * `swarm-client` contains the client code. This includes tracing tools, google-test specific tools, isolation code and swarm related client side code.
+  * [https://code.google.com/p/swarming/source/browse?repo=swarm-server swarm-server] contains the C&C center and the Swarming slave code. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
+  * [https://code.google.com/p/swarming/source/browse?repo=isolate-server isolate-server] contains the Content-Addressed-Cache server. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
+  * [https://code.google.com/p/swarming/source/browse?repo=swarm-client swarm-client] contains the client code. This includes tracing tools, google-test specific tools, isolation code and swarm related client side code.
 
 
 = Checking out =
