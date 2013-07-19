@@ -4,8 +4,15 @@
 
 A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarm slave, which can run on the same host than the server for testing purposes.
 
+*Caveat:* The local App Engine SDK server is particularly slow so do not expect it to give acceptable performance. The code is optimized to be used in production.
+
 
 == Swarming master ==
+
+The Swarming master is the task controller. That's where the Swarm slaves connect to and the host to use to trigger tasks.
+
+Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
+
 {{{
 cd swarm-server/src
 dev_appserver.py . --host 0.0.0.0 --port 8081 --admin_port 8001
@@ -16,6 +23,11 @@ dev_appserver.py . --host 0.0.0.0 --port 8081 --admin_port 8001
 
 *TODO(maruel):* This won't work because it depends on Google Cloud Storage. This should fallback to blobstore when run locally.
 
+The Isolate Server is used to archive files needed for runtime execution. It is highly optimized to have seamless usage even when thousands of files are needed at runtime.
+
+Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
+
+This can run on the same host than the Swarming master.
 {{{
 cd isolate-server
 dev_appserver.py . --host 0.0.0.0 --port 8082 --admin_port 8002
@@ -24,10 +36,15 @@ dev_appserver.py . --host 0.0.0.0 --port 8082 --admin_port 8002
 
 == Swarming slave ==
 
-*TODO(maruel):* Move code back from chromium.
+*TODO(maruel):* Totally untested.
+
+You can connect a slave directly on the same host than the server for testing purposes. You also can connect as many slaves as you want! In particular, the slaves can be running Windows, OSX or Ubuntu.
 
 {{{
-swarm_bootstrap_slave.py
+cd swarm-server/src/swarm_bot
+# TODO(maruel): Find a way to not require that.
+echo "Foo Bar" >> dimensions.in
+./slave_machine.py -a http://localhost -p 8081 dimensions.in
 }}}
 
 
@@ -41,3 +58,23 @@ This tests that your setup works end-to-end.
 cd swarm-client/example
 ./run_example_swarm.py -i http://localhost:8082 -s http://localhost:8081
 }}}
+
+
+== Running your own isolated test ==
+
+*TODO(maruel):* Completely untested. In short, it should be a copy-paste of example/run_example_swarm.py.
+
+  # Create your .isolate file.
+  # Archive it.
+  # Trigger the Swarming job.
+  # Wait for results.
+
+{{{
+echo "" > foo.isolate
+cd swarm-client
+./isolate.py hashtable -o http://localhost:8082 -i foo.isolate -s foo.isolated
+}}}
+
+
+= Try it on App Engine =
+Now that your ran successfully a test, it's time to try it on a distributed architecture; GettingStartedAppEngine.
