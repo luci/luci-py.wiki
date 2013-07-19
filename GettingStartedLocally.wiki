@@ -4,12 +4,18 @@
 
 A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarm slave, which can run on the same host than the server for testing purposes.
 
-*Caveat:* The local App Engine SDK server is particularly slow so do not expect it to give acceptable performance. The code is optimized to be used in production.
+
+== Getting the App Engine SDK ==
+
+  # [https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python Download the SDK] and decompress it.
+  # Optionally put it in `PATH`. It's not strictly necessary, otherwise prefix the path to your SDK for the `dev_appserver.py` commands below.
+
+*Caveat:* The local App Engine SDK server is particularly slow, do *not* expect it to give acceptable performance. The Swarming code is optimized to be used in production.
 
 
 == Swarming master ==
 
-The Swarming master is the task controller. That's where the Swarm slaves connect to and the host to use to trigger tasks.
+The Swarming master is the task controller. That's where the Swarm slaves connect to and it is the host to use to trigger tasks.
 
 Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
 
