@@ -1,0 +1,43 @@
+#summary How to run a local Swarming service.
+
+= Running locally =
+
+A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarm slave, which can run on the same host than the server for testing purposes.
+
+
+== Swarming master ==
+{{{
+cd swarm-server/src
+dev_appserver.py . --host 0.0.0.0 --port 8081 --admin_port 8001
+}}}
+
+
+== Isolate server ==
+
+*TODO(maruel):* This won't work because it depends on Google Cloud Storage. This should fallback to blobstore when run locally.
+
+{{{
+cd isolate-server
+dev_appserver.py . --host 0.0.0.0 --port 8082 --admin_port 8002
+}}}
+ 
+
+== Swarming slave ==
+
+*TODO(maruel):* Move code back from chromium.
+
+{{{
+swarm_bootstrap_slave.py
+}}}
+
+
+== Triggering your first job ==
+
+*TODO(maruel):* Completely untested.
+
+This tests that your setup works end-to-end.
+
+{{{
+cd swarm-client/example
+./run_example_swarm.py -i http://localhost:8082 -s http://localhost:8081
+}}}
