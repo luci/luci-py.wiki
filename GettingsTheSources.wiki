@@ -2,15 +2,21 @@
 
 = Introduction =
 
-A Swarming setup is made up of 4 components to work, each stored in a separate repository. Details are being worked out but in short, there's the swarm server, the isolate server, and the corresponding clients.
+A Swarming setup is made up of 3 components to work, each stored in a separate repository:
+
+  * `swarm-server` contains the C&C center and the Swarming slave code. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
+  * `isolate-server` contains the Content-Addressed-Cache server. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
+  * `swarm-client` contains the client code. This includes tracing tools, google-test specific tools, isolation code and swarm related client side code.
+
 
 = Checking out =
 
+Check out the whole suite via git submodules with:
+
 {{{
-git clone https://code.google.com/p/swarming.swarm-server
+git clone https://code.google.com/p/swarming --recursive
 }}}
 
-will check out the swarm server code, which is likely what you want.
 
 = Contributors =
 
@@ -19,3 +25,9 @@ If you want to push, you will be asked for your _code.google.com_ credential all
 {{{
 echo "machine code.google.com login <email address> password <code.google.com password>" >> ~/.netrc
 }}}
+
+
+= Caveats =
+
+  * `swarm-client` is still primarily hosted on the chromium source tree and is being transferred out.
+  * `swarm-server` is still a Google internal source dumped project and is being transferred out.
