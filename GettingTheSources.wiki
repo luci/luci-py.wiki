@@ -31,3 +31,8 @@ echo "machine code.google.com login <email address> password <code.google.com pa
 
   * `swarm-client` is still primarily hosted on the chromium source tree and is being transferred out.
   * `swarm-server` is still a Google internal source dumped project and is being transferred out.
+
+
+= Try it out! =
+
+Once you got the sources, you can try it out locally: GettingStartedLocally.
