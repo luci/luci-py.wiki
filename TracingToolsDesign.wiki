@@ -81,4 +81,6 @@ Wall time duration is reduced by tracing multiple test cases concurrently with `
 
 Testing is done in two paths:
   * Testing the code itself so its behavior corresponds to the specified design.
-  * OS-specific tracing infrastructure works as intended. For example, an OS update, like OSX 10.6 to 10.7, caused different functions to be called, which required changed to the D code for dtrace usage. The automated smoke test must be run on each of the supported platform. This is currently done manually due to the limited number of contributors.
+  * OS-specific tracing infrastructure works as intended.
+
+For example, an OS update, like OSX 10.6 to 10.7, caused different functions to be called, which required changed to the [https://developer.apple.com/library/mac/#documentation/Darwin/Reference/ManPages/man1/dtrace.1.html D code for dtrace tracing]. The automated smoke test must be run on each of the supported platform. This is currently done manually due to the limited number of contributors.
