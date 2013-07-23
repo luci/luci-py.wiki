@@ -1,0 +1,5 @@
+#summary Requirements for Swarming.
+
+= Requirements =
+  * The src directory must be included in your PYTHONPATH
+  * The google app engine directory must be included in your PYTHONPATH (This code can be downloaded from https://developers.google.com/appengine/downloads)

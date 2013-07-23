@@ -2,7 +2,7 @@
 
 = Running locally =
 
-A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarm slave, which can run on the same host than the server for testing purposes.
+A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarming slave, which can run on the same host than the server for testing purposes.
 
 
 == Getting the App Engine SDK ==
@@ -15,7 +15,7 @@ A Swarming service requires 2 servers and at least one slave. You need to swarm 
 
 == Swarming master ==
 
-The Swarming master is the task controller. That's where the Swarm slaves connect to and it is the host to use to trigger tasks.
+The Swarming master is the task controller. That's where the Swarming slaves connect to and it is the host to use to trigger tasks.
 
 Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
 
