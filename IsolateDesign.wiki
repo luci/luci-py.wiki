@@ -1,9 +1,10 @@
 #summary High performance Infrastructure to run an executable with all its dependencies mapped in.
 
+<wiki:toc max_depth="3" />
+
 = Objective =
 
 Enables running an executable on an arbitrary machine by describing the executable's runtime dependency efficiently. Archival and retrieval of the files scale sub-linearly. Stale files are evicted from the cache automatically.
-
 
 = Background =
 
@@ -173,7 +174,12 @@ See [https://chromium.googlesource.com/chromium/src/+/master/base/base_unittests
 
 A `.isolated` file is `.isolate` file processed by `isolate.py`. It lists the exact content of each file that needs to be mapped in the relative path, the content being addressed by it's SHA-1. It also lists the command that should be used to run the executable and the relative directory to start the command in.
 
-It is a JSON file, unlike `.isolate`, with the primary keys:
+`.isolated` files are JSON file, unlike `.isolate` which are python files.
+
+
+=== Description ===
+
+The root is a dictionary with the following keys:
   * `command`: exact command to run.
   * `files`: list of dictionary, each key being the relative file path, and the entry being a dict determining the properties of the file. Exactly one of `h` or `l` must be present. `m` must be present only on POSIX systems.
     * `h`: file content's SHA-1
@@ -184,6 +190,7 @@ It is a JSON file, unlike `.isolate`, with the primary keys:
   * `os`: required OS to run the executable, currently 'linux', 'mac' or 'win'.
   * `read_only`: boolean to specify if all the files should be read-only. This will be eventually enforced.
   * `relative_cwd`: relative directory inside the temporary directory tree when the command should be executed from.
+
 
 === Arbitrary split vs recursive trees ===
 
