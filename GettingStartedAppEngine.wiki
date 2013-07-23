@@ -9,7 +9,7 @@ This requires paying account for [https://cloud.google.com/products/ App Engine]
 
 {{{
 appcfg.py update isolate-server --oauth2 -A my-isolate-server -V tip 
-appcfg.py update swarm-server/src --oauth2 -A my-swarming-server -V tip
+appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
 }}}
 
 *TODO(maruel)* Configure the datastore, configure CloudStorage, white list IPs, add admins.
