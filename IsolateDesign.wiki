@@ -31,7 +31,7 @@ We highly recommend reading the Google engtools blog posts about building in the
 = Overview =
 
 The process works as follow:
-  * Current unit tests are traced with the TracingTools to generate `.isolate` files.
+  * Current unit tests are traced with the TracingToolsDesign to generate `.isolate` files.
   * The `.isolate` file describes the dependencies depending on build variable, e.g. depending on the OS, build flavor, etc.
   * `isolate.py` reads a `.isolate` file, calculate the SHA-1 of each dependencies for the platform and generate a `.isolated` file.
   * The `.isolated` file is a _digested_ `.isolate` file. It contains the `relative directory` -> `SHA-1` mapping.
