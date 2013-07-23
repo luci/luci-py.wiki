@@ -1,0 +1,77 @@
+#summary Isolate your test.
+
+<wiki:toc max_depth="3" />
+
+
+= Introduction =
+
+`isolate.py` wraps the vast majority of the client side code relating to executable isolation.
+
+
+= Isolating your Google Test =
+
+  1. Skim [IsolateDesign#Description] to understand the overall `.isolate` format.
+  1. Write a minimal `.isolate` file, feel free to copy-paste from another `.isolate` file.
+  1. Run `fix_test_cases.py` to update the `.isolate` file automatically.
+
+
+== Minimal .isolate file ==
+
+The only item that needs to be written manually is the `command` variable. An empty `isolate_dependency_tracked` may also be required when used with GYP.
+
+Here is an example of a minimal .isolate file, assuming the command to run is the same on all OSes, which is rarely the case:
+{{{
+{
+  'conditions': [
+    ['OS=="android" or OS=="linux" or OS=="mac" or OS=="win"', {
+      'variables': {
+        'command': [
+          '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
+        ],
+        'isolate_dependency_tracked': [
+        ],
+      },
+    }],
+  },
+}
+}}}
+
+
+The `EXECUTABLE_SUFFIX` gyp variable is automatically set to `".exe"` on Windows and empty on the other OSes.
+
+
+== fix_test_cases.py ==
+
+An does-it-all wrapper script that:
+  * runs the test cases in an isolated configuration with `isolate.py run`.
+  * extracts the test cases that failed.
+  * traces them and update the `.isolate` file.
+  * and loops until no progress is done.
+
+All you need to do is to commit the updated `.isolate` file!
+{{{
+python path/to/fix_test_cases.py --isolated out/Release/base_unittests.isolated
+}}}
+
+
+<br>
+
+= FAQ =
+
+
+== What's the difference between isolate_dependency_tracked and isolate_dependency_untracked? ==
+
+`isolate_dependency_tracked` are what will be listed as dependencies for the `.isolated` file. This impose some restrictions:
+  * Their filename cannot contain whitespace
+  * It must be a file, not a directory or a symlink
+  * The file must be present all the time, e.g. you cannot have it missing occasionally
+
+
+== I traced my test executable and some test cases still fail when isolated ==
+
+Tracing is still not 100% fool proof. It may be possible you have to manually edit the `.isolate` file. This include a test case looking for the presence of a directory but never opening a file inside or other silly things like that.
+
+
+== I have a feature request / This looks awesome, can I contribute? ==
+
+This project is 100% open source. See [Contributing] page for more information.
