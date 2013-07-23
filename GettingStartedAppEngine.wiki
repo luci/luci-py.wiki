@@ -2,7 +2,7 @@
 
 = Introduction =
 
-This requires paying account for App Engine and to have CloudStorage to be enabled.
+This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/ Compute Engine] is an excellent candidate to be used for the Swarming slaves.
 
 
 = Details =
