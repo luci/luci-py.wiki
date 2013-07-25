@@ -6,7 +6,7 @@ A Swarming setup is made up of 3 components to work, each stored in a separate r
 
   * [https://code.google.com/p/swarming/source/browse?repo=swarming-server swarming-server] contains the C&C center and the Swarming [https://code.google.com/p/swarming/source/browse?repo=swarming-server#git%2Fsrc%2Fswarm_bot slave code]. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
   * [https://code.google.com/p/swarming/source/browse?repo=isolate-server isolate-server] contains the Content-Addressed-Cache server. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
-  * [https://code.google.com/p/swarming/source/browse?repo=swarming-client swarming-client] contains the client code. This includes tracing tools, [https://code.google.com/p/googletest/ googletest] specific tools, isolation code and swarm related client side code.
+  * [https://code.google.com/p/swarming/source/browse?repo=client client] contains the client code. This includes tracing tools, [https://code.google.com/p/googletest/ googletest] specific tools, isolation code and swarm related client side code.
 
 
 = Checking out =
@@ -29,7 +29,7 @@ echo "machine code.google.com login <email address> password <code.google.com pa
 
 = Caveats =
 
-  * `swarming-client` is still primarily hosted on the chromium source tree and is being transferred out.
+  * `client` is still primarily hosted on the chromium source tree and is being transferred out.
   * `swarming-server` is still a Google internal source dumped project and is being transferred out.
 
 
