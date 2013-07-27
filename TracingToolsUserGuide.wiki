@@ -4,7 +4,7 @@
 
 = Introduction =
 
-`trace_inputs.py` and `trace_test_cases.py` are tools to respectively trace any executable or specifically a [https://code.google.com/p/googletest/ Google Test] executable. They report each child processes, their command line, initial current working directory, exit code, each file accessed per each child process in an hierarchical format. This is useful to get data about the amount of files read by each executable and get an idea of how many files are access by each of the processes, including child processes. It is good to know the amount of short-lived child processes that are created.
+`trace_inputs.py` and `googletest/trace_test_cases.py` are tools to respectively trace any executable or specifically a [https://code.google.com/p/googletest/ Google Test] executable. They report each child processes, their command line, initial current working directory, exit code, each file accessed per each child process in an hierarchical format. This is useful to get data about the amount of files read by each executable and get an idea of how many files are access by each of the processes, including child processes. It is good to know the amount of short-lived child processes that are created.
 
 The output format is in json, so it can be easily consumed by a webpage, and is formatted in an OS-independent way as much as possible.
 
@@ -62,7 +62,7 @@ Use `--help` for more information.
 
 For example, runs 1% of the test cases by selecting shard 0 of 100 shards and read the logs:
 {{{
-python trace_test_cases.py --index 0 --shards 100 out/Release/net_unittests
+python googletest/trace_test_cases.py --index 0 --shards 100 out/Release/net_unittests
 python trace_inputs.py read -l out/Release/net_unittests.logs --root-dir .
 }}}
 
