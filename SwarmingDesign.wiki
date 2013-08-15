@@ -8,8 +8,73 @@ Allow users to easily and seamlessly split and run tests over a variety of diffe
 
 Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was the swarming made it very easy to shard a test and run it on several machines with the same configuration at the same time.
 
- 
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
+In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. That is to say that Swarm shouldn't have any special knowledge of the system.
+
+
+= Overview =
+
+Swarming is comprised of two systems, the server and the slaves.
+
+== Server ==
+
+The server is intended to run on app engine and is the only communication point for any system that wants to use swarm. Users will send test requests to the server. Once a test is done, a user can either have swarm email the results to them, or they can query the server directly to get the results.
+
+The server will handle splitting the user's request in jobs for the slaves to execute.
+
+== Slaves ==
+
+Each swarm slave is intended to be extremely dumb and replaceable. These machines have a very limited understanding of the system. At a basic level each slave for poll the server for a test, and if it find one it will run the associated commands and then pipe the output back to the server.
+
+
+= Detailed Design =
+
+== Test Run Format ==
+EXPLAIN WHAT THE TEST RUN FORMAT IS, THIS IS WHAT USERS WILL SEND TO SWARM
+
+== Test Case Format ==
+THIS IS THE FORMAT THAT SWARM USES TO COMMUNICATE WITH THE SLAVES
+
+== Test Configurations ==
+TODO This format is used to determine which machines can run which tests, all values are set by the users, nothing is enforced.
+
+== Slave ==
+
+=== Slave Preconditions and Setup ==
+TODO-machines need python installed
+-can download code from swarm server
+-keeps itself in sync with the server version
+-The server will also assign the slave a UID to to used in future communcations to make sure the slaves are making the right changes
+
+== What it Runs and How ==
+TODO-The slave basically get 2 lists in a job
+  -Zip files to download
+  -Actions to run
+
+== Server ==
+
+=== Sending a Job ===
+TODO: explain how a server gets a users request and transforms it into work
+
+=== Executing a Job ===
+TODO: how a server will distribute a job to the slaves
+
+=== Returning Results ===
+TODO: what the server does when the slaves return output and how it passes that information on to the server
+
+=== Stats ===
+TODO: what stats does the server keep, why
+
+== Security ==
+TODO: server only accessible by admins or whitelisted url, there are plans to expanded this to allow users to login
+
+== Testing Plan ==
+TODO
+-Swarm is fairly well covered by python tests
+-There is even an end to end test that starts up a slave and server on the local machine
+-One potiental issue is that as a multiplatform system, it is possible to break one platform and not realize it, one potential idea is to use the Chromium swarm canary bots and send the tests there to ensure the 3 main platforms (mac, win and linux) don't break
+
+== Issues ==
+TODO
+-Problems with datastore inconsistency in the short term
+-Problems with url hickups
+-Note, swarm hit a lot of this so it has been harden quite a bit to reduce the impact
