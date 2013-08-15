@@ -83,7 +83,7 @@ A `.isolate` file is a python file (not JSON!) that contains a single dict insta
     * `isolated_dependency_untracked`: list of dependencies that cannot be safely tracked, for example file with whitespace in its path or directories.
   * `conditions`: list of GYP conditions, so that the content of each conditions applies only if the condition is True.
 
-Each dependency entry can be a file or a directory. If it is a directory, it must end with a '/'. Otherwise, it must not end with a '/. '\' must not be used.
+Each dependency entry can be a file or a directory. If it is a directory, it must end with a '/'. Otherwise, it must not end with a '/'. '\' must not be used.
 
 
 === Example ===
