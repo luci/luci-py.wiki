@@ -28,14 +28,26 @@ Each swarm slave is intended to be extremely dumb and replaceable. These machine
 
 = Detailed Design =
 
-== Test Run Format ==
-EXPLAIN WHAT THE TEST RUN FORMAT IS, THIS IS WHAT USERS WILL SEND TO SWARM
+== Test Formats ==
 
-== Test Case Format ==
-THIS IS THE FORMAT THAT SWARM USES TO COMMUNICATE WITH THE SLAVES
+The communication of tests between users and the server, or the server and the slaves, is done through various models defined in test_request_message.py. These various classes are passed around in JSON format, but have a script evaluation of what is acceptable (rejecting inputs that don't match).
 
-== Test Configurations ==
-TODO This format is used to determine which machines can run which tests, all values are set by the users, nothing is enforced.
+For the following formats, the best way to see what input is accepted at this time (as well as what it does) it to look test_request_message.py.
+
+=== TestCase ===
+The TestCase format is what user will send to swarm when sending a test. A single TestCase can specify multiple platforms to run on, and request multiple machines per platform. Any settings that the user sets in the TestCase will apply to all the tests that it triggers, to limit a test or setting to a subset, modify the appropriate TestConfiguration. 
+
+This JSON file is the only way a user can control any of the settings on a slave machine. There is no other way for a user to impact what conditions a test is run under.
+
+=== TestConfigurations ===
+TestConfigurations is where the user specifies the actually machines that they wish to run on (through the dimensions), as well as how many machines should be used.
+
+Any settings here will override the TestCase settings, but the tests will be added to the TestCase tests.
+
+=== TestRun ===
+TestRun is the format that the server uses to talk to the slaves. A single TestRun is created for each machine that is needed. This will contain the high level information that all the tests shares as well as the low level information unique to this particular run (such as what is the index of this given test for the its configuration).
+
+General information from the server (such as how often to ping or where to send the results) is also include in TestRun, because the slave initiates all the communication between it and the server, so the server has no other avenue to pass this information to the server. (One reason for the lack of a constant channel between the server and the slaves is that app engine doesn't allow channels to stay open for more than a minutes).
 
 == Slave ==
 
@@ -49,6 +61,7 @@ TODO-machines need python installed
 TODO-The slave basically get 2 lists in a job
   -Zip files to download
   -Actions to run
+  -Mention that slaves poll the server, no persistent connections, explain why
 
 == Server ==
 
@@ -57,6 +70,7 @@ TODO: explain how a server gets a users request and transforms it into work
 
 === Executing a Job ===
 TODO: how a server will distribute a job to the slaves
+-talk about dimensions
 
 === Returning Results ===
 TODO: what the server does when the slaves return output and how it passes that information on to the server
