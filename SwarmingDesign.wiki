@@ -1,0 +1,15 @@
+#summary Lightweight distribution server with a legion of dumb slaves.
+
+= Objective =
+
+Allow users to easily and seamlessly split and run tests over a variety of different hardware. 
+
+= Background =
+
+Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was the swarming made it very easy to shard a test and run it on several machines with the same configuration at the same time.
+
+ 
+Add your content here.  Format your content with:
+  * Text in *bold* or _italic_
+  * Headings, paragraphs, and lists
+  * Automatic links to other wiki pages
