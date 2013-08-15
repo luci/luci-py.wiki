@@ -17,7 +17,7 @@ Swarming is comprised of two systems, the server and the slaves.
 
 == Server ==
 
-The server is intended to run on app engine and is the only communication point for any system that wants to use swarm. Users will send test requests to the server. Once a test is done, a user can either have swarming email the results to them, or they can query the server directly to get the results.
+The server is intended to run on [https://developers.google.com/appengine/ AppEngine] and is the only communication point for any system that wants to use Swarming. Users will send test requests to the server. Once a test is done, a user can either have swarming email the results to them, or they can query the server directly to get the results.
 
 The server will handle splitting the user's request in jobs for the slaves to execute.
 
