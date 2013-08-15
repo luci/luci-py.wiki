@@ -53,6 +53,8 @@ The whole project is written in python.
 
 == `.isolate` file format ==
 
+*Goal:* describe how to run a command from a temporary directory with all the runtime dependencies, according to a matrix of variables that can affect these lists, like the OS or the build flavor. It is to be considered a "source file" meant to be "compiled" with a set of variables (OS and build flavor) to generate a "compiled" file, a `.isolated` file.
+
 The `.isolate` file format is a very strict subset of the [https://code.google.com/p/gyp/wiki/GypLanguageSpecification .gyp file format]. Because it is a dialect of GYP, it is in fact a python file even if it looks like JSON. It serves a dual purpose, the file format is essentially a `.gypi` that is imported in a `foo_test_run` target to get the list of dependencies to track and is also used as an input file to `isolate.py`.
 
 The format is designed to be:
@@ -62,6 +64,7 @@ The format is designed to be:
   * Single purpose.
   * Not require core gyp modification.
   * Support GYP variables like `PRODUCT_DIR`.
+  * The compiled format `.isolated` is self-contained. No side-channel information, like command line arguments are necessary to run the embedded executable.
 
 Explicit non-goals are:
   * Negative rules. It creates a significant cognitive overhead on the long run; "Hey the dependency is listed. Oh, but it's subtracted elsewhere".
@@ -173,6 +176,8 @@ See [https://chromium.googlesource.com/chromium/src/+/master/base/base_unittests
 
 == `.isolated` file format ==
 
+*Goal:* specifies "how to run a command with all its runtime dependencies". It's more than just specifying the dependencies, it also describes how to run a command, which includes the relative working directory to start the executable from and the actual command line to execute.
+
 A `.isolated` file is `.isolate` file processed by `isolate.py`. It lists the exact content of each file that needs to be mapped in the relative path, the content being addressed by it's SHA-1. It also lists the command that should be used to run the executable and the relative directory to start the command in.
 
 `.isolated` files are JSON file, unlike `.isolate` which are python files.
@@ -206,7 +211,13 @@ It's important to clarify here that `includes` for `.isolate` are not related in
 
 == Isolate Server ==
 
-Isolate server is a Content Addressed Cache that stores individual items for a limited number of days. It natively supports pre-compressed data and tiered caching. It is a *cache*, not a permanent data store, so while the semantics can be similar to a [http://en.wikipedia.org/wiki/Content-addressable_storage Content Addressed Storage], it is much more restricted in its usage and optimized for very fast lookups.
+*Goal:* performance tiered Content Addressed Cache with native compression support. That is, it caches data, with each entry's key being the hash of the entry's content. The performance tier of each entry is specified at each entry upload time, so higher performance can be stored in higher performance backend for faster retrieval.
+
+As such, it is ill named, it doesn't know about the `.isolate` or `.isolated` file formats. It is a *cache*, not a permanent data store, so while the semantics can be similar to a [http://en.wikipedia.org/wiki/Content-addressable_storage Content Addressed Storage], it is much more restricted in its usage and optimized for very fast lookups.
+
+Non goals:
+- Be able to remove an entry from the cache. The cache manages items' lifetime.
+- Long term archival. It is a cache CAC, not a CAS.
 
 
 === Object eviction (GC) ===
