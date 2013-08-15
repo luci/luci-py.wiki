@@ -8,7 +8,7 @@ Allow users to easily and seamlessly split and run tests over a variety of diffe
 
 Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was the swarming made it very easy to shard a test and run it on several machines with the same configuration at the same time.
 
-In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. That is to say that Swarm shouldn't have any special knowledge of the system.
+In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. That is to say that Swarming shouldn't have any special knowledge of the system.
 
 
 = Overview =
@@ -17,13 +17,13 @@ Swarming is comprised of two systems, the server and the slaves.
 
 == Server ==
 
-The server is intended to run on app engine and is the only communication point for any system that wants to use swarm. Users will send test requests to the server. Once a test is done, a user can either have swarm email the results to them, or they can query the server directly to get the results.
+The server is intended to run on app engine and is the only communication point for any system that wants to use swarm. Users will send test requests to the server. Once a test is done, a user can either have swarming email the results to them, or they can query the server directly to get the results.
 
 The server will handle splitting the user's request in jobs for the slaves to execute.
 
 == Slaves ==
 
-Each swarm slave is intended to be extremely dumb and replaceable. These machines have a very limited understanding of the system. At a basic level each slave for poll the server for a test, and if it find one it will run the associated commands and then pipe the output back to the server.
+Each Swarming slave is intended to be extremely dumb and replaceable. These machines have a very limited understanding of the system. At a basic level each slave for poll the server for a test, and if it find one it will run the associated commands and then pipe the output back to the server.
 
 
 = Detailed Design =
@@ -35,7 +35,7 @@ The communication of tests between users and the server, or the server and the s
 For the following formats, the best way to see what input is accepted at this time (as well as what it does) it to look test_request_message.py.
 
 === TestCase ===
-The TestCase format is what user will send to swarm when sending a test. A single TestCase can specify multiple platforms to run on, and request multiple machines per platform. Any settings that the user sets in the TestCase will apply to all the tests that it triggers, to limit a test or setting to a subset, modify the appropriate TestConfiguration. 
+The TestCase format is what user will send to Swarming when sending a test. A single TestCase can specify multiple platforms to run on, and request multiple machines per platform. Any settings that the user sets in the TestCase will apply to all the tests that it triggers, to limit a test or setting to a subset, modify the appropriate TestConfiguration. 
 
 This JSON file is the only way a user can control any of the settings on a slave machine. There is no other way for a user to impact what conditions a test is run under.
 
@@ -52,43 +52,51 @@ General information from the server (such as how often to ping or where to send 
 == Slave ==
 
 === Slave Preconditions and Setup ==
-TODO-machines need python installed
--can download code from swarm server
--keeps itself in sync with the server version
--The server will also assign the slave a UID to to used in future communcations to make sure the slaves are making the right changes
+The only preconditions for a machine that wishes to be a Swarming slave is that python2.6+ must be installed and the machine must be able to access the Swarming server. In order to bootstrap a machine, the server provides a url which will return a zip file containing almost all of the files required to run swarm. Users are expected to slightly modify the initial download by specifying how to start swarming (in start_swarm.py). The user needs to do this because Swarming has no idea what dimensions a given machine has, and while it would be possible for Swarming to generate a list of dimensions, that would put Swarming in charge of deciding what dimensions are available. By forcing the user to choose their own dimensions, we keep Swarming from worrying about what configurations are important to each Swarming users.
+
+Once a slave has been setup and is running, it will handle keeping its code in sync with the server. Whenever a slave is request working, it will also include a hash of its current version number. If the version number differs from the server, the machine will be redirected to download the server's code instead of getting work. Since the comparison is done solely by the hash, the slaves will also roll back to earlier versions if the server is rollbacked.
+
+Note, the slave code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms without any problems (since it is coded in python), but several issues had been encountered in the past where differences in the platforms did break parts of the slave on certain platforms.
 
 == What it Runs and How ==
-TODO-The slave basically get 2 lists in a job
-  -Zip files to download
-  -Actions to run
-  -Mention that slaves poll the server, no persistent connections, explain why
+Once a slave is setup, it will begin polling the server for work. All polls will include the machines unique ID. If a machine polls without a unique ID, the server will assign it one. The point of the IDs is to make it easy for the server to tell what slaves are making what requests. IDs where chosen to distinguish machines because the slaves connect to the server (so the server needs a way to distinguish them) and multiple slaves can have the same IP address. These IDs are not intended to be a security measure.
+
+Originally Swarming worked by having the server keep track of all the slaves and pushing the work down to them. This approach was changed when we moved off of dev app engine because we began to deal with slaves that the server was unable to connect to (but they could connect to it). Having the machines poll for work also simplified the process of matching tests with machines, since it could only happen when a machine polled for work (We use to have to check when a machine was added, when a test was added, when a machine returned a tests, etc).
+
+Once a slave has polled the server and received the test, the workflow is quite simple. The slave will download any data specified by the server (currently this is limited to zip files), then it will setup an environment as specified and run all the tests that is is given. Once all the tests have run, the slave will reconnect with the server to push the results from the test. The slave is now ready to poll the server again and acquire more work (although depending on the test settings, a slave might restart first). 
+
+The slave will also poll the server (at a frequency defined by the server) so that the server knows that the slave is still working on the test.
 
 == Server ==
 
 === Sending a Job ===
-TODO: explain how a server gets a users request and transforms it into work
+When a user wishes to run something on swarm, they just construct a TestCase (as described earlier) and send it to the server. The server validates the TestCase and then splits it into the various TestRuns. At this point the tests are ready to run and Swarming just needs a matching slave to run the tests.
 
 === Executing a Job ===
-TODO: how a server will distribute a job to the slaves
--talk about dimensions
+When a slave polls the server for work, the server will assign the highest priority test with matching configurations to the slave (if there is a priority tie, the older test will be chosen).
+
+The selection process can be a bit tricky. A slave's dimensions will include all the setting for that machines, but the TestRun's configuration will only mention the settings that it cares about. A matching slave will find that its dimensions are a super set of the ones request by the test. This created some issues when trying to match tests (mainly, the matches weren't done by queries, instead all the tests were loaded and iterated through to find a matching test). To overcome this problem, if the polling machine has a small enough list of dimension, the server can create the hash of all the subsets of the dimensions. The hashes can then be inserted into the query, and the correct test (if one exists) can be returned without the Swarming code having to manually compared the dimensions.
+
+If a machine has a lot of dimensions though, too many subsets exist so we are forced to revert to the older and slower method. 
+
+As mentioned before, the slave will ping the server to let it know that it is still running the test. If a slave doesn't poll in a while, it is considered dead and Swarming will automatically restart the job. From the user's perspective they should be unaware that the test is running again, it should just seem like it took longer than normal. The reason for the automatic retry is that a lot can cause a machine to die and it is rarely the users fault (hardware dies, network connection fails, etc). There is a limit to the number of automatic retries to prevent bad user code from easily killing a bunch of slaves with just a single TestRun.
 
 === Returning Results ===
-TODO: what the server does when the slaves return output and how it passes that information on to the server
+When the slave sends the results to the server, the results are posted and are accessible until a user manually deletes the TestRun, or the data is considered old (usually after a month).
 
 === Stats ===
-TODO: what stats does the server keep, why
+The server contains a fair amount of stats, but they can broken down into 3 mains groups:
+*stats directly about the tests (how many where there, how long did they take to run, etc)
+*stats about the queue before a test was run (i.e. how long did a test wait on the server before it was run).
+*heartbeat metrics (how many tests are running or waiting right now)
+
+These categories should provide enough information to users so that they know how health the server is (via the heartbeat, you don't want to see a huge number of pending tests) as well as what the utilization of it is (to allow reducing the number of slaves, or noticing the need for more machines).
 
 == Security ==
-TODO: server only accessible by admins or whitelisted url, there are plans to expanded this to allow users to login
+Currently only app engine admins are able to access the server, and only whitelisted machines (whitelisted via IP) can send tests or poll for them.
+There are plans to replace the whitelist with a login system, but there is not ETA for when this change might happen).
 
 == Testing Plan ==
-TODO
--Swarm is fairly well covered by python tests
--There is even an end to end test that starts up a slave and server on the local machine
--One potiental issue is that as a multiplatform system, it is possible to break one platform and not realize it, one potential idea is to use the Chromium swarm canary bots and send the tests there to ensure the 3 main platforms (mac, win and linux) don't break
+Swarming is very well tested by python tests. Most files have unit tests, and there is an end to end test to ensure the pieces all work together (The end to end test will start up a slave and server on the local machine).
 
-== Issues ==
-TODO
--Problems with datastore inconsistency in the short term
--Problems with url hickups
--Note, swarm hit a lot of this so it has been harden quite a bit to reduce the impact
+One potential issue with the testing, is that Swarming (especially the slaves) is intended to run on many operating systems, and even through python is suppose to be platform independent, several time through its development swarm has hit issues where the different OS perform differently (usually resulting in one platform breaking). Currently Swarming is tested on Linux, Mac and Windows, and seems to work on those platforms, but it might break for certain flavours.
