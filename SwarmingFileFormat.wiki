@@ -18,7 +18,7 @@ Each Swarming Case object can/must have the following attributes. Whether an att
 ||`test_case_name`||A user visible name for this Swarming Case. The name can appear in the Swarming Server console or in log files. Required.||
 ||`data`||A list of strings, which are URLs to zip files (other formats than zip will eventually be supported) that contain data files need to execute the actions. Optional.||
 ||`env_vars`||A dictionary of string keys to string values representing Environment Variables using the keys for the variable names and the values for the values. Optional.||
-||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
+||`working_dir`||A string identifying a path to a dir where the data is to be uploaded on the destination machine and where the test steps will be run. Optional. Defaults to c:\swarming on Windows, TBD on other platforms.||
 ||`admin`||Any value that evaluates to `True` specifies that the all the actions should be executed with admin privilege. Optional. Defaults to False.||
 ||`tests`||A list of Action objects that describe the list of actions to execute. See below for a complete description of this object. Optional.||
 ||`configurations`||A list of Configuration objects that describe the configurations of the machines where the actions should be executed. See below for a complete description of this object.  Required.||
