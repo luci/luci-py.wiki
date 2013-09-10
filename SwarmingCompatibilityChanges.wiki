@@ -10,6 +10,8 @@ The swarm code may at times change in a way that requires changes by users. Belo
 
 = Changes =
 
+ *rc4cf7fe18c7e
+  * The slaves are unable to update themselves from the server, because the server no longer includes the id in its response (since the slaves will now generate it themselves), but they check for that response before update. This can be fixed by either reimaging the slaves, or just temporarily adding an empty 'id' field to the response (just add long enough for all the slaves to update).
  *r347
   * MachineStats modified to hold the last date the machine was seen, instead of the last time it got a job (MachineStats needs to get cleared)
  *r339
