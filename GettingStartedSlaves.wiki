@@ -1,0 +1,39 @@
+#summary One-sentence summary of this page.
+
+= Introduction =
+
+Starting a slave is basically running a python script on boot.
+
+
+= Details =
+
+*TODO(maruel):* Totally untested.
+
+You also can connect as many slaves as you want to a server! In particular, the slaves can be running Windows, OSX or Ubuntu.
+
+{{{
+cd swarm-server/src/swarm_bot
+# TODO(maruel): Find a way to not require that.
+echo "Foo Bar" >> dimensions.in
+./slave_machine.py -a http://localhost -p 8081 dimensions.in
+}}}
+
+
+== Deployment script ==
+
+It is recommended to write a deployment script. You can use the Chromium one as an example, https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/tools/swarm_bot_setup.py.
+
+
+== Windows ==
+
+An easy way is to use auto-login + a batch file in Start Menu\Startup. This is necessary if the test you plan to use require a desktop environment. Do not forget to install python first.
+
+
+== OSX ==
+
+Launchd must be used.
+
+
+== Linux ==
+
+A cronjob on boot can be used.
