@@ -88,9 +88,22 @@ In general, you want to use `fix_test_cases.py`, because this one tries the test
   * The file must be present all the time, e.g. you cannot have it missing occasionally
 
 
-== I traced my test executable and some test cases still fail when isolated ==
+== Test cases fail in my google test executable when isolated ==
+
+To fix a broken test, the `.isolate` needs to be updated to include the new data files. The easiest way to determine which files are missing is to run:
+
+{{{
+python tools/swarm_client/fix_test_cases.py -s path/to/test_exe.isolated --gtest_filter=MyFailingTests*
+}}}
+
+This updates the `.isolate` file to include the missing files. It assumes that the new files are only needed under the current conditions however, i.e. if you're running on Windows it assumes the files are only needed on Windows. If the files are needed on different platforms, you can either run `fix_test_cases.py` on the various platforms or manually modify the `.isolate`.
+
+
+== I traced my google test executable and some test cases still fail when isolated ==
 
 Tracing is still not 100% fool proof. It may be possible you have to manually edit the `.isolate` file. This include a test case looking for the presence of a directory but never opening a file inside or other silly things like that.
+
+Worse is test cases that walks the directory tree to look for a file (yes, we've seen those). You may have to fix the test case itself.
 
 
 == I have a feature request / This looks awesome, can I contribute? ==
