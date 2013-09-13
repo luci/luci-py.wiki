@@ -1,0 +1,14 @@
+#summary Trigger tasks and get results
+
+= Introduction =
+
+`swarming.py` is the client side script to manage Swarming tasks at the command line.
+
+
+= Details =
+
+"`swarming.py help`" gives you all the help you need so only a quick overview is given here:
+
+  * "`swarming.py trigger --task <hash> <name> <shards> <googletestfilter>`" triggers a task and exits without waiting for it.
+  * "`swarming.py collect <name>`" collects results for a previously triggered task. The results can be collected multiple times without problem until they are expired on the server.
+  * "`swarming.py run`" is `trigger` + `collect` in a single command, so it is blocking.
