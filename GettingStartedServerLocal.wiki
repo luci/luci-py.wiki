@@ -2,7 +2,7 @@
 
 = Running locally =
 
-A Swarming service requires 2 servers and at least one slave. You need to swarm both the Swarming master and the Isolate Server. Then start at least one Swarming slave, which can run on the same host than the server for testing purposes.
+A Swarming service requires 2 servers and at least one slave. You need to run both the Swarming master and the Isolate Server. Then start at least one Swarming slave, which can run on the same host than the server for testing purposes.
 
 
 == Getting the App Engine SDK ==
@@ -40,18 +40,9 @@ dev_appserver.py . --host 0.0.0.0 --port 8082 --admin_port 8002
 }}}
  
 
-== Swarming slave ==
+== Slaves ==
 
-*TODO(maruel):* Totally untested.
-
-You can connect a slave directly on the same host than the server for testing purposes. You also can connect as many slaves as you want! In particular, the slaves can be running Windows, OSX or Ubuntu.
-
-{{{
-cd swarm-server/src/swarm_bot
-# TODO(maruel): Find a way to not require that.
-echo "Foo Bar" >> dimensions.in
-./slave_machine.py -a http://localhost -p 8081 dimensions.in
-}}}
+Now that you have a server up and running, you'll need GettingStartedSlaves to connect  at least one slave to your master.
 
 
 == Triggering your first job ==
@@ -83,4 +74,5 @@ cd swarm-client
 
 
 = Try it on App Engine =
-Now that your ran successfully a test, it's time to try it on a distributed architecture; GettingStartedServerAppEngine.
+
+Now that your ran successfully a end-to-end setup, it's time to try it on a distributed architecture; GettingStartedServerAppEngine.
