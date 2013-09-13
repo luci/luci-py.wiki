@@ -13,3 +13,8 @@ appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
 }}}
 
 *TODO(maruel)* Configure the datastore, configure CloudStorage, white list IPs, add admins.
+
+
+= Slaves =
+
+Now that you have a server up and running, you'll need GettingStartedSlaves.
