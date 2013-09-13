@@ -42,6 +42,13 @@ Here is an example of a minimal .isolate file, assuming the command to run is th
 The `EXECUTABLE_SUFFIX` gyp variable is automatically set to `".exe"` on Windows and empty on the other OSes.
 
 
+== Useful subcommands ==
+
+  * "`isolate.py check`" compiles a `.isolate` into a `.isolated`.
+  * "`isolate.py archives`" does the equivalent of `check`, then uses `isolateserver.py` to archive the isolated tree.
+  * "`isolate.py run`" runs the test locally isolated, so you can verify for any failure specific to isolated testing.
+
+
 = Isolating your Google Test =
 
   1. Skim [IsolateDesign#Description] to understand the overall `.isolate` format.
@@ -61,6 +68,13 @@ All you need to do is to commit the updated `.isolate` file!
 {{{
 python path/to/fix_test_cases.py --isolated out/Release/base_unittests.isolated
 }}}
+
+
+== isolate_test_cases.py ==
+
+Traces a google-test executable and updates the `.isolate` file. It takes an `.isolated` file as input, traces every test case individually and then merges the results back into the `.isolate` file. This script makes it easy to add dependencies to a new `.isolate` file.
+
+In general, you want to use `fix_test_cases.py`, because this one tries the test cases first and only traces if the test case failed when run isolated.
 
 
 = FAQ =
