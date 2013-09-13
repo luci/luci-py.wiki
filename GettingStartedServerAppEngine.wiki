@@ -7,12 +7,30 @@ This requires paying account for [https://cloud.google.com/products/ App Engine]
 
 = Details =
 
+== Reserve names ==
+
+  * Visit https://appengine.google.com and register two instances. For documentation purposes, we'll name them `my-isolate-server` and `my-swarming-server`.
+  * Add admins as needed.
+
+
+== Deploy ==
+
 {{{
+cd swarming/
 appcfg.py update isolate-server --oauth2 -A my-isolate-server -V tip 
 appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
 }}}
 
-*TODO(maruel)* Configure the datastore, configure CloudStorage, white list IPs, add admins.
+
+== Whitelisting IPs ==
+
+  * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
+  * Swarming: https://my-swarming-server.appspot.com/secure/user_profile
+
+
+== Cloud Storage configuration ==
+
+Visit https://my-isolate-server.appspot.com/restricted/gs_config to configure the GS bucket, private key and client id.
 
 
 = Slaves =
