@@ -41,6 +41,8 @@ cd swarm-server/src/swarm_bot
 # TODO(maruel): Find a way to not require that.
 echo "{'os': 'windows'}" >> dimensions.in
 ./slave_machine.py -a http://localhost -p 8081 dimensions.in
+# OR
+./slave_machine.py -a https://my-swarming-server.appspot.com -p 443 dimensions.in
 }}}
 
 
@@ -83,3 +85,13 @@ If you setup your slave machine to run as a cron job, be aware that environment 
 == Debugging ==
 
 If you need to debug your tasks directly, you can run them in the same environment as Swarming runs them with the script `swarm_bot/local_test_runner.py`.
+
+
+= Try it out =
+
+{{{
+git clone https://code.google.com/p/swarming.client client
+cd client/example
+python run_example_swarm.py --help
+python run_example_swarm.py --isolate-server https://my-isolate-server.appspot.com/ --swarming https://my-swarm-master.appspot.com/
+}}}
