@@ -14,6 +14,8 @@ To be able to run an executable along with all its run dependencies from an arbi
 
 = Overview =
 
+*Goal:* Provide a DSL to describe runtime dependencies in the tersest readable and editable format for both human and machine.
+
 The process works as follow:
   * Current unit tests are traced with the TracingToolsDesign to generate `.isolate` files.
   * The `.isolate` file describes the dependencies depending on build variable, e.g. depending on the OS, build flavor, etc.
