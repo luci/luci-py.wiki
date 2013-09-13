@@ -37,3 +37,8 @@ Launchd must be used.
 == Linux ==
 
 A cronjob on boot can be used.
+
+
+== Whitelisting ===
+
+For security and privacy reasons, each user and slave machine should be "whitelisted" by a user to allow them to post tests to their account and run them, respectively. If not, posting tests and polling for jobs will result in a "403 Forbidden" response from Swarming. For details on how to whitelist a machine see SwarmingSecurityAndPrivacy.
