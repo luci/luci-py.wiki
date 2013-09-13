@@ -11,6 +11,8 @@ Starting a slave is basically running a python script on boot.
 
 You also can connect as many slaves as you want to a server! In particular, the slaves can be running Windows, OSX or Ubuntu.
 
+You need to provide the slave with its configurations specified by a dimensions file, as explained in SwarmingConfigurationDimensions. 
+
 {{{
 cd swarm-server/src/swarm_bot
 # TODO(maruel): Find a way to not require that.
@@ -39,6 +41,16 @@ Launchd must be used.
 A cronjob on boot can be used.
 
 
-== Whitelisting ===
+== Whitelisting slaves on the server ===
 
 For security and privacy reasons, each user and slave machine should be "whitelisted" by a user to allow them to post tests to their account and run them, respectively. If not, posting tests and polling for jobs will result in a "403 Forbidden" response from Swarming. For details on how to whitelist a machine see SwarmingSecurityAndPrivacy.
+
+
+== Words of warning ==
+
+If you setup your slave machine to run as a cron job, be aware that environment variables are correctly set as expected. In one case the LANG variable had no value, even through it was set normally. This results in a test that would fail if the slave machine starts as a cron job but pass if it is run manually. See http://www.logikdev.com/2010/02/02/locale-settings-for-your-cron-job/ for more details.
+
+
+== Debugging ==
+
+If you need to debug your tasks directly, you can run them in the same environment as Swarming runs them with the script `swarm_bot/local_test_runner.py`.
