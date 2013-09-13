@@ -5,7 +5,8 @@
 
 = Introduction =
 
-`isolate.py` wraps the vast majority of the client side code relating to executable isolation.
+  * `isolate.py` wraps the vast majority of the client side code relating to executable isolation.
+  * "`isolate.py help`" gives you all the help you need so only a quick overview is given here.
 
 
 = Isolating your Google Test =
@@ -54,7 +55,14 @@ python path/to/fix_test_cases.py --isolated out/Release/base_unittests.isolated
 }}}
 
 
-<br>
+= Other =
+
+"`isolate.py`" wraps usage for tracing, compiling, archiving and even running a test isolated locally.
+
+Look at the help page for more information.
+
+`isolate.py` doesn't know about google test, for google test specific commands, please refer to the scripts in the subdirectory `googletest/` by running `googletest/README.py`.
+
 
 = FAQ =
 
