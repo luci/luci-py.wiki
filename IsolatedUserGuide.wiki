@@ -1,33 +1,44 @@
 #summary Archive and run your isolated test.
+<wiki:toc max_depth="3" />
 
 = Introduction =
 
 `isolateserver.py` ia the client side code relating to isolated executable.
 
 
-= Archiving your test =
+= Details =
 
-You can use "`isolateserver.py archive <file>`" to archive a single file.
-
-_TODO_: You can use "`isolateserver.py archive --isolated <.isolated>`" to archive an isolated tree. In the meantime, "`isolate.py archive --isolated <.isolated>`" will work just fine.
+"`isolateserver.py help`" gives you all the help you need so only a quick overview is given here.
 
 
-= Downloading a isolated archive or a single file =
+== Archiving ==
+
+  * Archive a single file: "`isolateserver.py archive <file> --isolate-server https://host`"
+  * Archive an isolated tree: "`isolate.py archive --isolated <.isolated> -o https://host`"
+
+_TODO_: Archive an isolated tree with: "`isolateserver.py archive --isolated <.isolated>`" 
+
+
+== Downloading ==
 
 A common use case is when a Continuous Integration builder or a Pre Commit builder archived a build that you want to investigate locally.
 
-CLI:
-  * Fetch the whole isolated tree : "`isolateserver.py download --isolated <.isolated>`"
-  * Fetch a single file: "`isolateserver.py download --file <hash> <destination>`"
-  * Use "`isolateserver.py help`" for more information.
 
-Web:
-  * Uou can always point your web browser at https://isolateserver/content/retrieve/default-gzip/hash_of_the_file to download a single file from there.
+=== CLI ===
+
+  * Fetch the whole isolated tree : "`isolateserver.py download --isolated <.isolated> --isolate-server https://host` "
+  * Fetch a single file: "`isolateserver.py download --file <hash> <destination> --isolate-server https://host`"
+
+
+=== Web ===
+
+  * Point your web browser at https://host/content/retrieve/default-gzip/hash_of_the_file to download a single file from there.
   * _TODO_: Browsing a .isolated tree directly from the web browser would be possible via javascript.
 
 
-= Running an isolated test =
+== Running an isolated test ==
 
-You can use "`run_isolated.py --hash <sha1>`" to run a test archived on an isolate server. Use `--help` for more information.
+  * Run test archived on an isolate server: "`run_isolated.py --hash <.isolated sha1> --isolate-server https://host`"
+  * Use `run_isolated.py --help` for more information.
 
-Note that `run_isolated.py` will automatically create a local cache on your behalf. If you do not want this, do not use `run_isolated.py`. Use "`isolateserver.py download`" and run the command manually.
+Note that `run_isolated.py` will automatically create a local cache on your behalf. _If you do not want this_, do not use `run_isolated.py`. Use "`isolateserver.py download`" and run the command manually.
