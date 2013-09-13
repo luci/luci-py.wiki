@@ -6,17 +6,17 @@
 `isolateserver.py` ia the client side code relating to isolated executable.
 
 
-= Details =
+= Overview =
 
-"`isolateserver.py help`" gives you all the help you need so only a quick overview is given here.
+  * "`isolateserver.py help`" gives you all the help you need so only a quick overview is given here.
+  * "`isolate.py archive`" is a shortcut to compile a `.isolate` into a `.isolated` file _and_ archive the tree to an Isolate Server.
 
 
 == Archiving ==
 
   * Archive a single file: "`isolateserver.py archive <file> --isolate-server https://host`"
-  * Archive an isolated tree: "`isolate.py archive --isolated <.isolated> -o https://host`"
-
-_TODO_: Archive an isolated tree with: "`isolateserver.py archive --isolated <.isolated>`" 
+  * Archive an .isolate tree: "`isolate.py archive --isolated <.isolated> -o https://host`"
+  * Archive an .isolated tree: "`isolateserver.py archive --isolated <.isolated> --isolate-server https://host`" 
 
 
 == Downloading ==
