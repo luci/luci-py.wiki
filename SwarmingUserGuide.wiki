@@ -1,7 +1,11 @@
 #summary This User Guide described how to use Swarming.
 <wiki:toc max_depth="3" />
+
 = Introduction =
+
 The goal of the Swarming project is to simplify running tasks on multiple remote machines. It provides a set of independent Python scripts that can be used individually or in combination to reach different levels of automation.
+
+
 == Birds eye view ==
 
 The Swarming server app uses the Swarming server module to deal with both user machines and slave machines. A user machine is one that posts tests to Swarming and expects results. A slave machine is one that runs tests as specified by the user and returns results. Note that user and slave are logical roles, i.e., a single machine can run the Swarming server and act as a user and slave at the same time.
@@ -12,30 +16,29 @@ Each test is defined in the form of a Swarming file, a multi-config Swarming Cas
 
 A slave machine has its own configurations, and periodically polls the Swarming server for jobs. When a slave machine is matched with a Swarming run, the server sends the test configurations and local runner script required to run the test to the slave. The local runner is then responsible to download the necessary files on the slave machine, run the tasks and send the result back to a specified URL (as all prescribed in the Swarming file). The local runner can also be used directly as needed (e.g., to debug a failure).
 
+
 = How to =
-== 1 Use the server ==
+
+== Use the server ==
+
 At the highest level of automation, you can use the Swarming server to send your tasks to multiple slave machines. You need to create a [http://code.google.com/p/swarming/wiki/SwarmFileFormat Swarming file] containing a Swarming Case object which specifies all the information needed to run the tasks as well as a list of slave machine configurations where the tasks should be run, and where to send the results.
-=== Running the Swarming server ===
-To run a Swarming server, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/server/start_server.py start_server.py] script to start the server. You can check the main webpage of Swarming to see the state of your tests.
 
 === Creating a Swarming file ===
+
 You can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/swarm_generator.py swarm generator] base class to write a script generating your swarm file.
 
+
 === Posting Tests ===
+
 Then, you can use the [http://code.google.com/p/swarming/source/browse/trunk/src/tools/post_test.py post_test] script to send your Swarming file to the Swarming server. The new test will show on the main webpage as pending until it is matched with slave machines.
 
-=== Running Slaves ===
-A machine that runs [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/slave_machine.py slave_machine] is a slave machine. You need to provide the slave with its configurations specified by a [http://code.google.com/p/swarming/wiki/ConfigurationDimensions "Dimensions File"]. After that, the slave will periodically poll the Swarming server for tests and do the rest.
 
-If you setup your slave machine to run as a cron job, be aware that sometimes some environment variables are correctly set as expected. In one case the LANG variable had no value, even through it was set normally. This resulted in a test that would fail if the slave machine started as a cron job, but pass if it was started manually. See [http://www.logikdev.com/2010/02/02/locale-settings-for-your-cron-job/ "more details"].
 
-== And off you go ...===
-For security and privacy reasons, each user and slave machine should be "whitelisted" by a user to allow them to post tests to their account and run them, respectively. If not, posting tests and polling for jobs will result in a "403 Forbidden" response from Swarming. For details on how to whitelist a machine see [http://code.google.com/p/swarming/wiki/SecurityAndPrivacy].
 
-== 2 Run directly on the machine ==
-If you need to debug your tasks directly on the machine that runs them, you can still run them in the same environment as Swarming runs them, using the [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner]. 
 = Details =
+
 == Starting the Swarming server ==
+
 To use the start server script, you need to install the [http://twistedmatrix.com/trac/wiki/Downloads twisted] package for python. Here's what you get if you run with `-h`.
 {{{
 Usage: start_server.py [options]
@@ -68,7 +71,10 @@ Options:
 So you can specify where you would want to write the log files, how many you want to ring through, as well which base name you would like to use. By default, you will get them called swarm_logs in the current working folder.
 
 Since the Swarming server runs as an AppEngine app, you need to have the [http://code.google.com/appengine/downloads.html AppEngine SDK] installed. Then you can use the `-a` arguments to specify the pieces of the command line to run the development app server. It will run the app you specify.
+
+
 == Generating a Swarming file ==
+
 As described in the file comments:
 {{{
 # The typical usage is to create a derived class that overrides some of the
@@ -201,6 +207,7 @@ Options:
                         Defaults to 8080
 }}}
 
+
 == Using the local test runner directly ==
 
 The [http://code.google.com/p/swarming/source/browse/trunk/src/test_runner/local_test_runner.py local test runner] script is very easy to use. But as for the remote test run script described above, it needs to be copied to the root folder until we fix Issue 6.
@@ -222,4 +229,5 @@ Options:
   -v, --verbose         Set logging level to INFO. Optional. Defaults to ERROR
                         level.
 }}}
+
 Enjoy!
