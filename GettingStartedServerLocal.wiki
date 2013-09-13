@@ -83,4 +83,4 @@ cd swarm-client
 
 
 = Try it on App Engine =
-Now that your ran successfully a test, it's time to try it on a distributed architecture; GettingStartedAppEngine.
+Now that your ran successfully a test, it's time to try it on a distributed architecture; GettingStartedServerAppEngine.

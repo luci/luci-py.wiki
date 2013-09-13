@@ -35,4 +35,4 @@ echo "machine code.google.com login <email address> password <code.google.com pa
 
 = Try it out! =
 
-Once you got the sources, you can try it out locally: GettingStartedLocally.
+Once you got the sources, you can try it out locally: GettingStartedServerLocal.
