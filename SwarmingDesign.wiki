@@ -1,4 +1,5 @@
 #summary Lightweight distribution server with a legion of dumb slaves.
+<wiki:toc max_depth="3" />
 
 = Objective =
 
@@ -38,21 +39,21 @@ The communication of tests between users and the server, or the server and the s
 For the following formats, the best way to see what input is accepted at this time (as well as what it does) it to look test_request_message.py.
 
 
-=== TestCase ===
+=== `TestCase` ===
 
 The TestCase format is what user will send to Swarming when sending a test. A single TestCase can specify multiple platforms to run on, and request multiple machines per platform. Any settings that the user sets in the TestCase will apply to all the tests that it triggers, to limit a test or setting to a subset, modify the appropriate TestConfiguration. 
 
 This JSON file is the only way a user can control any of the settings on a slave machine. There is no other way for a user to impact what conditions a test is run under.
 
 
-=== TestConfigurations ===
+=== `TestConfigurations` ===
 
 TestConfigurations is where the user specifies the actually machines that they wish to run on (through the dimensions), as well as how many machines should be used.
 
 Any settings here will override the TestCase settings, but the tests will be added to the TestCase tests.
 
 
-=== TestRun ===
+=== `TestRun` ===
 
 TestRun is the format that the server uses to talk to the slaves. A single TestRun is created for each machine that is needed. This will contain the high level information that all the tests shares as well as the low level information unique to this particular run (such as what is the index of this given test for the its configuration).
 
