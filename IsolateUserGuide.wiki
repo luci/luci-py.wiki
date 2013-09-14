@@ -41,6 +41,8 @@ Here is an example of a minimal .isolate file, assuming the command to run is th
 
 The `EXECUTABLE_SUFFIX` gyp variable is automatically set to `".exe"` on Windows and empty on the other OSes.
 
+Working on Chromium? You are not done yet! You need to create a GYP target too, check out http://dev.chromium.org/developers/testing/isolated-testing/for-swes
+
 
 == Useful subcommands ==
 
