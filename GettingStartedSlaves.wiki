@@ -13,7 +13,7 @@ Starting a slave is basically running a python script on boot.
 You also can connect as many slaves as you want to a server! In particular, the slaves can be running Windows, OSX or Ubuntu.
 
 
-== Bootstrapping ==
+== Bootstrapping Scripts ==
 
 *TODO(maruel):* This shouldn't reference chromium tree.
 
@@ -26,6 +26,15 @@ svn co http://src.chromium.org/chrome/trunk/tools/build/scripts/tools/swarm_boot
 cd bootstrap 
 python swarm_bootstrap.py
 }}}
+
+
+=== Bootstrapping Manually ===
+
+If you want to manually bootstrap a slave there are 3 basic steps to follow.
+  # Download the slave code from the server ($(swarm_server)/get_slave_code)
+  # Add a dimension.in file so the slave knows what its dimensions are
+  # Run slave_machine.py, passing in the require flags (the server url, the dimension file, etc)
+
 
 
 == Configuration ==
