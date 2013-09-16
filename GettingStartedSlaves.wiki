@@ -28,7 +28,7 @@ python swarm_bootstrap.py
 }}}
 
 
-=== Bootstrapping Manually ===
+== Bootstrapping Manually ==
 
 If you want to manually bootstrap a slave there are 3 basic steps to follow.
   # Download the slave code from the server ($(swarm_server)/get_slave_code)
