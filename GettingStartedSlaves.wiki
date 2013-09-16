@@ -15,8 +15,6 @@ You also can connect as many slaves as you want to a server! In particular, the 
 
 == Bootstrapping Scripts ==
 
-*TODO(maruel):* This shouldn't reference chromium tree.
-
 An example of a full slave boot strap is `swarm_bot_setup.py` which is used by chromium. This flags passed to this script will initialize a specified machine as a swarm slave. The 'swarm_bootstrap.py' script will initialize the machine it is currently running on to become a swarm slave (this is also a chromium specific script).
 
 It is probably helpful to look at this script if you want to create your own bootstrap process.
