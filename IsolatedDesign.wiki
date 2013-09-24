@@ -56,7 +56,8 @@ A `.isolated` file is `.isolate` file processed by `isolate.py`. It lists the ex
 === Description ===
 
 The root is a dictionary with the following keys:
-  * `command`: exact command to run.
+  * `algo`: Hashing algorithm used to hash the content. Normally `'sha-1'`.
+  * `command`: exact command to run as a list.
   * `files`: list of dictionary, each key being the relative file path, and the entry being a dict determining the properties of the file. Exactly one of `h` or `l` must be present. `m` must be present only on POSIX systems.
     * `h`: file content's SHA-1
     * `l`: link destination iff a symlink
@@ -66,6 +67,7 @@ The root is a dictionary with the following keys:
   * `os`: required OS to run the executable, currently 'linux', 'mac' or 'win'.
   * `read_only`: boolean to specify if all the files should be read-only. This will be eventually enforced.
   * `relative_cwd`: relative directory inside the temporary directory tree when the command should be executed from.
+  * `version`: always `'1.0'`. Increment the minor version for non breaking changes and the major version if code written for a previous version shouldn't be able to parse it.
 
 
 === Arbitrary split vs recursive trees ===
