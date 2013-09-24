@@ -1,8 +1,11 @@
 #summary High performance Infrastructure to run an executable with all its dependencies mapped in.
 
+<wiki:toc max_depth="3" />
+
 = Objective =
 
 Enables running an executable on an arbitrary machine by describing the executable's runtime dependency efficiently. Archival and retrieval of the needed files scale sub-linearly. Stale files are evicted from the cache automatically.
+
 
 = Background =
 
