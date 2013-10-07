@@ -13,6 +13,11 @@ Starting a slave is basically running a python script on boot.
 You also can connect as many slaves as you want to a server! In particular, the slaves can be running Windows, OSX or Ubuntu.
 
 
+== Right-sizing slaves ==
+
+Visit SwarmingSlaveSizing for details about how to chose the right amount of CPU/RAM/Disk space depending on the use case.
+
+
 == Bootstrapping Scripts ==
 
 An example of a full slave boot strap is `swarm_bot_setup.py` which is used by chromium. This flags passed to this script will initialize a specified machine as a swarm slave. The 'swarm_bootstrap.py' script will initialize the machine it is currently running on to become a swarm slave (this is also a chromium specific script).
