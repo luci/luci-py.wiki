@@ -68,7 +68,7 @@ An does-it-all wrapper script that:
 
 All you need to do is to commit the updated `.isolate` file!
 {{{
-python path/to/fix_test_cases.py --isolated out/Release/base_unittests.isolated
+python path/to/googletest/fix_test_cases.py --isolated out/Release/base_unittests.isolated
 }}}
 
 
@@ -95,7 +95,7 @@ In general, you want to use `fix_test_cases.py`, because this one tries the test
 To fix a broken test, the `.isolate` needs to be updated to include the new data files. The easiest way to determine which files are missing is to run:
 
 {{{
-python tools/swarm_client/fix_test_cases.py -s path/to/test_exe.isolated --gtest_filter=MyFailingTests*
+python path/to/googletest/fix_test_cases.py -s path/to/test_exe.isolated --gtest_filter=MyFailingTests*
 }}}
 
 This updates the `.isolate` file to include the missing files. It assumes that the new files are only needed under the current conditions however, i.e. if you're running on Windows it assumes the files are only needed on Windows. If the files are needed on different platforms, you can either run `fix_test_cases.py` on the various platforms or manually modify the `.isolate`.
