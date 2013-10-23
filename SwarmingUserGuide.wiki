@@ -15,7 +15,7 @@ If you just want to run something remotely, you can use the `run` command. It is
 swarming.py run --swarming <host> --isolate-server <isolate_host> <isolated|hash>
 }}}
 
-The `<hash>` is what `isolate.py archive` gave you. See IsolateUserGuide for more information. A path to a `.isolated` file will work too.
+The `<hash>` is what `isolate.py archive` gave you. See IsolatedUserGuide for more information. A path to a `.isolated` file will work too.
 
 
 = Advanced =
