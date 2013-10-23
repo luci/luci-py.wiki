@@ -14,9 +14,10 @@
 
 == Archiving ==
 
-  * Archive a single file: "`isolateserver.py archive <file> --isolate-server https://host`"
+If you want to upload a test to the isolate server, you want the first command:
+
   * Archive an .isolate tree: "`isolate.py archive --isolated <.isolated> -o https://host`"
-  * Archive an .isolated tree: "`isolateserver.py archive --isolated <.isolated> --isolate-server https://host`" 
+  * Archive a single file: "`isolateserver.py archive <file> --isolate-server https://host`"
 
 
 == Downloading ==
