@@ -10,6 +10,6 @@
 = Overview =
 
 
-  * "`swarming.py trigger --task <hash> <name> <shards> <googletestfilter>`" triggers a task and exits without waiting for it.
-  * "`swarming.py collect <name>`" collects results for a previously triggered task. The results can be collected multiple times without problem until they are expired on the server.
-  * "`swarming.py run`" is `trigger` + `collect` in a single command, so it is blocking.
+  * "`swarming.py trigger --swarming <host> --task <hash> <name> <shards> <googletestfilter>`" triggers a task and exits without waiting for it.
+  * "`swarming.py collect --swarming <host> <name>`" collects results for a previously triggered task. The results can be collected multiple times without problem until they are expired on the server.
+  * "`swarming.py run --swarming <host>`" is `trigger` + `collect` in a single command, so it is blocking.
