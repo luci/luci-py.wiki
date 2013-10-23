@@ -7,9 +7,34 @@
 "`swarming.py help`" gives you all the help you need so only a quick overview is given here:
 
 
-= Overview =
+= Basic =
+
+If you just want to run something remotely, you can use the `run` command. It is going to block until the command has completely run remotely.
+
+{{{
+swarming.py run --swarming <host> --isolate-server <isolate_host> <isolated|hash>
+}}}
+
+The `<hash>` is what `isolate.py archive` gave you. See IsolateUserGuide for more information. A path to a `.isolated` file will work too.
 
 
-  * "`swarming.py trigger --swarming <host> --isolate-server <isolate_host> --task <hash> <name> <shards> <googletestfilter>`" triggers a task and exits without waiting for it.
-  * "`swarming.py collect --swarming <host> <name>`" collects results for a previously triggered task. The results can be collected multiple times without problem until they are expired on the server.
-  * "`swarming.py run --swarming <host> --isolate-server <isolate_host> <isolated|hash>`" is `trigger` + `collect` in a single command, so it is blocking.
+= Advanced =
+
+The buildbot slaves uses `trigger` + `collect`, so they can do multiple things simultaneously. The general is that you trigger all the tests you want to run immediately, then collect the results.
+
+
+== Triggering ==
+
+Triggers a task and exits without waiting for it:
+{{{
+swarming.py trigger --swarming <host> --isolate-server <isolate_host> --task <hash> <name> <shards> <googletestfilter>
+}}}
+
+
+== Collecting results ==
+
+Collects results for a previously triggered task. The results can be collected multiple times without problem until they are expired on the server. This means you can collect again data run from a job triggered via `run`.
+
+{{{
+swarming.py collect --swarming <host> <name>
+}}}
