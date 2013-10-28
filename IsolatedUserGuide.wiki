@@ -3,7 +3,7 @@
 
 = Introduction =
 
-`isolateserver.py` ia the client side code relating to isolated executable.
+`isolateserver.py` is the client side code relating to isolated executable.
 
 
 = Overview =
