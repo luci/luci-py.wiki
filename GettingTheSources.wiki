@@ -29,7 +29,6 @@ echo "machine code.google.com login <email address> password <code.google.com pa
 
 = Caveats =
 
-  * `client` is still primarily hosted on the chromium source tree and is being transferred out.
   * `swarming-server` is still a Google internal source dumped project and is being transferred out.
 
 
