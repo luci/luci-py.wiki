@@ -1,0 +1,5 @@
+#summary Filing bug reports
+
+= Out of order =
+
+The issue list is temporarily moved to an internal issue tracker. It should be back public around Spring 2014. In the meantime, feel free to contact the mailing list listed at [https://code.google.com/p/swarming/] for any bug report or feature request.
