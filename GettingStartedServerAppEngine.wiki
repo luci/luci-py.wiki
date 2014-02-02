@@ -1,19 +1,23 @@
 #summary How to run the Swarming infrastructure on App Engine
 
+<wiki:toc max_depth="2" />
+
 = Introduction =
 
-This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/ Compute Engine] is an excellent candidate to be used for the Swarming slaves.
+This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/compute-engine/ Compute Engine] is an excellent candidate to be used for the Swarming slaves.
 
 
-= Details =
+= Details to get a server up and running =
 
-== Reserve names ==
+== 1. Reserve instance names ==
 
   * Visit https://appengine.google.com and register two instances. For documentation purposes, we'll name them `my-isolate-server` and `my-swarming-server`.
   * Add admins as needed.
 
 
-== Deploy ==
+== 2. Deploy ==
+
+*TODO(maruel): This is stale.*
 
 {{{
 cd swarming/
@@ -22,17 +26,19 @@ appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
 }}}
 
 
-== Whitelisting IPs ==
+== 3. Whitelisting IPs for bots ==
+
+*TODO(maruel): This is stale.*
 
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
   * Swarming: https://my-swarming-server.appspot.com/secure/user_profile
 
 
-== Cloud Storage configuration ==
+== 4. Cloud Storage configuration ==
 
 Visit https://my-isolate-server.appspot.com/restricted/gs_config to configure the GS bucket, private key and client id.
 
 
 = Slaves =
 
-Now that you have a server up and running, you'll need GettingStartedSlaves.
+Now that you have a server up and running, you'll need GettingStartedSlaves before triggering a task.
