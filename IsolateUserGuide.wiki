@@ -60,23 +60,30 @@ Working on Chromium? You are not done yet! You need to create a GYP target too, 
 
 == fix_test_cases.py ==
 
-An does-it-all wrapper script that:
-  * runs the test cases in an isolated configuration with `isolate.py run`.
-  * extracts the test cases that failed.
-  * traces them and update the `.isolate` file.
-  * and loops until no progress is done.
+`fix_test_cases.py` a front-end to isolate_test_cases.py that is a does-it-all wrapper script that:
+  * `test_cases_to_try = <all test cases>`
+  * `while test_cases_to_try is not empty`
+    * runs all test cases in `test_cases_to_try` in an isolated configuration with `isolate.py run`.
+    * extracts the test cases that failed.
+      * if the test cases that failed == the previous run, abort because no progress was done.
+    * traces them and update the `.isolate` file.
+  * Write updated `.isolate` file.
+
+The general idea is that it is much faster to run all the test cases and only trace the ones that failed than to trace all the test cases.
 
 All you need to do is to commit the updated `.isolate` file!
 {{{
 python path/to/googletest/fix_test_cases.py --isolated out/Release/base_unittests.isolated
 }}}
 
+What if you want to fix a single or a few test cases? Use `isolate_test_cases.py`.
+
 
 == isolate_test_cases.py ==
 
-Traces a google-test executable and updates the `.isolate` file. It takes an `.isolated` file as input, traces every test case individually and then merges the results back into the `.isolate` file. This script makes it easy to add dependencies to a new `.isolate` file.
+`isolate_test_cases.py` traces one, many or all test cases in a googletest executable and updates the `.isolate` file. It takes an `.isolated` file as input, traces every test case individually and then merges the results back into the `.isolate` file. This script makes it easy to add dependencies to a new `.isolate` file.
 
-In general, you want to use `fix_test_cases.py`, because this one tries the test cases first and only traces if the test case failed when run isolated.
+`isolate_test_cases.py` doesn't try to be smart, it just does what you ask it to trace, defaulting to all test cases.
 
 
 = FAQ =
