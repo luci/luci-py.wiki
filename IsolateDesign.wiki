@@ -61,7 +61,10 @@ A `.isolate` file is a python file (not JSON!) that contains a single dict insta
     * `command`: list that describes the command to run, i.e. each argument.
     * `isolated_dependency_tracked`: list of dependencies to track, i.e. files, that can be safely tracked by a build tool, so that any modification to these files should trigger a 'build'.
     * `isolated_dependency_untracked`: list of dependencies that cannot be safely tracked. This includes file with whitespace in its path, directories or symlinks.
-    * `read_only`: an integer of value 0, 1 or 2. 0 is the default and means that the tree is created writeable. 1 means that all the files have the write bit removed (or read only bit set on Windows) so that the file are not writeable without modifying the file mode. 2 means that the directory are not writeable, so that no file can even be added. Enforcement can take different forms but the general concept is the same.
+    * `read_only`: an integer of value 0, 1 or 2. 0 is the default.
+      * 0 means that the tree is created writeable. Any file can be opened for write and modified.
+      * 1 means that all the files have the write bit removed (or read only bit set on Windows) so that the file are not writeable without modifying the file mode. This may be or not be enforced by other means.
+      * 2 means that the directory are not writeable, so that no file can even be added. Enforcement can take different forms but the general concept is the same, no modification, no creation.
   * `conditions`: list of GYP conditions, so that the content of each conditions applies only if the condition is True. Each condition contains a signle set of `variables`.
 
 Each dependency entry can be a file or a directory. If it is a directory, it must end with a '/'. Otherwise, it must not end with a '/'. '\' must not be used.
