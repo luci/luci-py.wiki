@@ -11,7 +11,9 @@
 
   1. Go into the right git submodule, for example: `cd client`
   1. Create a branch tracking origin/master: `git checkout -b my_hack origin/master`
-  1. hack and `git commit -a -m "I rock the world"`
+  1. Hack. Hack. Hack.
+  1. Write tests.
+  1. `git commit -a -m "I rock the world"`
   1. Sign the [https://developers.google.com/open-source/cla/individual Google CLA].
   1. Submit your change for review with:
 {{{
