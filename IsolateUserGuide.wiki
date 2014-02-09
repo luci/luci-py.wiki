@@ -31,6 +31,7 @@ Here is an example of a minimal .isolate file, assuming the command to run is th
           '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
         ],
         'isolate_dependency_tracked': [
+          '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
         ],
       },
     }],
@@ -47,8 +48,10 @@ Working on Chromium? You are not done yet! You need to create a GYP target too, 
 == Useful subcommands ==
 
   * "`isolate.py check`" compiles a `.isolate` into a `.isolated`.
-  * "`isolate.py archives`" does the equivalent of `check`, then uses `isolateserver.py` to archive the isolated tree.
+  * "`isolate.py archive`" does the equivalent of `check`, then uses `isolateserver.py` to archive the isolated tree.
   * "`isolate.py run`" runs the test locally isolated, so you can verify for any failure specific to isolated testing.
+
+Did I tell you about "`isolate.py help`" yet?
 
 
 = Isolating your Google Test =
