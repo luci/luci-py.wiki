@@ -27,6 +27,8 @@ If you want to push, you will be asked for your _code.google.com_ credential all
 echo "machine code.google.com login <email address> password <code.google.com password>" >> ~/.netrc
 }}}
 
+Want to contribute? See [Contributing].
+
 
 = Try it out! =
 
