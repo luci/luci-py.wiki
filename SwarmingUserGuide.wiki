@@ -27,13 +27,11 @@ The buildbot slaves uses `trigger` + `collect`, so they can do multiple things s
 
 Triggers a task and exits without waiting for it:
 {{{
-swarming.py trigger --swarming <host> --isolate-server <isolate_host> --task <hash> <name> <shards> <googletestfilter>
+swarming.py trigger --swarming <host> --isolate-server <isolate_host> --task <name> <hash>
 }}}
 
-  * `<hash>` is an `.isolated` hash.
   * `<name>` is the name you want to give to the task, like "`base_unittests`".
-  * `<shards>` is the number of shards to use, generally "`1`".
-  * `<googletestfilter>` is if you want to use a specific --gtest_filter. Generally "`*`". _Chromium specific, will be removed eventually_.
+  * `<hash>` is an `.isolated` hash.
 
 Run `help trigger` for more information.
 
