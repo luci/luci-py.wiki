@@ -1,0 +1,38 @@
+#summary Overview of the access controls
+
+= Introduction =
+
+This is the list of the access control groups.
+
+
+== swarming-users ==
+
+Members of this group can:
+  * Trigger a task.
+  * Query task the user triggered and get results.
+  * List the tasks he triggered.
+  * Cancel his own task.
+
+Members has limited visibility over the whole system.
+
+
+== swarming-bots ==
+
+Members of this group can:
+  * Run swarming_bot.zip successfully to run a bot locally. VMs that runs the bot code must be in this group via IP whitelisting.
+  * Trigger task and get results.
+
+
+== swarming-privileged-users ==
+
+Members of this group can do all of swarming-users plus:
+  * See other people's task.
+  * See all the bots connected.
+
+
+== swarming-admins ==
+
+Members of this group can do everything the swarming-privileged-users group plus:
+  * Cancel anyone's task.
+  * Delete bots.
+  * Update bootstrap.py and start_slave.py.
