@@ -24,17 +24,17 @@ Here's an hypothetical build as people normally do:
 {{{
 +----------------------------+
 |Sync and compile (5 minutes)|
-+----------------------------+
++-----------+----------------+
             |
             v
     +-------------------+
     |Test Foo (1 minute)|
-     +-------------------+
+    +-------+-----------+
             |
             v
    +--------------------+
    |Test Bar (5 minutes)|
-   +--------------------+
+   +--------+-----------+
             |
             v
  +-------------------------+
@@ -49,12 +49,12 @@ Here's how it looks like once running via Swarming:
 {{{
                             +----------------------------+
                             |Sync and compile (5 minutes)|
-                            +----------------------------+
+                            +------------+---------------+
                                          |
                                          v
                          +-----------------------------------+
                          |Archive to Isolate Server (30 secs)|
-                         +-----------------------------------+
+                         +---------------+-------------------+
                                          |
                                          |
        +-----------------------+---------+-------------+-------------------------+---------- ... --------+
@@ -141,7 +141,60 @@ TODO: the actual bot lifetime management in case of disconnection and USB bus re
 
 == Server ==
 
+== (Lack of) Single point of failure ==
+
+In general, a normal task distribution mechanism looks like:
+{{{
+         +-------+  +----+
+         |Clients|  |Bots|
+         +---+---+  +-+--+
+             |        |
+             v        v
+        +----------------+
+        |Load Balancer(s)|
+        +-------+--------+
+                |
+                v
+          +------------+
+          |Front end(s)|
+          +-----+------+
+                |
+   +------------+-------------+
+   |            |             |
+   v            v             v
++-----+ +------------+ +----------------+
+|Cache| |DB server(s)| |Task distributor|
++-----+ +------------+ +----------------+
+}}}
+
+That's a lots of server to maintain, and that if any of them goes down, you are SOL.
+
+
 == Running on AppEngine ==
+
+Here's how it looks like on AppEngine:
+{{{
++-------+  +----+
+|Clients|  |Bots|
++---+---+  +-+--+
+    |        |
+    v        v
+   +---------+
+   |AppEngine|
+   +---------+
+}}}
+
+
+=== Benefits from this design ===
+
+Here's a short list of things you don't have to care about anymore:
+   * Having to manage a single server. It's managed by Google SREs.
+   * Having to handle scaling. Need 500 frontends? Fine.
+   * Having cache sizing. Need 15gb cache? Fine.
+   * Having to handle DB size. Want to save 20Tb worth of logs? Fine.
+   * One of the frontend crashes? Who cares!
+   * DB is unavailable for 10s? Clients will retry.
+   * NoSQL means no schema update.
 
 The main caveat of running on AppEngine is that it is ~99.9% stable. This is highly unexpected from simple task scheduling services that are running on a single host. On the other hand, this single host creates a single point of failure, which is alleviated here by not having any continuously running process _at all_. All the states are always and by definition saved in the [https://developers.google.com/datastore/ Cloud DB].
 
