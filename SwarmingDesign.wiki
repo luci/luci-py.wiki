@@ -61,7 +61,7 @@ Here's how it looks like once running via Swarming:
 }}}
 That's a 5+0.5+5 = *10.5 minutes* build. What happens if you want to run a new test named "Test Extra Slow"? It's still a 10 minutes builds. _Run tests in O(1)_.
 
-What's the secret sauce to make it work efficiently in practice and lower file transfer overhead? The [IsolateDesign Isolate Server].
+What's the secret sauce to make it work efficiently in practice and lower file transfer overhead? The [IsolatedDesign Isolate Server].
 
 
 = Overview =
