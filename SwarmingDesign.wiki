@@ -44,11 +44,11 @@ TODO(maruel): Add back details about the current state. Right now, please read h
 
 == Bot ==
 
-=== Bot Preconditions and Setup ==
+=== Bootstrapping ==
 
 Only two basic assumptions are:
-  - The bot must be able to access the server through HTTPS.
-  - python 2.7 must be installed with the stock bot code.
+   * The bot must be able to access the server through HTTPS.
+   * python 2.7 must be installed with the stock bot code.
 
 
 In order to bootstrap a bot, the server provides a url which returns a zip file containing all the code required to run the bot. The bot code is configurable through the start_slave.py.
@@ -58,7 +58,7 @@ In order to bootstrap a bot, the server provides a url which returns a zip file 
 
 Once a bot has been setup and is running, it will handle keeping its code in sync with the server. Whenever a bot requests work, it also includes a hash of its current code. If the hash differs from the server, the bot is be redirected to download the server's bot code instead of getting work. Since the comparison is done solely by the hash, the bots will also roll back to earlier versions if the server is rolled back.
 
-Note, the bot code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms without any problems (since it is coded in python).
+The bot code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms using python.
 
 
 == Bot dimensions ==
@@ -70,9 +70,26 @@ These "dimensions" are used to associate tasks with the bots.
 
 == Server ==
 
+== Priority FIFO task queue ==
+
 The server implements a Priority FIFO queue based on the time of request. The Priority is a 0-255 value with lower is higher priority. The priority enforces ordering, higher priority (lower value) tasks are run first. Then tasks with the same priority are run in FIFO order.
 
 The server serializes all its state in the DB. There is *no* continuously running thread. This makes upgrading the server and rolling back trivial. When the bot code is affected by the server upgrade, the bots seamlessly upgrade after their currently running task completes.
+
+
+=== Task Scheduling ===
+
+When a bot polls the server for work, the server assign the first available matching task available.
+
+The matching is done via the dimensions of the request vs the dimensions of the bot. The bot must have all the dimensions listed on the request to be given the task. For example, it could be "os=Windows-6.1; gpu=15ad:0405".
+
+Even if the following are not well described here, this is fully working. See task_scheduler.py for more details.
+
+TODO(maruel): Describe the current selection process, how it's going to be further improved.
+
+TODO(maruel): Describe dead bot handling.
+
+TODO(maruel): Describe expired task handling.
 
 
 == Client ==
@@ -82,40 +99,27 @@ The server serializes all its state in the DB. There is *no* continuously runnin
 When a client wishes to run something on swarming, they can use the REST API (TODO: document it here) or use the client script `swarming.py trigger`.
 
 
-=== Executing a task ===
-
-When a bot polls the server for work, the server assign the highest priority test with matching configurations to the slave (if there is a priority tie, the older test will be chosen).
-
-The selection process can be a bit tricky. A slave's dimensions will include all the setting for that machines, but the TestRun's configuration will only mention the settings that it cares about. A matching slave will find that its dimensions are a super set of the ones request by the test. This created some issues when trying to match tests (mainly, the matches weren't done by queries, instead all the tests were loaded and iterated through to find a matching test). To overcome this problem, if the polling machine has a small enough list of dimension, the server can create the hash of all the subsets of the dimensions. The hashes can then be inserted into the query, and the correct test (if one exists) can be returned without the Swarming code having to manually compared the dimensions.
-
-If a machine has a lot of dimensions though, too many subsets exist so we are forced to revert to the older and slower method. 
-
-As mentioned before, the slave will ping the server to let it know that it is still running the test. If a slave doesn't poll in a while, it is considered dead and Swarming will automatically restart the job. From the user's perspective they should be unaware that the test is running again, it should just seem like it took longer than normal. The reason for the automatic retry is that a lot can cause a machine to die and it is rarely the users fault (hardware dies, network connection fails, etc). There is a limit to the number of automatic retries to prevent bad user code from easily killing a bunch of slaves with just a single TestRun.
-
-
-=== Returning Results ===
-
-When the slave sends the results to the server, the results are posted and are accessible until a user manually deletes the TestRun, or the data is considered old (usually after a month).
-
-
 === Stats ===
 
 The server contains a fair amount of stats, but they can broken down into 3 mains groups:
-*stats directly about the tests (how many where there, how long did they take to run, etc)
-*stats about the queue before a test was run (i.e. how long did a test wait on the server before it was run).
-*heartbeat metrics (how many tests are running or waiting right now)
+   * Stats directly about the tasks (how many where there, how long did they take to run, etc)
+   * Stats about the queue before a task was run (i.e. how long did a test wait on the server before it was run).
+   * Heartbeat metrics (how many tests are running or waiting right now)
 
 These categories should provide enough information to users so that they know how health the server is (via the heartbeat, you don't want to see a huge number of pending tests) as well as what the utilization of it is (to allow reducing the number of slaves, or noticing the need for more machines).
 
 
 == Security ==
 
-Currently only app engine admins are able to access the server, and only whitelisted machines (whitelisted via IP) can send tests or poll for them.
-There are plans to replace the whitelist with a login system, but there is not ETA for when this change might happen).
+The authentication is done through authentication federation (TODO: Add specific page about it). This presents a coherent view on all the associated services.
+
+There's both Google Account based and IP whitelisting based verification. Google Account verification is based on OAuth2 login flow.
 
 
 == Testing Plan ==
 
-Swarming is very well tested by python tests. Most files have unit tests, and there is an end to end test to ensure the pieces all work together (The end to end test will start up a slave and server on the local machine).
-
-One potential issue with the testing, is that Swarming (especially the slaves) is intended to run on many operating systems, and even through python is suppose to be platform independent, several time through its development swarm has hit issues where the different OS perform differently (usually resulting in one platform breaking). Currently Swarming is tested on Linux, Mac and Windows, and seems to work on those platforms, but it might break for certain flavours.
+Swarming is tested by python tests in 4 ways:
+   * Load tests, which was run in the few thousands bots and clients range.
+   * Smoke tests before committing.
+   * Unit tests.
+   * Canarying on the chromium infrastructure, to ensure the code works before deploying to prod.
