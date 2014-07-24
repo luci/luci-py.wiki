@@ -95,7 +95,7 @@ Clients trigger tasks and requests results via a REST API. It is not possible fo
 
 The communication of tasks between clients and the server, or the server and the bots, is done through REST API.
 
-*All the REST APIs are idempotent*. Retrying them in case of error is always safe. This permits transparent retry in case of failure.
+*All the REST APIs are idempotent*. (TODO not strictly true for Swarming, soon fixed) Retrying them in case of error is always safe. This permits transparent retry in case of failure.
 
 All APIs require authentication when relevant. Multiple access group levels can be defined.
 
