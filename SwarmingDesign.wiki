@@ -1,5 +1,10 @@
 #summary Lightweight distribution server with a legion of dumb slaves.
+
+*One line description*: Start running all your tests concurrently now, do not be bothered about network or device flakiness anymore.
+
+
 <wiki:toc max_depth="3" />
+
 
 = Objective =
 
