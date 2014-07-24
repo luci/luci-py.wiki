@@ -1,6 +1,10 @@
 #summary High performance Infrastructure to run an executable with all its dependencies mapped in.
 
+*One line description:* How to push 10000 files worth 2Gb in total to tens of bots within a few seconds, _even on Windows or Android_.
+
+
 <wiki:toc max_depth="3" />
+
 
 = Objective =
 
