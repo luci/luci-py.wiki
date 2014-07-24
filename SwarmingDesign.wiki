@@ -123,6 +123,17 @@ Each bot self describes itself as a dict of values that describes it. For deskto
 These "dimensions" are used to associate tasks with the bots.
 
 
+== Device Bot ==
+
+For bots that represent a device (Android, iOS, ChromeBook, whatever), multiple bots can run on a single host, _one bot per connected device to the host_. Usually via USB.
+
+In the USB case, a premade recipe to create [http://en.wikipedia.org/wiki/Udev udev] rules to fire up the bot upon connection is included. The general idea is to reduce sysadmin overhead to its minimum, configure the host once, then connect devices. No need to touch the host again afterward. The server tolerates devices going Missing In Action or the host rebooting, forcibly killing the on-going tasks. The server will retry these task in this case, since it is an _infrastructure failure_.
+
+The only sysadmin overhead remaining is to look for dead devices once in a while via the client tools or server monitoring functionality.
+
+TODO: the actual bot lifetime management in case of disconnection and USB bus reset is still vaporware.
+
+
 == Server ==
 
 == Running on AppEngine ==
