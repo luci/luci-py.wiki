@@ -39,7 +39,11 @@ Clients trigger tasks and requests results via a REST API. It is not possible fo
 
 The communication of tasks between clients and the server, or the server and the bots, is done through REST API.
 
-TODO(maruel): Add back details about the current state. Right now, please read handlers_frontend.py as it is being refactored.
+*All the REST APIs are idempotent*. Retrying them in case of error is always safe. This permits transparent retry in case of failure.
+
+All APIs require authentication when relevant. Multiple access group levels can be defined.
+
+The bot REST APIs and client REST APIs are clearly separated.
 
 
 == Bot ==
@@ -70,6 +74,20 @@ These "dimensions" are used to associate tasks with the bots.
 
 == Server ==
 
+== Running on AppEngine ==
+
+The main caveat of running on AppEngine is that it is ~99.9% stable. This is highly unexpected from simple task scheduling services that are running on a single host. On the other hand, this single host creates a single point of failure, which is alleviated here by not having any continuously running process _at all_. All the states are always and by definition saved in the [https://developers.google.com/datastore/ Cloud DB].
+
+
+== Handling flakiness ==
+
+Running on AppEngine forced us to make every subsystem to support flakiness;
+   * The server tolerates DB failure. In this case, it usually returns HTTP 500.
+   * The client and the bot handles HTTP 500 by automatically retrying with exponential backoff. This is fine because the REST APIs are safe to retry.
+   * No long lived TCP connection is ever created, so a network switch reset or flakiness network conditions are transparently handled.
+   * The task scheduler handles flaky bots by retrying the task when the bot goes Missing In Action (TODO: vaporware).
+
+
 == Priority FIFO task queue ==
 
 The server implements a Priority FIFO queue based on the time of request. The Priority is a 0-255 value with lower is higher priority. The priority enforces ordering, higher priority (lower value) tasks are run first. Then tasks with the same priority are run in FIFO order.
@@ -90,6 +108,13 @@ TODO(maruel): Describe the current selection process, how it's going to be furth
 TODO(maruel): Describe dead bot handling.
 
 TODO(maruel): Describe expired task handling.
+
+
+== Task success ==
+
+Swarming distributes tasks but it doesn't care much about the task exit code. The only trick we use is that bots currently automatically reboot when the task executed fails on desktop OSes. It fixes classes of issues especially on Windows.
+
+If any part of the scheduling, execution or processing of results fails, this is considered an infrastructure failure. Infrastructure failures are masked by (TODO: vaporware) retrying the task transparently on the next available bot.
 
 
 == Client ==
