@@ -111,9 +111,18 @@ These categories should provide enough information to users so that they know ho
 
 == Security ==
 
-The authentication is done through authentication federation (TODO: Add specific page about it). This presents a coherent view on all the associated services.
+== Authentication ==
 
-There's both Google Account based and IP whitelisting based verification. Google Account verification is based on OAuth2 login flow.
+One of the main benefit of using AppEngine is that AppEngine's authentication is used, saving many class of potential security issues.
+   * Web users are authenticated via AppEngine's native flow.
+   * Client users are authenticated via OAuth2 flow.
+   * Bots using the REST APIs can optionally be whitelisted by IPs.
+
+
+== Access control and Federation ==
+
+The access control groups are optionally federated (TODO: Add specific page about it) via services/auth_service via a master-replica model. This presents a coherent view on all the associated services.
+
 
 
 == Testing Plan ==
@@ -122,4 +131,4 @@ Swarming is tested by python tests in 4 ways:
    * Load tests, which was run in the few thousands bots and clients range.
    * Smoke tests before committing.
    * Unit tests.
-   * Canarying on the chromium infrastructure, to ensure the code works before deploying to prod.
+   * Canarying on the chromium infrastructure, to ensure the code works before deploying to prod. You can check out the buildbot doing the CI live at http://build.chromium.org/p/chromium.swarm/waterfall
