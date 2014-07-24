@@ -25,16 +25,21 @@ The server runs on [https://developers.google.com/appengine/ AppEngine] and is t
 
 == Bots ==
 
-Each Swarming bot is intended to be extremely dumb and replaceable. These workers have a very limited understanding of the system. Each bot polls the server for a task. If the server hands a task, the bot runs the associated commands and then pipe the output back to the server.
+Each Swarming bot is intended to be extremely dumb and replaceable. These workers have a very limited understanding of the system and access the server via a REST API. Each bot polls the server for a task. If the server hands a task, the bot runs the associated commands and then pipe the output back to the server.
+
+
+== Clients ==
+
+Clients trigger tasks and requests results via a REST API. It is not possible for the client to access bots directly, no interactivity is provided by design.
 
 
 = Detailed Design =
 
-== Test Formats ==
+== APIs ==
 
 The communication of tasks between clients and the server, or the server and the bots, is done through REST API.
 
-TODO(maruel): Add back details about the current state.
+TODO(maruel): Add back details about the current state. Right now, please read handlers_frontend.py as it is being refactored.
 
 
 == Bot ==
@@ -45,34 +50,41 @@ Only two basic assumptions are:
   - The bot must be able to access the server through HTTPS.
   - python 2.7 must be installed with the stock bot code.
 
+
 In order to bootstrap a bot, the server provides a url which returns a zip file containing all the code required to run the bot. The bot code is configurable through the start_slave.py.
 
-Once a bot has been setup and is running, it will handle keeping its code in sync with the server. Whenever a bot requests work, it also includes a hash of its current code. If the hash differs from the server, the bot is be redirected to download the server's bot code instead of getting work. Since the comparison is done solely by the hash, the bots will also roll back to earlier versions if the server is rollbacked.
+
+== Self updating ==
+
+Once a bot has been setup and is running, it will handle keeping its code in sync with the server. Whenever a bot requests work, it also includes a hash of its current code. If the hash differs from the server, the bot is be redirected to download the server's bot code instead of getting work. Since the comparison is done solely by the hash, the bots will also roll back to earlier versions if the server is rolled back.
 
 Note, the bot code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms without any problems (since it is coded in python).
 
 
-== What it Runs and How ==
+== Bot dimensions ==
 
-Once a slave is setup, it will begin polling the server for work. All polls will include the machines unique ID. If a machine polls without a unique ID, the server will assign it one. The point of the IDs is to make it easy for the server to tell what slaves are making what requests. IDs where chosen to distinguish machines because the slaves connect to the server (so the server needs a way to distinguish them) and multiple slaves can have the same IP address. These IDs are not intended to be a security measure.
+Each bot self describes itself as a dict of values that describes it. For desktop OSes, it's about the OS and hardware properties. For devices, it's about the device, not about the host driving it.
 
-Originally Swarming worked by having the server keep track of all the slaves and pushing the work down to them. This approach was changed when we moved off of dev app engine because we began to deal with slaves that the server was unable to connect to (but they could connect to it). Having the machines poll for work also simplified the process of matching tests with machines, since it could only happen when a machine polled for work (We use to have to check when a machine was added, when a test was added, when a machine returned a tests, etc).
-
-Once a slave has polled the server and received the test, the workflow is quite simple. The slave will download any data specified by the server (currently this is limited to zip files), then it will setup an environment as specified and run all the tests that is is given. Once all the tests have run, the slave will reconnect with the server to push the results from the test. The slave is now ready to poll the server again and acquire more work (although depending on the test settings, a slave might restart first). 
-
-The slave will also poll the server (at a frequency defined by the server) so that the server knows that the slave is still working on the test.
+These "dimensions" are used to associate tasks with the bots.
 
 
 == Server ==
 
-=== Sending a Job ===
+The server implements a Priority FIFO queue based on the time of request. The Priority is a 0-255 value with lower is higher priority. The priority enforces ordering, higher priority (lower value) tasks are run first. Then tasks with the same priority are run in FIFO order.
 
-When a user wishes to run something on swarm, they just construct a TestCase (as described earlier) and send it to the server. The server validates the TestCase and then splits it into the various TestRuns. At this point the tests are ready to run and Swarming just needs a matching slave to run the tests.
+The server serializes all its state in the DB. There is *no* continuously running thread. This makes upgrading the server and rolling back trivial. When the bot code is affected by the server upgrade, the bots seamlessly upgrade after their currently running task completes.
 
 
-=== Executing a Job ===
+== Client ==
 
-When a slave polls the server for work, the server will assign the highest priority test with matching configurations to the slave (if there is a priority tie, the older test will be chosen).
+=== Requesting a task ===
+
+When a client wishes to run something on swarming, they can use the REST API (TODO: document it here) or use the client script `swarming.py trigger`.
+
+
+=== Executing a task ===
+
+When a bot polls the server for work, the server assign the highest priority test with matching configurations to the slave (if there is a priority tie, the older test will be chosen).
 
 The selection process can be a bit tricky. A slave's dimensions will include all the setting for that machines, but the TestRun's configuration will only mention the settings that it cares about. A matching slave will find that its dimensions are a super set of the ones request by the test. This created some issues when trying to match tests (mainly, the matches weren't done by queries, instead all the tests were loaded and iterated through to find a matching test). To overcome this problem, if the polling machine has a small enough list of dimension, the server can create the hash of all the subsets of the dimensions. The hashes can then be inserted into the query, and the correct test (if one exists) can be returned without the Swarming code having to manually compared the dimensions.
 
