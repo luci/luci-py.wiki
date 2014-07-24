@@ -2,12 +2,15 @@
 
 = Introduction =
 
+This pages describe the CLI python client that uses the Swarming server REST API. The server REST API can also be used directly if desired but it is not documented here (TODO), please read the sources in the meantime.
+
 `swarming.py` is the client side script to manage Swarming tasks at the command line.
 
-"`swarming.py help`" gives you all the help you need so only a quick overview is given here:
+*Warning:* This doc is bound to become out of date. Here's one weird trick:
+  * "`swarming.py help`" gives you all the help you need so only a quick overview is given here:
 
 
-= Basic =
+= Running a task synchronously =
 
 If you just want to run something remotely, you can use the `run` command. It is going to block until the command has completely run remotely.
 
@@ -18,9 +21,9 @@ swarming.py run --swarming <host> --isolate-server <isolate_host> <isolated|hash
 The `<hash>` is what `isolate.py archive` gave you. See IsolatedUserGuide for more information. A path to a `.isolated` file will work too.
 
 
-= Advanced =
+= Running a task asynchronously =
 
-The buildbot slaves uses `trigger` + `collect`, so they can do multiple things simultaneously. The general is that you trigger all the tests you want to run immediately, then collect the results.
+The buildbot slaves uses `trigger` + `collect`, so they can do multiple things simultaneously. The general idea is that you trigger all the tests you want to run immediately, then collect the results.
 
 
 == Triggering ==
@@ -43,3 +46,8 @@ Collects results for a previously triggered task. The results can be collected m
 {{{
 swarming.py collect --swarming <host> <name>
 }}}
+
+
+= Querying bot states =
+
+`swarming.py query` returns state about the known bots. More APIs will be added, like returning tasks, once needed by someone. In the meantime the web frontend shows these.
