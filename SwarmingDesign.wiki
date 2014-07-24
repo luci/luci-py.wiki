@@ -3,72 +3,53 @@
 
 = Objective =
 
-Allow users to easily and seamlessly split and run tests over a variety of different hardware. 
+Allow users to easily and seamlessly split and run tests concurrently and efficiently over a variety of different hardware. 
 
 
 = Background =
 
 Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was the swarming made it very easy to shard a test and run it on several machines with the same configuration at the same time.
 
-In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. That is to say that Swarming shouldn't have any special knowledge of the system.
+In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. Swarming doesn't know what task it distributes.
 
 
 = Overview =
 
-Swarming is comprised of two systems, the server and the slaves.
+Swarming is comprised of two parts; the server and the bots.
 
 
 == Server ==
 
-The server is intended to run on [https://developers.google.com/appengine/ AppEngine] and is the only communication point for any system that wants to use Swarming. Users will send test requests to the server. Once a test is done, a user can either have swarming email the results to them, or they can query the server directly to get the results.
-
-The server will handle splitting the user's request in jobs for the slaves to execute.
+The server runs on [https://developers.google.com/appengine/ AppEngine] and is the only communication point for any client that wants to use Swarming. Clients send task requests to the server and receive a task id. Currently, it's up to the client to poll the server to know when it's done.
 
 
-== Slaves ==
+== Bots ==
 
-Each Swarming slave is intended to be extremely dumb and replaceable. These machines have a very limited understanding of the system. At a basic level each slave for poll the server for a test, and if it find one it will run the associated commands and then pipe the output back to the server.
+Each Swarming bot is intended to be extremely dumb and replaceable. These workers have a very limited understanding of the system. Each bot polls the server for a task. If the server hands a task, the bot runs the associated commands and then pipe the output back to the server.
 
 
 = Detailed Design =
 
 == Test Formats ==
 
-The communication of tests between users and the server, or the server and the slaves, is done through various models defined in test_request_message.py. These various classes are passed around in JSON format, but have a script evaluation of what is acceptable (rejecting inputs that don't match).
+The communication of tasks between clients and the server, or the server and the bots, is done through REST API.
 
-For the following formats, the best way to see what input is accepted at this time (as well as what it does) it to look test_request_message.py.
-
-
-=== `TestCase` ===
-
-The TestCase format is what user will send to Swarming when sending a test. A single TestCase can specify multiple platforms to run on, and request multiple machines per platform. Any settings that the user sets in the TestCase will apply to all the tests that it triggers, to limit a test or setting to a subset, modify the appropriate TestConfiguration. 
-
-This JSON file is the only way a user can control any of the settings on a slave machine. There is no other way for a user to impact what conditions a test is run under.
+TODO(maruel): Add back details about the current state.
 
 
-=== `TestConfigurations` ===
+== Bot ==
 
-TestConfigurations is where the user specifies the actually machines that they wish to run on (through the dimensions), as well as how many machines should be used.
+=== Bot Preconditions and Setup ==
 
-Any settings here will override the TestCase settings, but the tests will be added to the TestCase tests.
+Only two basic assumptions are:
+  - The bot must be able to access the server through HTTPS.
+  - python 2.7 must be installed with the stock bot code.
 
+In order to bootstrap a bot, the server provides a url which returns a zip file containing all the code required to run the bot. The bot code is configurable through the start_slave.py.
 
-=== `TestRun` ===
+Once a bot has been setup and is running, it will handle keeping its code in sync with the server. Whenever a bot requests work, it also includes a hash of its current code. If the hash differs from the server, the bot is be redirected to download the server's bot code instead of getting work. Since the comparison is done solely by the hash, the bots will also roll back to earlier versions if the server is rollbacked.
 
-TestRun is the format that the server uses to talk to the slaves. A single TestRun is created for each machine that is needed. This will contain the high level information that all the tests shares as well as the low level information unique to this particular run (such as what is the index of this given test for the its configuration).
-
-General information from the server (such as how often to ping or where to send the results) is also include in TestRun, because the slave initiates all the communication between it and the server, so the server has no other avenue to pass this information to the server. (One reason for the lack of a constant channel between the server and the slaves is that app engine doesn't allow channels to stay open for more than a minutes).
-
-
-== Slave ==
-
-=== Slave Preconditions and Setup ==
-
-The only preconditions for a machine that wishes to be a Swarming slave is that python2.6+ must be installed and the machine must be able to access the Swarming server. In order to bootstrap a machine, the server provides a url which will return a zip file containing almost all of the files required to run swarm. Users are expected to slightly modify the initial download by specifying how to start swarming (in start_swarm.py). The user needs to do this because Swarming has no idea what dimensions a given machine has, and while it would be possible for Swarming to generate a list of dimensions, that would put Swarming in charge of deciding what dimensions are available. By forcing the user to choose their own dimensions, we keep Swarming from worrying about what configurations are important to each Swarming users.
-
-Once a slave has been setup and is running, it will handle keeping its code in sync with the server. Whenever a slave is request working, it will also include a hash of its current version number. If the version number differs from the server, the machine will be redirected to download the server's code instead of getting work. Since the comparison is done solely by the hash, the slaves will also roll back to earlier versions if the server is rollbacked.
-
-Note, the slave code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms without any problems (since it is coded in python), but several issues had been encountered in the past where differences in the platforms did break parts of the slave on certain platforms.
+Note, the bot code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms without any problems (since it is coded in python).
 
 
 == What it Runs and How ==
