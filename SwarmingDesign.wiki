@@ -17,24 +17,24 @@ In order to keep the system as simple as it has remained, Swarming should stay f
 
 Here's an hypothetical build as people normally do:
 {{{
-  +-----------------+
-  |Build (5 minutes)|
-  +-----------------+
-          |
-          v
-  +-------------------+
-  |Test Foo (1 minute)|
-  +-------------------+
-          |
-          v
- +--------------------+
- |Test Bar (5 minutes)|
- +--------------------+
-          |
-          v
-+-------------------------+
-|Test Enlarge (30 minutes)|
-+-------------------------+
++----------------------------+
+|Sync and compile (5 minutes)|
++----------------------------+
+            |
+            v
+    +-------------------+
+    |Test Foo (1 minute)|
+     +-------------------+
+            |
+            v
+   +--------------------+
+   |Test Bar (5 minutes)|
+   +--------------------+
+            |
+            v
+ +-------------------------+
+ |Test Enlarge (30 minutes)|
+ +-------------------------+
 }}}
 
 That's a 5+1+5+30 = *41 minutes build*. You may find this acceptable, we don't.
@@ -42,22 +42,24 @@ That's a 5+1+5+30 = *41 minutes build*. You may find this acceptable, we don't.
 
 Here's how it looks like once running via Swarming:
 {{{
-
-                                 +-----------------+
-                                 |Build (5 minutes)|
-                                 +-----------------+
+                            +----------------------------+
+                            |Sync and compile (5 minutes)|
+                            +----------------------------+
                                          |
+                                         v
+                         +-----------------------------------+
+                         |Archive to Isolate Server (30 secs)|
+                         +-----------------------------------+
                                          |
                                          |
        +-----------------------+---------+-------------+-------------------------+---------- ... --------+
-       |                       |                       |                         |                       |
        |                       |                       |                         |                       |
        v                       v                       v                         v                       v
 +-------------------+ +--------------------+ +-------------------------+ +----------------+      +----------------+
 |Test Foo (1 minute)| |Test Bar (5 minutes)| |Test Enlarge Shard 1 (5m)| |... Shard 2 (5m)|  ... |... Shard 6 (5m)|
 +-------------------+ +--------------------+ +-------------------------+ +----------------+      +----------------+
 }}}
-That's a 5+5 = *10 minutes* build. What happens if you want to run a new test named "Test Extra Slow"? It's still a 10 minutes builds. _Run tests in O(1)_.
+That's a 5+0.5+5 = *10.5 minutes* build. What happens if you want to run a new test named "Test Extra Slow"? It's still a 10 minutes builds. _Run tests in O(1)_.
 
 What's the secret sauce to make it work efficiently in practice and lower file transfer overhead? The [IsolateDesign Isolate Server].
 
