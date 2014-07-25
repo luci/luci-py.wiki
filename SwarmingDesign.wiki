@@ -189,14 +189,31 @@ Here's how it looks like on AppEngine:
 
 Here's a short list of things you don't have to care about anymore:
    * Having to manage a single server. It's managed by Google SREs.
+      * No server to restart.
+      * No server's hard drive full.
+      * No server CPU usage/RAM usage to care about.
    * Having to handle scaling. Need 500 frontends? Fine.
    * Having cache sizing. Need 15gb cache? Fine.
    * Having to handle DB size. Want to save 20Tb worth of logs? Fine.
-   * One of the frontend crashes? Who cares!
+   * One of the frontend crashes? No problem, the client will retry.
    * DB is unavailable for 10s? Clients will retry.
    * NoSQL means no schema update.
+   * No upfront cost, usage based cost.
+   * Because there's no single server, all the states are always, and by definition, saved in the [https://developers.google.com/datastore/ Cloud DB].
 
-The main caveat of running on AppEngine is that it is ~99.9% stable. This is highly unexpected from simple task scheduling services that are running on a single host. On the other hand, this single host creates a single point of failure, which is alleviated here by not having any continuously running process _at all_. All the states are always and by definition saved in the [https://developers.google.com/datastore/ Cloud DB].
+
+=== Caveats ===
+
+   * Reliability. The main caveat of running on AppEngine is that it is ~99.9% stable. A simple task scheduling services that is running on a single host would never have to care about this. This forces the code and client to be extremely defensive.
+   * No "process" or "thread" makes simple things difficult; message passing has to be DB based, cannot be only in-memory. Have to use memcache explicitly for a simulation of in-memory lookup which causes some overhead.
+   * No long lived TCP connections making it hard to have push based design.
+   * DB operations scale horizontally but are vertically slow.
+   * It's pretty rare that MySQL or Postgres would save half of the entities in a DB.put_multi() call. AppEngine does this all the time.
+   * Transactions have to be avoided at all cost. This forces the DB schema to be of a particular style.
+   * Increased latency due to polling based design.
+   * Using low power instance (F1) forces the design to not use much memory (128Mb). It's shared CPU means slower processing (with cost savings).
+
+We accepted these caveats as we found the benefits outweighed, and by far, the caveats. The main issue has been coding defensively up-front, which represented a sunk cost in coding time.
 
 
 == Handling flakiness ==
