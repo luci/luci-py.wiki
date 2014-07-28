@@ -89,6 +89,19 @@ Each Swarming bot is intended to be extremely dumb and replaceable. These worker
 Clients trigger tasks and requests results via a REST API. It is not possible for the client to access bots directly, no interactivity is provided by design.
 
 
+= Performance expectations =
+
+The Chromium team is currently using F1/F2 instances. This is done to assert that the code is resilient to low memory situation (128Mb). This is the environment used to run load tests.
+
+The current design has the following runtime parameters:
+   * Expectation of less than 16384 dimensions combination per bot. This is equivalent to a bot with:
+     * 15 different dimensions of one item each
+     * 7 dimensions, each with 4 different values, e.g. os: [Windows, Windows-6.1, Windows-6.1-en, Windows-en], with 6 other dimensions.
+     * Using list per dimension to reduce the filtering size helps, for example a single dimension with 20 values has a search space of 20.
+   * Effective pending task queue of ~1000 items. Above that, it'll become less efficient. It should always aims for <10000 tasks pending. That is, excluding tasks *running*. Ensure the Task expiration timestamp is set accordingly.
+   * 20000 bots live. That's simply the maximum we loaded tested against. In practice, it should be fine to have more.
+
+
 = Detailed Design =
 
 == APIs ==
