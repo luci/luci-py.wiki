@@ -96,8 +96,9 @@ The Chromium team is currently using F1/F2 instances. This is done to assert tha
 The current design has the following runtime parameters:
    * Expectation of less than 16384 dimensions combination per bot. This is equivalent to a bot with:
      * 15 different dimensions of one item each
-     * 7 dimensions, each with 4 different values, e.g. os: [Windows, Windows-6.1, Windows-6.1-en, Windows-en], with 6 other dimensions.
-     * Using list per dimension to reduce the filtering size helps, for example a single dimension with 20 values has a search space of 20.
+     * 7 dimensions, each with 4 different values, e.g. `os: [Windows, Windows-6.1, Windows-6.1-en, Windows-en]`, with 6 other dimensions.
+     * Fix: flatten the dimensions by combining orthogonal values. For example a single dimension with 20 values has a search space of 20 so you may just as well list all the board types as a long string like `"raspberry-256-sd-8gb-vlan-X-dbg-build"`.
+     * String length _do not matter_, only the number of value.
    * Effective pending task queue of ~1000 items. Above that, it'll become less efficient. It should always aims for <10000 tasks pending. That is, excluding tasks *running*. Ensure the Task expiration timestamp is set accordingly.
    * 20000 bots live. That's simply the maximum we loaded tested against. In practice, it should be fine to have more.
 
