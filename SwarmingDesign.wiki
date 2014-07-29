@@ -13,9 +13,26 @@ Allow users to easily and seamlessly split and run tests concurrently and effici
 
 = Background =
 
-Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was the swarming made it very easy to shard a test and run it on several machines with the same configuration at the same time.
+Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was that Swarming made it easy to shard a test and run it on several machines simultaneously.
 
-In order to keep the system as simple as it has remained, Swarming should stay firmly separated from the systems that use it. Swarming doesn't know what task it distributes.
+In order to keep the system as simple, Swarming stays firmly separated from the systems that use it. Swarming doesn't know what task it distributes.
+
+
+= Goals =
+
+  * Seamlessly distribute tasks across an heterogeneous fleet.
+  * Handle the task flow as a strict priority FIFO queue.
+  * No management; doesn't require any server at all, everything is embedded in the AppEngine server.
+  * Handle one-way TCP connection through HTTPS.
+  * Cope with unreliable hardware and unreliable network.
+  * Seamlessly use bots are they come and disappear.
+
+
+= Non Goals =
+
+  * Hande a simple non-priority task queue on an homogenous fleet. Use [http://www.celeryproject.org/ Celery] for that.
+  * Very low latency (<5s) tasks distribution.
+  * File distribution. Use the [IsolatedDesign Isolate Server] for that.
 
 
 = What gives? =
