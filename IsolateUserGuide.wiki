@@ -54,41 +54,6 @@ Working on Chromium? You are not done yet! You need to create a GYP target too, 
 Did I tell you about "`isolate.py help`" yet?
 
 
-= Isolating your Google Test =
-
-  1. Skim [IsolateDesign#Description] to understand the overall `.isolate` format.
-  1. Write a minimal `.isolate` file, feel free to copy-paste from another `.isolate` file.
-  1. Run `fix_test_cases.py` to update the `.isolate` file automatically.
-
-
-== fix_test_cases.py ==
-
-`fix_test_cases.py` a front-end to isolate_test_cases.py that is a does-it-all wrapper script that:
-  * `test_cases_to_try = <all test cases>`
-  * `while test_cases_to_try is not empty`
-    * runs all test cases in `test_cases_to_try` in an isolated configuration with `isolate.py run`.
-    * extracts the test cases that failed.
-      * if the test cases that failed == the previous run, abort because no progress was done.
-    * traces them and update the `.isolate` file.
-  * Write updated `.isolate` file.
-
-The general idea is that it is much faster to run all the test cases and only trace the ones that failed than to trace all the test cases.
-
-All you need to do is to commit the updated `.isolate` file!
-{{{
-python path/to/googletest/fix_test_cases.py --isolated out/Release/base_unittests.isolated
-}}}
-
-What if you want to fix a single or a few test cases? Use `isolate_test_cases.py`.
-
-
-== isolate_test_cases.py ==
-
-`isolate_test_cases.py` traces one, many or all test cases in a googletest executable and updates the `.isolate` file. It takes an `.isolated` file as input, traces every test case individually and then merges the results back into the `.isolate` file. This script makes it easy to add dependencies to a new `.isolate` file.
-
-`isolate_test_cases.py` doesn't try to be smart, it just does what you ask it to trace, defaulting to all test cases.
-
-
 = FAQ =
 
 
@@ -105,7 +70,7 @@ This updates the `.isolate` file to include the missing files. It assumes that t
 
 == I traced my google test executable and some test cases still fail when isolated ==
 
-Tracing is still not 100% fool proof. It may be possible you have to manually edit the `.isolate` file. This include a test case looking for the presence of a directory but never opening a file inside or other silly things like that.
+Tracing is not 100% fool proof. It may be possible you have to manually edit the `.isolate` file. This include a test case looking for the presence of a directory but never opening a file inside or other silly things like that.
 
 Worse is test cases that walks the directory tree to look for a file (yes, we've seen those). You may have to fix the test case itself.
 
