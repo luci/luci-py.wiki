@@ -19,7 +19,7 @@
 
 == Minimal .isolate file ==
 
-The only item that needs to be written manually is the `command` variable. An empty `isolate_dependency_tracked` may also be required when used with GYP.
+The only item that needs to be written manually is the `command` variable. An empty `files` may also be required when used with GYP.
 
 Here is an example of a minimal .isolate file, assuming the command to run is the same on all OSes, which is rarely the case:
 {{{
@@ -30,7 +30,7 @@ Here is an example of a minimal .isolate file, assuming the command to run is th
         'command': [
           '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
         ],
-        'isolate_dependency_tracked': [
+        'files': [
           '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
         ],
       },
@@ -90,14 +90,6 @@ What if you want to fix a single or a few test cases? Use `isolate_test_cases.py
 
 
 = FAQ =
-
-
-== What's the difference between isolate_dependency_tracked and isolate_dependency_untracked? ==
-
-`isolate_dependency_tracked` are what will be listed as dependencies for the `.isolated` file. This impose some restrictions:
-  * Their filename cannot contain whitespace
-  * It must be a file, not a directory or a symlink
-  * The file must be present all the time, e.g. you cannot have it missing occasionally
 
 
 == Test cases fail in my google test executable when isolated ==
