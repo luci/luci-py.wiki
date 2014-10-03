@@ -85,7 +85,7 @@ Here's an annotated fictitious example:
 -> Top level variables are allowed but the tool will have trouble rewriting them.
 
   'variables': {
-    'isolate_dependency_tracked': [
+    'files': [
       'file/needed/on/all/OSes.txt',
     ],
   },
@@ -108,17 +108,10 @@ Here's an annotated fictitious example:
 
       'variables': {
 
--> These files should be tracked by the build tool (ninja/make/msbuild/etc) so that a
--> modification to one of these files force the generation of a new .isolated file.
+-> Files and directories to be archived and mapped. Modification to one of these files force the generation of a new .isolated file.
 
-        'isolate_dependency_tracked': [
+        'files': [
           '../wrapper_script.py',
-        ],
-
--> These files cannot be tracked by the build tool either because they have a whitespace
--> in the name or are in fact directories. Directory entries must end with /.
-
-        'isolate_dependency_untracked': [
           'test/data/',
         ],
       },
@@ -146,7 +139,7 @@ Here's an annotated fictitious example:
 
 -> An OS can have more dependencies than others.
 
-        'isolate_dependency_tracked': [
+        'files': [
           'complex_script_to_run_on_emulate.py',
         ],
       },
