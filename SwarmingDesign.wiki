@@ -14,7 +14,7 @@ The authors of this project decided to try to create a completely stateless serv
 
 We also wanted to go "outside the lab" so that everything would be encrypted over HTTPS and accessible from the internet by default. Network management, like NAT'ing switches, vlan, etc can take a significant amount of time to do and to do proper bookeeping. By having the service accessible from the internet with one way connections always initiated from the bot, it saves a lot of network topology configuration.
 
-That's not enough, bot management is also a huge pain. So Swarming bots are continuously self-updating from the server. Since the server is stateless, multiple versions can run simultaneously on the same DB and switching the default AppEngine version will instantly tell the idle bots to self update immediately.
+That's not enough, bot management is also a huge pain. So Swarming bots are continuously self-updating from the server. Since the server is stateless, multiple versions can run simultaneously on the same DB and switching the default !AppEngine version will instantly tell the idle bots to self update immediately.
 
 All 3 combined result in an incredible reduction of maintenance, where there's no server to maintain, not much network to setup beside having HTTPS access to the internet and bots manage their version by themselves.
 
@@ -23,7 +23,7 @@ All 3 combined result in an incredible reduction of maintenance, where there's n
 
   * Transparently handle flakiness at all layers; unreliable network, unreliable hardware, flaky DB, etc.
   * Elastic fleet; seamlessly use bots are they come and disappear.
-  * No management; no server at all, no DB server, everything is embedded in the AppEngine server.
+  * No management; no server at all, no DB server, everything is embedded in the !AppEngine server.
   * Secure; SSL certificate is verified to detect MITM attacks. All communications are encrypted. Strong ACLs with authentication via OAuth2.
   * Multi-project aware; seamlessly distribute tasks across an heterogeneous fleet with priority queue of FIFO queues.
 
@@ -116,9 +116,9 @@ In general, a normal task distribution mechanism looks like:
 That's a lots of server to maintain, and that if any of them goes down, you are SOL.
 
 
-= Running on AppEngine =
+= Running on !AppEngine =
 
-Here's how it looks like on AppEngine:
+Here's how it looks like on !AppEngine:
 {{{
 +-------+  +----+
 |Clients|  |Bots|
