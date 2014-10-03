@@ -1,41 +1,42 @@
-#summary Lightweight distribution server with a legion of dumb slaves.
+#summary Lightweight distribution server with a legion of dumb bots.
 
-*One line description*: Start running all your tests concurrently now, do not be bothered about network or device flakiness anymore.
+*One line description*: Running all tests concurrently, not be impacted by network or device flakiness.
 
 
 <wiki:toc max_depth="3" />
 
 
-= Objective =
+= Introduction =
 
-Allow users to easily and seamlessly split and run tests concurrently and efficiently over a variety of different hardware. 
+Most task distribution systems involve a DB (MySQL, PostgreSQL, etc) and a task distribution server where the bots connect to. This means managing these. It's not too bad, until a drive fills up, RAM needs to be added, more CPU is needed, connectivity to a second lab is needed, then a hard drive fails...
 
+The authors of this project decided to try to create a completely stateless service, with no single server, where everything is written to the DB. That was not a given that it would work at all, making all states go through the DB require a very scalable DB, very scalable frontends and well thought out schemas so that the DB can sustain the load. We had a lot of funny looks. Most people thought it'd fail. It worked out and it is used by the Chromium project at scale.
 
-= Background =
+We also wanted to go "outside the lab" so that everything would be encrypted over HTTPS and accessible from the internet by default. Network management, like NAT'ing switches, vlan, etc can take a significant amount of time to do and to do proper bookeeping. By having the service accessible from the internet with one way connections always initiated from the bot, it saves a lot of network topology configuration.
 
-Swarming was originally created to run the same test suite over a variety of different Window machines (of varying OS versions). This was the biggest use case for Swarming until, in 2012, work began to use Swarming to split up the tests run by Chromium. Although Chromium also had different machine types to test, the main advantage was that Swarming made it easy to shard a test and run it on several machines simultaneously.
+That's not enough, bot management is also a huge pain. So Swarming bots are continuously self-updating from the server. Since the server is stateless, multiple versions can run simultaneously on the same DB and switching the default AppEngine version will instantly tell the idle bots to self update immediately.
 
-In order to keep the system as simple, Swarming stays firmly separated from the systems that use it. Swarming doesn't know what task it distributes.
+All 3 combined result in an incredible reduction of maintenance, where there's no server to maintain, not much network to setup beside having HTTPS access to the internet and bots manage their version by themselves.
 
 
 = Goals =
 
-  * Seamlessly distribute tasks across an heterogeneous fleet.
-  * Handle the task flow as a strict priority FIFO queue.
-  * No management; doesn't require any server at all, everything is embedded in the AppEngine server.
-  * Handle one-way TCP connection through HTTPS.
-  * Cope with unreliable hardware and unreliable network.
-  * Seamlessly use bots are they come and disappear.
+  * Transparently handle flakiness at all layers; unreliable network, unreliable hardware, flaky DB, etc.
+  * Elastic fleet; seamlessly use bots are they come and disappear.
+  * No management; no server at all, no DB server, everything is embedded in the AppEngine server.
+  * Secure; SSL certificate is verified to detect MITM attacks. All communications are encrypted. Strong ACLs with authentication via OAuth2.
+  * Multi-project aware; seamlessly distribute tasks across an heterogeneous fleet with priority queue of FIFO queues.
 
 
 = Non Goals =
 
-  * Hande a simple non-priority task queue on an homogenous fleet. Use [http://www.celeryproject.org/ Celery] for that.
   * Very low latency (<5s) tasks distribution.
   * File distribution. Use the [IsolatedDesign Isolate Server] for that.
+  * Leasing a bot. There's no connectivity between the clients and the bot.
+  * Running non-idempotent tasks. Swarming assumes your tasks are self-packaged and can be run twice safely.
 
 
-= What gives? =
+= Use case =
 
 Here's an hypothetical build as people normally do:
 {{{
@@ -86,122 +87,36 @@ That's a 5+0.5+5 = *10.5 minutes* build. What happens if you want to run a new t
 What's the secret sauce to make it work efficiently in practice and lower file transfer overhead? The [IsolatedDesign Isolate Server].
 
 
-= Overview =
-
-Swarming is comprised of two parts; the server and the bots.
-
-
-== Server ==
-
-The server runs on [https://developers.google.com/appengine/ AppEngine] and is the only communication point for any client that wants to use Swarming. Clients send task requests to the server and receive a task id. Currently, it's up to the client to poll the server to know when it's done.
-
-
-== Bots ==
-
-Each Swarming bot is intended to be extremely dumb and replaceable. These workers have a very limited understanding of the system and access the server via a REST API. Each bot polls the server for a task. If the server hands a task, the bot runs the associated commands and then pipe the output back to the server.
-
-
-== Clients ==
-
-Clients trigger tasks and requests results via a REST API. It is not possible for the client to access bots directly, no interactivity is provided by design.
-
-
-= Performance expectations =
-
-The Chromium team is currently using F1/F2 instances. This is done to assert that the code is resilient to low memory situation (128Mb). This is the environment used to run load tests.
-
-The current design has the following runtime parameters:
-   * Expectation of less than 16384 dimensions combination per bot. This is equivalent to a bot with:
-     * 15 different dimensions of one item each
-     * 7 dimensions, each with 4 different values, e.g. `os: [Windows, Windows-6.1, Windows-6.1-en, Windows-en]`, with 6 other dimensions.
-     * Fix: flatten the dimensions by combining orthogonal values. For example a single dimension with 20 values has a search space of 20 so you may just as well list all the board types as a long string like `"raspberry-256-sd-8gb-vlan-X-dbg-build"`.
-     * String length _do not matter_, only the number of value.
-   * Effective pending task queue of ~1000 items. Above that, it'll become less efficient. It should always aims for <10000 tasks pending. That is, excluding tasks *running*. Ensure the Task expiration timestamp is set accordingly.
-   * 20000 bots live. That's simply the maximum we loaded tested against. In practice, it should be fine to have more.
-
-
-= Detailed Design =
-
-== APIs ==
-
-The communication of tasks between clients and the server, or the server and the bots, is done through REST API.
-
-*All the REST APIs are idempotent*. (TODO not strictly true for Swarming, soon fixed) Retrying them in case of error is always safe. This permits transparent retry in case of failure.
-
-All APIs require authentication when relevant. Multiple access group levels can be defined.
-
-The bot REST APIs and client REST APIs are clearly separated.
-
-
-== Bot ==
-
-=== Bootstrapping ==
-
-Only two basic assumptions are:
-   * The bot must be able to access the server through HTTPS.
-   * python 2.7 must be installed with the stock bot code.
-
-
-In order to bootstrap a bot, the server provides a url which returns a zip file containing all the code required to run the bot. The bot code is configurable through the start_slave.py.
-
-
-== Self updating ==
-
-Once a bot has been setup and is running, it will handle keeping its code in sync with the server. Whenever a bot requests work, it also includes a hash of its current code. If the hash differs from the server, the bot is be redirected to download the server's bot code instead of getting work. Since the comparison is done solely by the hash, the bots will also roll back to earlier versions if the server is rolled back.
-
-The bot code has been tested on Linux, Mac and Windows, and it should be able to run on other platforms using python.
-
-
-== Bot dimensions ==
-
-Each bot self describes itself as a dict of values that describes it. For desktop OSes, it's about the OS and hardware properties. For devices, it's about the device, not about the host driving it.
-
-These "dimensions" are used to associate tasks with the bots.
-
-
-== Device Bot ==
-
-For bots that represent a device (Android, iOS, ChromeBook, whatever), multiple bots can run on a single host, _one bot per connected device to the host_. Usually via USB.
-
-In the USB case, a premade recipe to create [http://en.wikipedia.org/wiki/Udev udev] rules to fire up the bot upon connection is included. The general idea is to reduce sysadmin overhead to its minimum, configure the host once, then connect devices. No need to touch the host again afterward. The server tolerates devices going Missing In Action or the host rebooting, forcibly killing the on-going tasks. The server will retry these task in this case, since it is an _infrastructure failure_.
-
-The only sysadmin overhead remaining is to look for dead devices once in a while via the client tools or server monitoring functionality.
-
-TODO: the actual bot lifetime management in case of disconnection and USB bus reset is still vaporware.
-
-
-== Server ==
-
-== (Lack of) Single point of failure ==
+= No single point of failure =
 
 In general, a normal task distribution mechanism looks like:
 {{{
-         +-------+  +----+
-         |Clients|  |Bots|
-         +---+---+  +-+--+
-             |        |
-             v        v
-        +----------------+
-        |Load Balancer(s)|
-        +-------+--------+
-                |
-                v
-          +------------+
-          |Front end(s)|
-          +-----+------+
-                |
-   +------------+-------------+
-   |            |             |
-   v            v             v
-+-----+ +------------+ +----------------+
-|Cache| |DB server(s)| |Task distributor|
-+-----+ +------------+ +----------------+
+          +-------+  +----+
+          |Clients|  |Bots|
+          +---+---+  +-+--+
+              |        |
+              v        v
+         +----------------+
+         |Load Balancer(s)|
+         +-------+--------+
+                 |
+                 v
+           +------------+
+           |Front end(s)|
+           +-----+------+
+                 |
+    +------------+-------------+
+    |            |             |
+    v            v             v
++--------+ +------------+ +----------------+
+|Memcache| |DB server(s)| |Task distributor|
++--------+ +------------+ +----------------+
 }}}
 
 That's a lots of server to maintain, and that if any of them goes down, you are SOL.
 
 
-== Running on AppEngine ==
+= Running on AppEngine =
 
 Here's how it looks like on AppEngine:
 {{{
@@ -210,21 +125,22 @@ Here's how it looks like on AppEngine:
 +---+---+  +-+--+
     |        |
     v        v
-   +---------+
-   |AppEngine|
-   +---------+
+  +-----------+
+  | AppEngine |
+  +-----------+
 }}}
 
 
-=== Benefits from this design ===
+= Benefits from this design =
 
-Here's a short list of things you don't have to care about anymore:
+Things you don't have to care about anymore:
+
    * Having to manage a single server. It's managed by Google SREs.
       * No server to restart.
       * No server's hard drive full.
       * No server CPU usage/RAM usage to care about.
    * Having to handle scaling. Need 500 frontends? Fine.
-   * Having cache sizing. Need 15gb cache? Fine.
+   * Having cache sizing. Need 15gb memcache? Fine.
    * Having to handle DB size. Want to save 20Tb worth of logs? Fine.
    * One of the frontend crashes? No problem, the client will retry.
    * DB is unavailable for 10s? Clients will retry.
@@ -233,95 +149,17 @@ Here's a short list of things you don't have to care about anymore:
    * Because there's no single server, all the states are always, and by definition, saved in the [https://developers.google.com/datastore/ Cloud DB].
 
 
-=== Caveats ===
+= Performance expectations =
 
-   * Reliability. The main caveat of running on AppEngine is that it is ~99.9% stable. A simple task scheduling services that is running on a single host would never have to care about this. This forces the code and client to be extremely defensive.
-   * No "process" or "thread" makes simple things difficult; message passing has to be DB based, cannot be only in-memory. Have to use memcache explicitly for a simulation of in-memory lookup which causes some overhead.
-   * No long lived TCP connections making it hard to have push based design.
-   * DB operations scale horizontally but are vertically slow.
-   * It's pretty rare that MySQL or Postgres would save half of the entities in a DB.put_multi() call. AppEngine does this all the time.
-   * Transactions have to be avoided at all cost. This forces the DB schema to be of a particular style.
-   * Increased latency due to polling based design.
-   * Using low power instance (F1) forces the design to not use much memory (128Mb). It's shared CPU means slower processing (with cost savings).
-
-We accepted these caveats as we found the benefits outweighed, and by far, the caveats. The main issue has been coding defensively up-front, which represented a sunk cost in coding time.
+The current design has the following runtime parameters:
+   * Expectation of less than 16384 dimensions combination per bot. This is equivalent to a bot with:
+     * 15 different dimensions of one item each
+     * 7 dimensions, each with 4 different values, e.g. `os: [Windows, Windows-6.1, Windows-6.1-en, Windows-en]`, with 6 other dimensions.
+     * String length _do not matter_, only the number of value.
+   * Effective pending task queue of ~1000 items. Above that, it'll become less efficient. It should always aims for <10000 tasks pending. That is, excluding tasks *running*. Ensure the Task expiration timestamp is set accordingly.
+   * 20000 bots live. That's simply the maximum we loaded tested against. In practice, it should be fine to have more.
 
 
-== Handling flakiness ==
+= Detailed Design =
 
-Running on AppEngine forced us to make every subsystem to support flakiness;
-   * The server tolerates DB failure. In this case, it usually returns HTTP 500.
-   * The client and the bot handles HTTP 500 by automatically retrying with exponential backoff. This is fine because the REST APIs are safe to retry.
-   * No long lived TCP connection is ever created, so a network switch reset or flakiness network conditions are transparently handled.
-   * The task scheduler handles flaky bots by retrying the task when the bot goes Missing In Action (TODO: vaporware).
-
-
-== Priority FIFO task queue ==
-
-The server implements a Priority FIFO queue based on the time of request. The Priority is a 0-255 value with lower is higher priority. The priority enforces ordering, higher priority (lower value) tasks are run first. Then tasks with the same priority are run in FIFO order.
-
-The server serializes all its state in the DB. There is *no* continuously running thread. This makes upgrading the server and rolling back trivial. When the bot code is affected by the server upgrade, the bots seamlessly upgrade after their currently running task completes.
-
-
-=== Task Scheduling ===
-
-When a bot polls the server for work, the server assign the first available matching task available.
-
-The matching is done via the dimensions of the request vs the dimensions of the bot. The bot must have all the dimensions listed on the request to be given the task. For example, it could be "os=Windows-6.1; gpu=15ad:0405".
-
-Even if the following are not well described here, this is fully working. See task_scheduler.py for more details.
-
-TODO(maruel): Describe the current selection process, how it's going to be further improved.
-
-TODO(maruel): Describe dead bot handling.
-
-TODO(maruel): Describe expired task handling.
-
-
-== Task success ==
-
-Swarming distributes tasks but it doesn't care much about the task exit code. The only trick we use is that bots currently automatically reboot when the task executed fails on desktop OSes. It fixes classes of issues especially on Windows.
-
-If any part of the scheduling, execution or processing of results fails, this is considered an infrastructure failure. Infrastructure failures are masked by (TODO: vaporware) retrying the task transparently on the next available bot.
-
-
-== Client ==
-
-=== Requesting a task ===
-
-When a client wishes to run something on swarming, they can use the REST API (TODO: document it here) or use the client script `swarming.py trigger`.
-
-
-=== Stats ===
-
-The server contains a fair amount of stats, but they can broken down into 3 mains groups:
-   * Stats directly about the tasks (how many where there, how long did they take to run, etc)
-   * Stats about the queue before a task was run (i.e. how long did a test wait on the server before it was run).
-   * Heartbeat metrics (how many tests are running or waiting right now)
-
-These categories should provide enough information to users so that they know how health the server is (via the heartbeat, you don't want to see a huge number of pending tests) as well as what the utilization of it is (to allow reducing the number of slaves, or noticing the need for more machines).
-
-
-== Security ==
-
-== Authentication ==
-
-One of the main benefit of using AppEngine is that AppEngine's authentication is used, saving many class of potential security issues.
-   * Web users are authenticated via AppEngine's native flow.
-   * Client users are authenticated via OAuth2 flow.
-   * Bots using the REST APIs can optionally be whitelisted by IPs.
-
-
-== Access control and Federation ==
-
-The access control groups are optionally federated (TODO: Add specific page about it) via services/auth_service via a master-replica model. This presents a coherent view on all the associated services.
-
-
-
-== Testing Plan ==
-
-Swarming is tested by python tests in 4 ways:
-   * Load tests, which was run in the few thousands bots and clients range.
-   * Smoke tests before committing.
-   * Unit tests.
-   * Canarying on the chromium infrastructure, to ensure the code works before deploying to prod. You can check out the buildbot doing the CI live at http://build.chromium.org/p/chromium.swarm/waterfall
+See SwarmingDetailedDesign.
