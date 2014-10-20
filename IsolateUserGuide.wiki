@@ -13,13 +13,10 @@
 
   * "`isolate.py`" wraps usage for tracing, compiling, archiving and even running a test isolated locally.
   * Look at the `isolate.py --help` page for more information.
-  * `isolate.py` doesn't know about google test, for google test specific commands, please refer to the scripts in the subdirectory `googletest/` by running `googletest/README.py`.
   * `--isolate` is not necessary when `--isolated` is specified and the `.isolated` file exists. This is because the `.isolated.state` file saved beside the `.isolated` file contains a pointer back to the original `.isolate` file _and_ persists the variables.
 
 
 == Minimal .isolate file ==
-
-The only item that needs to be written manually is the `command` variable. An empty `files` may also be required when used with GYP.
 
 Here is an example of a minimal .isolate file, assuming the command to run is the same on all OSes, which is rarely the case:
 {{{
@@ -40,7 +37,7 @@ Here is an example of a minimal .isolate file, assuming the command to run is th
 }}}
 
 
-The `EXECUTABLE_SUFFIX` gyp variable is automatically set to `".exe"` on Windows and empty on the other OSes.
+The `EXECUTABLE_SUFFIX` variable is automatically set to `".exe"` on Windows and empty on the other OSes.
 
 Working on Chromium? You are not done yet! You need to create a GYP target too, check out http://dev.chromium.org/developers/testing/isolated-testing/for-swes
 
@@ -55,25 +52,6 @@ Did I tell you about "`isolate.py help`" yet?
 
 
 = FAQ =
-
-
-== Test cases fail in my google test executable when isolated ==
-
-To fix a broken test, the `.isolate` needs to be updated to include the new data files. The easiest way to determine which files are missing is to run:
-
-{{{
-python path/to/googletest/fix_test_cases.py -s path/to/test_exe.isolated --gtest_filter=MyFailingTests*
-}}}
-
-This updates the `.isolate` file to include the missing files. It assumes that the new files are only needed under the current conditions however, i.e. if you're running on Windows it assumes the files are only needed on Windows. If the files are needed on different platforms, you can either run `fix_test_cases.py` on the various platforms or manually modify the `.isolate`.
-
-
-== I traced my google test executable and some test cases still fail when isolated ==
-
-Tracing is not 100% fool proof. It may be possible you have to manually edit the `.isolate` file. This include a test case looking for the presence of a directory but never opening a file inside or other silly things like that.
-
-Worse is test cases that walks the directory tree to look for a file (yes, we've seen those). You may have to fix the test case itself.
-
 
 == I have a feature request / This looks awesome, can I contribute? ==
 
