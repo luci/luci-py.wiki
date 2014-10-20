@@ -15,21 +15,31 @@ This requires paying account for [https://cloud.google.com/products/ App Engine]
   * Add admins as needed.
 
 
-== 2. Deploy ==
+== 2. Deploy server code and set it as default ==
+
+  * `update.py` uploads the code to !AppEngine. 
+  * `switch.py` changes the default instance version.
 
 {{{
 cd .../appengine/auth_service
 ./tools/update.py -A my-auth-server
+./tools/switch.py -A my-auth-server
 
 cd .../appengine/swarming
 ./tools/update.py -A my-swarming-server
+./tools/switch.py -A my-swarming-server
 
 cd .../appengine/isolate
 ./tools/update.py -A my-isolate-server
+./tools/switch.py -A my-isolate-server
 }}}
+
+At this point you can visit each of the service via a web browser but they are still not functional.
 
 
 == 3. Whitelisting IPs for bots ==
+
+This configuration is optimized for bots with static IPs.
 
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
   * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
@@ -39,6 +49,8 @@ _Note: this will eventually be covered by the next step in the centralized auth 
 
 == 4. Create ACLs ==
 
+It's important to defines the access control lists, so that users are not AppEngine administrators.
+
   * Configure groups on https://my-auth-service.appspot.com/auth/groups as described at SwarmingAccessGroups.
   * https://my-swarming-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
   * https://my-isolate-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
@@ -46,10 +58,13 @@ _Note: this will eventually be covered by the next step in the centralized auth 
 
 == 5. Cloud Storage configuration ==
 
+The isolate server uses [https://cloud.google.com/storage/ Google Cloud Storage] as its backend.
+
+_TODO: detail this section_.
   * Configure our Cloud Storage project via https://cloud.google.com/console#/project and generate a private key. Normally the admin URL will look like https://console.developers.google.com/project/my-isolate-server/permissions.
   * Visit https://my-isolate-server.appspot.com/restricted/gs_config to configure the Cloud Storage bucket, private key and client id.
 
 
-= Bots =
+= Adding Bots =
 
 Now that you have a server up and running, you'll need GettingStartedBots before triggering a task.
