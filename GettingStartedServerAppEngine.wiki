@@ -34,6 +34,8 @@ cd .../appengine/isolate
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
   * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
 
+_Note: this will eventually be covered by the next step in the centralized auth server.
+
 
 == 4. Create ACLs ==
 
