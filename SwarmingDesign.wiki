@@ -21,12 +21,12 @@ All 3 combined result in an incredible reduction of maintenance, where there's n
 
 = Goals =
 
-  * Transparently handle flakiness at all layers; unreliable network, unreliable hardware, flaky DB, etc.
-  * Elastic fleet; seamlessly use bots are they come and disappear.
-  * No management; no server at all, no DB server, everything is embedded in the !AppEngine server.
-  * Secure; SSL certificate is verified to detect MITM attacks. All communications are encrypted. Strong ACLs with authentication via OAuth2.
-  * Multi-project aware; seamlessly distribute tasks across an heterogeneous fleet with priority queue of FIFO queues.
-
+  * Transparently *handle flakiness* at all layers; unreliable network, unreliable hardware, flaky DB, etc.
+  * *Elastic fleet*; seamlessly use bots are they come and disappear.
+  * *No sysadmin*; no server at all, no DB server, everything is embedded in the !AppEngine server.
+  * *Secure*; SSL certificate is verified to detect MITM attacks. All communications are encrypted. Strong ACLs with authentication via OAuth2.
+  * *Multi-project aware*; seamlessly distribute tasks across an heterogeneous fleet with priority queue of FIFO queues.
+  * *Task deduplication*; do not run the same task twice, returns the results from previous requests if possible.
 
 = Non Goals =
 
