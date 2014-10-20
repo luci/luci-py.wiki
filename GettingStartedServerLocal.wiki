@@ -2,7 +2,7 @@
 
 = Running locally =
 
-A Swarming service requires 2 servers and at least one slave. You need to run both the Swarming master and the Isolate Server. Then start at least one Swarming slave, which can run on the same host than the server for testing purposes.
+A Swarming service requires 3 servers and at least one bot. You need to run both the Swarming master and the Isolate Server. Then start at least one Swarming bot, which can run on the same host than the server for testing purposes.
 
 
 == Getting the App Engine SDK ==
@@ -15,9 +15,9 @@ A Swarming service requires 2 servers and at least one slave. You need to run bo
 
 == Swarming master ==
 
-The Swarming master is the task controller. That's where the Swarming slaves connect to and it is the host to use to trigger tasks.
+The Swarming master is the task controller. That's where the Swarming bots connect to and it is the host to use to trigger tasks.
 
-Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
+Use `--host 0.0.0.0` only if you plan to connect a bot from another host or trigger from another host. Otherwise leave it out.
 
 {{{
 cd swarm-server/src
@@ -31,7 +31,7 @@ dev_appserver.py . --host 0.0.0.0 --port 8081 --admin_port 8001
 
 The Isolate Server is used to archive files needed for runtime execution. It is highly optimized to have seamless usage even when thousands of files are needed at runtime.
 
-Use `--host 0.0.0.0` only if you plan to connect a slave from another host or trigger from another host. Otherwise leave it out.
+Use `--host 0.0.0.0` only if you plan to connect a bot from another host or trigger from another host. Otherwise leave it out.
 
 This can run on the same host than the Swarming master.
 {{{
@@ -40,9 +40,9 @@ dev_appserver.py . --host 0.0.0.0 --port 8082 --admin_port 8002
 }}}
  
 
-== Slaves ==
+== Bots ==
 
-Now that you have a server up and running, you'll need GettingStartedBots to connect  at least one slave to your master. You can run a slave directly on the same host than the server for testing purposes but keep in mind that the swarming slave may reboot the host automatically on step failure.
+Now that you have a server up and running, you'll need GettingStartedBots to connect  at least one bot to your master. You can run a bot directly on the same host than the server for testing purposes but keep in mind that the swarming bot may reboot the host automatically on step failure.
 
 
 == Triggering your first job ==

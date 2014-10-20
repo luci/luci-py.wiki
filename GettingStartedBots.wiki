@@ -14,7 +14,7 @@ You also can connect as many bots as you want to a server! In particular, the bo
 
 == Right-sizing bots ==
 
-Visit SwarmingSlaveSizing for details about how to chose the right amount of CPU/RAM/Disk space depending on the use case.
+Visit SwarmingBotSizing for details about how to chose the right amount of CPU/RAM/Disk space depending on the use case.
 
 
 == Bootstrapping automatically ==

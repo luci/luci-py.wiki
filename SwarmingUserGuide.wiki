@@ -29,7 +29,7 @@ The `<hash>` is what `isolate.py archive` gave you. See IsolatedUserGuide for mo
 
 Swarming tasks are normally running a isolated tree directly via run_isolated. A task is described by two sets of parameters;
 
-  * The request metadata, e.g. who triggered it, when, tags, etc. 
+  * The request metadata, e.g. who triggered it, when, tags, etc.
   * The request data, e.g. what command, what dimensions, environment variables if any, etc.
 
 The dimensions are important. For example be clear upfront if you assume an Intel processor, the OS distribution version, e.g. Windows-6.1 (Win7) vs Windows-6.0 (Vista).

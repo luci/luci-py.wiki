@@ -24,7 +24,7 @@ _Using the Chromium infrastructure as a real-world example_, the Chromium Contin
 
 Testers have historically required a full checkout to run the tests since they have no information about which data files are read by which test, even less if they are accessed at all. In addition, the executables were transferred as a large zip. That has became problematic as the zip grew larger than 2gb.
 
-Syncing multiple tens of GB of sources is a constant cost that doesn't scale well when the tests are sharded across multiple testers. As we want to spread the test execution on more slaves, the need to reduce constant costs grows, since it's becoming the major cost of running a test on a slave.
+Syncing multiple tens of GB of sources is a constant cost that doesn't scale well when the tests are sharded across multiple testers. As we want to spread the test execution on more bots, the need to reduce constant costs grows, since it's becoming the major cost of running a test on a bot.
 
 Authors looked at using a faulty file system instead, e.g. a copy-on-write compile plus mounting the partition on the testers to run the test from the checkout. The problem is that it puts a significant burden on the hardware providing these partitions and the round-trip latency is worsened, since the underlying infrastructure has no idea what data will be needed upfront. This has the net effect of multiplying the latency on the end-to-end execution duration.
 
@@ -85,7 +85,7 @@ The reason is to leave a lot of room to the tool generating the `.isolated` file
 
 That's the primary design decision to use a flat list and not a tree-based storage for the file mapping like the git tree objects. The reason is that splitting the high-churn files from the low-churn files is not necessarily directly describable in term of directories.
 
-It's important to clarify here that `includes` for `.isolate` are not related in any way to the `includes` in `.isolated` files. Reread the sentence if necessary. The first one is to reuse a common list of runtime dependencies for multiple targets, the second is to optimize the overall size of the `.isolated` files to archive and load for slaves.
+It's important to clarify here that `includes` for `.isolate` are not related in any way to the `includes` in `.isolated` files. Reread the sentence if necessary. The first one is to reuse a common list of runtime dependencies for multiple targets, the second is to optimize the overall size of the `.isolated` files to archive and load for bots.
 
 
 == Isolate Server ==
@@ -204,7 +204,7 @@ Every step is optimized for the "warm" use case.
 To achieve better scalability, this project enables being able to confine each test to a limited view of the available files. In practice, the bottleneck of a Continuous Integration infrastructure will become:
   * Source tree checkout and build performance.
   * Speed of archival of the dependencies.
-  * Network bandwidth to download the dependencies on the slaves.
+  * Network bandwidth to download the dependencies on the bots.
 
 Isolated Server is designed to run on AppEngine so it can be considered a "single distributed server".
 
