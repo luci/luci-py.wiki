@@ -54,11 +54,6 @@ It also contains meta data like the command line, the executable name, etc.
 Every files referenced in Results is stored in its _native path case_ if the file exists at the time of log retrieval. Symlinks are not resolved.
 
 
-== Google Test enabled tracing ==
-
-To improve efficiency, a trace can just work on a subset of a [https://code.google.com/p/googletest/ Google Test] unit test. `trace_test_cases.py` traces google test executable, invoking each test case individually. It reduces the wall-time duration taken to trace the tests by tracing multiple tests simultaneously. The results is rich detailed information about each of each test case.
-
-
 = Project information =
 
 This project is subsumed by Swarming.
