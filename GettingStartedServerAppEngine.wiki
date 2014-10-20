@@ -37,7 +37,12 @@ cd .../appengine/isolate
 At this point you can visit each of the service via a web browser but they are still not functional.
 
 
-== 3. Whitelisting IPs for bots ==
+== 3. Tweak performance settings ==
+
+Via https://appengine.google.com, tweak the `Application Settings` to improve the performance. For example, a dedicated Memcache, higher Frontend instance class, lower pending latency, higher log retention as desired, etc.
+
+
+== 4. Whitelisting IPs for bots ==
 
 This configuration is optimized for bots with static IPs.
 
@@ -47,7 +52,7 @@ This configuration is optimized for bots with static IPs.
 _Note: this will eventually be covered by the next step in the centralized auth server.
 
 
-== 4. Create ACLs ==
+== 5. Create ACLs ==
 
 It's important to defines the access control lists, so that users are not AppEngine administrators.
 
@@ -56,7 +61,7 @@ It's important to defines the access control lists, so that users are not AppEng
   * https://my-isolate-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
 
 
-== 5. Cloud Storage configuration ==
+== 6. Cloud Storage configuration ==
 
 The isolate server uses [https://cloud.google.com/storage/ Google Cloud Storage] as its backend.
 
