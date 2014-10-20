@@ -52,4 +52,4 @@ cd .../appengine/isolate
 
 = Bots =
 
-Now that you have a server up and running, you'll need GettingStartedSlaves before triggering a task.
+Now that you have a server up and running, you'll need GettingStartedBots before triggering a task.
