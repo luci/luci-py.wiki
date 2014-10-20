@@ -2,12 +2,13 @@
 
 = Introduction =
 
-A Swarming setup is made up of 4 components to work, with the 2 servers in the default repository and the client in its own repository:
+A Swarming setup is made up of 4 components to work, with the 3 servers in the default repository and the client in its own repository:
 
   * [https://code.google.com/p/swarming/source/browse?#git%2Fservices%2Fswarming services/swarming] contains the C&C center. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
-  * [https://code.google.com/p/swarming/source/browse?#git%2Fservices%2Fswarming%2Fswarm_bot services/swarming/swarm_bot] contains the slave code.
+    * [https://code.google.com/p/swarming/source/browse?#git%2Fservices%2Fswarming%2Fswarming_bot services/swarming/swarm_bot] contains the bot code. The user doesn't not have to touch it, since the bot code is downloaded directly from the server.
+  * [https://code.google.com/p/swarming/source/browse?#git%2Fappengine%2Fauth_service services/auth_service] contains the Authentication service. It is the central point for Access Control Lists.
   * [https://code.google.com/p/swarming/source/browse?#git%2Fservices%2Fisolate services/isolate] contains the Content-Addressed-Cache server. It is meant to be run on [https://developers.google.com/appengine/ AppEngine].
-  * [https://code.google.com/p/swarming/source/browse?repo=client client] contains the client code. This includes tracing tools, [https://code.google.com/p/googletest/ googletest] specific tools, isolation code and swarm related client side code.
+  * [https://code.google.com/p/swarming/source/browse?repo=client client] contains the client code. This includes tracing tools, isolation code and swarm related client side code.
 
 
 = Checking out =
