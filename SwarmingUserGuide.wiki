@@ -1,5 +1,7 @@
 #summary Trigger tasks and get results
 
+{{toc}}
+
 = Introduction =
 
 This pages describe the CLI python client that uses the Swarming server REST API. The server REST API can also be used directly if desired but it is not documented here (TODO), please read the sources in the meantime.
