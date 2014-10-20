@@ -1,124 +1,71 @@
-#summary One-sentence summary of this page.
+#summary Create bots that will be run the tasks.
+
 <wiki:toc max_depth="3" />
 
 = Introduction =
 
-Starting a slave is basically running a python script on boot.
+Starting a bot is basically running a python script on boot.
 
 
 = Details =
 
-*TODO(maruel):* Totally untested.
-
-You also can connect as many slaves as you want to a server! In particular, the slaves can be running Windows, OSX or Ubuntu.
+You also can connect as many bots as you want to a server! In particular, the bots can be running Windows, OSX, Ubuntu, Raspbian, on a Crouton chroot on ChromeOS (even on ARM), etc.
 
 
-== Right-sizing slaves ==
+== Right-sizing bots ==
 
 Visit SwarmingSlaveSizing for details about how to chose the right amount of CPU/RAM/Disk space depending on the use case.
 
 
-== Bootstrapping Scripts ==
+== Bootstrapping automatically ==
 
-An example of a full slave boot strap is `swarm_bot_setup.py` which is used by chromium. This flags passed to this script will initialize a specified machine as a swarm slave. The 'swarm_bootstrap.py' script will initialize the machine it is currently running on to become a swarm slave (this is also a chromium specific script).
-
-It is probably helpful to look at this script if you want to create your own bootstrap process.
+The server has a self-bootstrapping script that is hosted by default at the /bootstrap URL. It is also advertized on the swarming server itself. Bootstrapping a bot boils down to running the python script directly:
 
 {{{
-svn co http://src.chromium.org/chrome/trunk/tools/build/scripts/tools/swarm_bootstrap
-cd bootstrap 
-python swarm_bootstrap.py
+python -c "import urllib; exec urllib.urlopen('https://my-swarming-server.appspot.com/bootstrap').read()"
 }}}
 
 
 == Bootstrapping Manually ==
 
-If you want to manually bootstrap a slave there are 3 basic steps to follow.
-  # Download the slave code from the server $(swarm_server)/get_slave_code) and unzip it
-  # Add a dimension.in file so the slave knows what its dimensions are
-  # Run slave_machine.py, passing in the require flags (the server url, the dimension file, etc)
+You can also simply download the swarming bot code directly from the server and start it manually:
 
+{{{
+mkdir bot; cd bot
+curl -sSLOJ https://my-swarming-server.appspot.com/get_slave_code
+python swarming_bot.zip
+}}}
 
 
 == Configuration ==
 
-You need to provide the slave with its configurations specified by a dimensions file. A machine is defined by dictionary of the following attributes:
-
-  * `dimensions`: mandatory dictionary containing the dimensions of the machine, as documented below.
-  * `tag`: optional user-specified string associated with the machine. This tag will be displayed on Swarming webpages containing machine information.
-  * `username`: optional value to use as the username on the machine.
-  * `password`: optional value to use as the password on the machine.
-
-The file is a python dictionary structure with the key representing the setting name. The value can be either a single string, or a list of strings. Swarming doesn't make any other rules on what can be in the dimensions, so choose values that make sense for your use cases.
-
-An example configuration dimension might look like this:
-{{{
-{
-  'os': 'win-xp',
-  'cpu': 'intel',
-  'browser': ['ie-7', 'chrome', 'firefox'],
-  'lang': 'en-US',
-}
-}}}
-
-== Starting a Swarming slave ==
-
-{{{
-cd swarm-server/src/swarm_bot
-# TODO(maruel): Find a way to not require that.
-echo "{'os': 'windows'}" >> dimensions.in
-./slave_machine.py -a http://localhost -p 8081 dimensions.in
-# OR
-./slave_machine.py -a https://my-swarming-server.appspot.com -p 443 dimensions.in
-}}}
+The bot will determine its dimensions automatically. The server code provides common dimensions (os, cpu, gpu, etc) and additional dimensions can be provided via [https://code.google.com/p/swarming/source/browse/appengine/swarming/swarming_bot/bot_config.py bot_config.py].
 
 
 == Automatically starting on reboot ==
 
-=== Windows ===
-
-An easy way is to use auto-login + a batch file in Start Menu\Startup. This is necessary if the test you plan to use require a desktop environment. Do not forget to install python first.
+`os_utilities.py` provides tooling to have the bot setup themselves to automatically start on reboot to reduce manual setup. This shall be triggered by a custom [https://code.google.com/p/swarming/source/browse/appengine/swarming/swarming_bot/bot_config.py bot_config.py].
 
 
-=== OSX ===
+== Whitelisting bots on the server ===
 
-Launchd must be used.
-
-
-=== Linux ===
-
-A cronjob on boot can be used.
+Each bot must be "whitelisted" to allow them to access the server and fetch tasks to run. If not done, polling for jobs will result in a "403 Forbidden" response from Swarming. 
 
 
-== Whitelisting slaves on the server ===
+== Cron job on linux ==
 
-Each slave machine must be "whitelisted" to allow them to fetch tasks to run. If not done, polling for jobs will result in a "403 Forbidden" response from Swarming. 
-
-Machines are authenticated based on their IP address, and a user can whitelist a machine by modifying their profile available on the top right corner of the Swarming main webpage. An optional password can be specified. Whitelisting provides basic security, while avoiding the need to for remote machines to securely login, which would require users to store sensitive username/passwords on remote machines.
-
-Tip: If the IP address of a remote machine is not known, trying to post tests or polling for jobs will result in a "403 Forbidden" error. This error, along with the IP of the machine, will show up in the errors sections of the main page which can be used to whitelist the machine.
-
-
-== Deployment script ==
-
-It is recommended to write a deployment script. You can use the Chromium one as an example, https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/tools/swarm_bot_setup.py.
-
-
-== Words of warning ==
-
-If you setup your slave machine to run as a cron job, be aware that environment variables are correctly set as expected. In one case the LANG variable had no value, even through it was set normally. This results in a test that would fail if the slave machine starts as a cron job but pass if it is run manually. See http://www.logikdev.com/2010/02/02/locale-settings-for-your-cron-job/ for more details.
+If you setup your bot to run as a cron job, be sure that environment variables are correctly set as expected. See http://www.logikdev.com/2010/02/02/locale-settings-for-your-cron-job/ for more details.
 
 
 == Debugging ==
 
-If you need to debug your tasks directly, you can run them in the same environment as Swarming runs them with the script `swarm_bot/local_test_runner.py`.
+If you need to debug your tasks directly, you can run them in the same environment as Swarming runs them with `swarming.py reproduce`.
 
 
 = Try it out =
 
 {{{
-git clone https://code.google.com/p/swarming.client client
-cd client/example
-python run_example_swarm.py --help
-python run_example_swarm.py --isolate-server https://my-isolate-server.appspot.com/ --swarming https://my-swarm-master.appspot.com/
+git clone https://code.google.com/p/swarming.client
+python swarming.client/example/3_swarming_run_auto_upload.py --help
+python swarming.client/example/3_swarming_run_auto_upload.py -I https://my-isolate-server.appspot.com -S https://my-swarming-server.appspot.com
 }}}
