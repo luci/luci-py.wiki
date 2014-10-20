@@ -31,8 +31,6 @@ cd .../appengine/isolate
 
 == 3. Whitelisting IPs for bots ==
 
-*TODO(maruel): This is stale.*
-
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
   * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
 
