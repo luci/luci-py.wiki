@@ -51,3 +51,8 @@ swarming.py collect --swarming <host> <name>
 = Querying bot states =
 
 `swarming.py query` returns state about the known bots. More APIs will be added, like returning tasks, once needed by someone. In the meantime the web frontend shows these.
+
+
+= More info =
+
+The client tools are all self-documenting. Use "`swarming.py help`" for more information.
