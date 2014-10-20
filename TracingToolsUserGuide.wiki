@@ -4,7 +4,7 @@
 
 = Introduction =
 
-`trace_inputs.py` and `googletest/trace_test_cases.py` are tools to respectively trace any executable or specifically a [https://code.google.com/p/googletest/ Google Test] executable. They report each child processes, their command line, initial current working directory, exit code, each file accessed per each child process in an hierarchical format. This is useful to get data about the amount of files read by each executable and get an idea of how many files are access by each of the processes, including child processes. It is good to know the amount of short-lived child processes that are created.
+`trace_inputs.py` traces any executable on supported OSes (Windows XP+, OSX 10.6+, anything with strace). It reports each child processes, their command line, initial current working directory, exit code, each file accessed per each child process in an hierarchical format. This is useful to get data about the amount of files read by each executable and get an idea of how many files are access by each of the processes, including child processes. It is good to know the amount of short-lived child processes that are created.
 
 The output format is in json, so it can be easily consumed by a webpage, and is formatted in an OS-independent way as much as possible.
 
@@ -52,28 +52,14 @@ python trace_inputs.py trace -l log_file out/Release/base_unittests
 }}}
 
 
-== trace_test_cases.py ==
-
-Takes a given google-test executable and traces all of the tests, running them individually. `trace_inputs.py read` must be used to read the trace back. There will be one trace per test case.
-
-The difference between this and `trace_inputs.py trace` is that `trace_inputs.py` runs all the tests in the executable serially under a single trace, while `trace_test_cases.py` runs one executable per CPU core, configurable with `--jobs`, and traces each test case individually. The end result is that `trace_test_cases.py` is generally faster than `trace_inputs.py`.
-
-Use `--help` for more information.
-
-For example, runs 1% of the test cases by selecting shard 0 of 100 shards and read the logs:
-{{{
-python googletest/trace_test_cases.py --index 0 --shards 100 out/Release/net_unittests
-python trace_inputs.py read -l out/Release/net_unittests.logs --root-dir .
-}}}
-
-
 = Caveats =
 
 OS-specific tracer limitations may limit the amount of information;
-  * dtrace has issues tracing the command line on OSX
-  * Windows' NT Kernel tracer doesn't trace the initial working directory, because there is no such concept at the kernel level; the current working directory is purely a user-mode implementation on Windows.
-  * Windows implementation is by far the slowest of the supported platform.
+  * *dtrace* has issues tracing the command line on OSX
+  * *Windows' NT Kernel tracer* doesn't trace the initial working directory, because there is no such concept at the kernel level; the current working directory is purely a user-mode implementation on Windows.
+    * Windows implementation is by far the slowest of the supported platform.
+  * *strace* may require a recent version to work properly (2.8+).
 
 Access control;
-  * `dtrace` requires root password on OSX. You can work around with `setuid` or `visudo` but there are security-related implications.
-  * `logman.exe` requires elevated privileges on Windows. This means calling "`trace_inputs.py trace ...`" requires an elevated command prompt.
+  * *dtrace* requires root password on OSX. You can work around with `setuid` or `visudo` but there are security-related implications.
+  * *logman.exe* requires elevated privileges on Windows. This means calling "`trace_inputs.py trace ...`" requires an elevated command prompt.
