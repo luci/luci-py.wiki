@@ -30,6 +30,14 @@ All APIs require authentication when relevant. Multiple access group levels can 
 The bot JSON REST APIs and client JSON REST APIs are clearly separated; `/swarming/api/v1/bot/...` and `/swarming/api/v1/client/...`.
 
 
+== Server configuration ==
+
+The server has a few major configuration points;
+  * Authentication, usually deletaged to the auth_service instance.
+  * [https://code.google.com/p/swarming/source/browse/appengine/swarming/swarming_bot/bootstrap.py bootstrap.py] which permits automatic single-command bot bootstrapping.
+  * [https://code.google.com/p/swarming/source/browse/appengine/swarming/swarming_bot/bot_config.py bot_config.py] which permits Swarming server specific global configuration. It can hook what the bots do after running a task, their dimensions, etc. See the file itself for the APIs. The Bot interface is provided by [https://code.google.com/p/swarming/source/browse/appengine/swarming/swarming_bot/bot.py bot.py].
+
+
 == Tasks ==
 
 Each task is represented by a TaskRequest and a TaskProperties described in task_request.py. The TaskRequest represents the meta data about a task, who, when, expiration timestamp, etc. The TaskProperties contains the actual details to run a task, commands, environment variables, execution timeout, etc. This separation makes it possible to dedupe the task requests when the exact same `.isolated` file is ran multiple times, so that task-deduplication can be eventually implemented.
