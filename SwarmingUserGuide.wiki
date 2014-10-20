@@ -1,6 +1,8 @@
 #summary Trigger tasks and get results
 
-{{toc}}
+
+<wiki:toc max_depth="3" />
+
 
 = Introduction =
 
@@ -21,6 +23,21 @@ swarming.py run --swarming <host> --isolate-server <isolate_host> <isolated|hash
 }}}
 
 The `<hash>` is what `isolate.py archive` gave you. See IsolatedUserGuide for more information. A path to a `.isolated` file will work too.
+
+
+= Describing a task =
+
+Swarming tasks are normally running a isolated tree directly via run_isolated. A task is described by two sets of parameters;
+
+  * The request metadata, e.g. who triggered it, when, tags, etc. 
+  * The request data, e.g. what command, what dimensions, environment variables if any, etc.
+
+The dimensions are important. For example be clear upfront if you assume an Intel processor, the OS distribution version, e.g. Windows-6.1 (Win7) vs Windows-6.0 (Vista).
+
+
+== Task idempotency ==
+
+It's important to be very careful with the request data, as if the data is deterministic (including the files themselves) it is possible to use the `--idempotent` flag. This flag tells the server to *skip* the task if the exact same command was run previously and succeeded. This basically means that if you run the test twice and it succeeded, the second request is served the results from the first request. This saves a lot of time and infrastructure usage.
 
 
 = Running a task asynchronously =
