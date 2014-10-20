@@ -33,7 +33,6 @@ All 3 combined result in an incredible reduction of maintenance, where there's n
   * Very low latency (<5s) tasks distribution.
   * File distribution. Use the [IsolatedDesign Isolate Server] for that.
   * Leasing a bot. There's no connectivity between the clients and the bot.
-  * Running non-idempotent tasks. Swarming assumes your tasks are self-packaged and can be run twice safely.
 
 
 = Use case =
