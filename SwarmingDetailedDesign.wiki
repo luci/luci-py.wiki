@@ -69,9 +69,20 @@ Swarming distributes tasks but it doesn't care much about the task exit code. Th
 
 === Orphaned task ===
 
-If a task stops being updated by its bot after 5 minutes, a cron job will abort the task with BOT_DIED. This condition is masked by retrying the task transparently on the next available bot. Only one retry is permitted to not overflow the infrastructure with potentially broken tasks.
+If a task stops being updated by its bot after 5 minutes, a cron job will abort the task with BOT_DIED. This condition is *masked by retrying the task transparently on the next available bot*. Only *one* retry is permitted to not overflow the infrastructure with potentially broken tasks.
 
 If any part of the scheduling, execution or processing of results fails, this is considered an infrastructure failure.
+
+
+== Task deduplication ==
+
+If a task is marked as idempotent, e.g. `--idempotent` is used, the client certifies that the task do not have side effects. This means that running the task twice shall return the same results (pending flakiness).
+
+The way it works internally is by calculating the SHA-1 of !TaskProperties when marked as idempotent. When a !TaskResultSummary succeeds that was also idempotent, it sets a property to tell that its values can be reused.
+
+When a new request comes in, it looks for a !TaskResultSummary that has properties_hash set. If it finds one, the results are reused as-is and served to the client immediately, without ever scheduling a task.
+
+*Efficient task deduplication requires a deterministic build and no side effects in the tasks themselves*. On the other hand, it can results is large infrastructure savings.
 
 
 == Caveats of running on !AppEngine ==
