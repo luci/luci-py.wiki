@@ -4,25 +4,28 @@
 
 = Introduction =
 
-This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/compute-engine/ Compute Engine] is an excellent candidate to be used for the Swarming slaves.
+This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/compute-engine/ Compute Engine] is an excellent candidate to be used for the Swarming bots.
 
 
 = Details to get a server up and running =
 
 == 1. Reserve instance names ==
 
-  * Visit https://appengine.google.com and register two instances. For documentation purposes, we'll name them `my-isolate-server` and `my-swarming-server`.
+  * Visit https://appengine.google.com and register 3 instances. For documentation purposes, we'll name them `my-isolate-server`, `my-swarming-server` and `my-auth-server`.
   * Add admins as needed.
 
 
 == 2. Deploy ==
 
-*TODO(maruel): This is stale.*
-
 {{{
-cd swarming/
-appcfg.py update isolate-server --oauth2 -A my-isolate-server -V tip 
-appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
+cd .../appengine/auth_service
+./tools/update.py -A my-auth-server
+
+cd .../appengine/swarming
+./tools/update.py -A my-swarming-server
+
+cd .../appengine/isolate
+./tools/update.py -A my-isolate-server
 }}}
 
 
@@ -31,14 +34,22 @@ appcfg.py update swarming-server/src --oauth2 -A my-swarming-server -V tip
 *TODO(maruel): This is stale.*
 
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
-  * Swarming: https://my-swarming-server.appspot.com/secure/user_profile
+  * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
 
 
-== 4. Cloud Storage configuration ==
+== 4. Create ACLs ==
 
-Visit https://my-isolate-server.appspot.com/restricted/gs_config to configure the GS bucket, private key and client id.
+  * Configure groups on https://my-auth-service.appspot.com/auth/groups as described at SwarmingAccessGroups.
+  * https://my-swarming-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
+  * https://my-isolate-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
 
 
-= Slaves =
+== 5. Cloud Storage configuration ==
+
+  * Configure our Cloud Storage project via https://cloud.google.com/console#/project and generate a private key. Normally the admin URL will look like https://console.developers.google.com/project/my-isolate-server/permissions.
+  * Visit https://my-isolate-server.appspot.com/restricted/gs_config to configure the Cloud Storage bucket, private key and client id.
+
+
+= Bots =
 
 Now that you have a server up and running, you'll need GettingStartedSlaves before triggering a task.
