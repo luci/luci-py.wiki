@@ -39,7 +39,15 @@ At this point you can visit each of the service via a web browser but they are s
 
 == 3. Tweak performance settings ==
 
-Via https://appengine.google.com, tweak the `Application Settings` to improve the performance. For example, a dedicated Memcache, higher Frontend instance class, lower pending latency, higher log retention as desired, set cookie expiration to 2 weeks, etc.
+Via https://appengine.google.com, tweak the `Application Settings` to improve the performance. Recommendations:
+  * Cookie Expiration: 2 Weeks.
+  * Memcache Service Class: Dedicated with 1 to 5 Gb, depending on the load. Shared is fine with light load. To properly choose the value:
+    * Set the cache to Dedicated 5Gb.
+    * Wait a day of steady state usage.
+    * Set the limit to be lower than the value read at "Total cache size" in "Memcache Viewer".
+  * Log retention as desired depending on usage.
+
+[https://cloud.google.com/appengine/docs/python/config/appconfig app.yaml] already sets to use [https://cloud.google.com/appengine/docs/python/modules/#Python_Instance_scaling_and_class F4 instances] by default.
 
 
 == 4. Whitelisting IPs for bots ==
