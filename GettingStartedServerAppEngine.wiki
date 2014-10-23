@@ -4,7 +4,7 @@
 
 = Introduction =
 
-This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/compute-engine/ Compute Engine] is an excellent candidate to be used for the Swarming bots.
+This requires paying account for [https://cloud.google.com/products/ App Engine] and to have [https://cloud.google.com/ Cloud Storage] to be enabled. [https://cloud.google.com/products/compute-engine/ Compute Engine] is an excellent candidate to be used for the Swarming bots. This setup involves central auth server that is optional, but nice to have. Without it user groups on isolate and swarming servers would need to be managed independently.
 
 
 = Details to get a server up and running =
@@ -50,26 +50,55 @@ Via https://appengine.google.com, tweak the `Application Settings` to improve th
 [https://cloud.google.com/appengine/docs/python/config/appconfig app.yaml] already sets to use [https://cloud.google.com/appengine/docs/python/modules/#Python_Instance_scaling_and_class F4 instances] by default.
 
 
-== 4. Whitelisting IPs for bots ==
+== 4. Bootstrap 'administrators' group ==
+
+Go to https://my-auth-server.appspot.com. If you are appengine admin of that instance, you'll be prompted to be added as a first administrator to 'administrators' group. Once accepted, wait ~30 sec the for change to take effect.
+
+Now you should be able to see auth-server web UI and manage user groups and OAuth2 configuration from there (see below).
+
+== 5. Link swarming and isolate servers to auth server ==
+
+This would allow to manage user groups and OAuth2 configuration centrally from my-auth-server.
+
+Go to https://my-auth-server.appspot.com/auth/services, in "Add service" section enter "my-swarming-server" and click "Generate Linking URL". Click on the link, it will redirect you to a page on https://my-swarming-server.appspot.com where you can confirm that you want to link it on my-auth-server. 
+You should be an appengine level admin of my-swarming-server to complete this process.
+
+Do the same for my-isolate-server.
+
+== 6. Configure OAuth2 client ==
+
+Client toolset uses OAuth2 for authentication. We decided not to hardcode client_id and client_secret in the client source code but instead allow site admins to setup their own OAuth2 clients.
+
+Follow this steps to configure OAuth2. Will be using my-swarming-server Cloud project, though any other project can be used.
+Actions are performed in Developer Console for my-swarming-server project: https://console.developers.google.com/project/my-swarming-server:
+  # Fill in "Email Address" and "Product Name" on Consent Screen tab: https://console.developers.google.com/project/my-swarming-server/apiui/consent. The values will show up on Consent screen during OAuth2 login flow.
+  # Go to Credentials tab and click "Create new Client ID": https://console.developers.google.com/project/my-swarming-server/apiui/credential
+  # Pick Application type: "Installed application", Installed application type: "Other". Then click "Create Client ID".
+  # Copy\paste generated "Client ID" and "Client Secret" to "Primary client_id" and "Client not-so-secret" fields on auth-server OAuth2 config page: https://my-auth-server.appspot.com/auth/oauth_config.
+  # Click "Submit". Wait 30 sec.
+  # To verify it worked, use auth.py tool from client toolset: auth.py login --service https://my-auth-server.appspot.com.
+
+
+== 7. Whitelisting IPs for bots ==
 
 This configuration is optimized for bots with static IPs.
 
   * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
   * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
 
-_Note: this will eventually be covered by the next step in the centralized auth server.
+_Note: this will eventually be covered in the centralized auth server._
 
 
-== 5. Create ACLs ==
+== 8. Create ACLs ==
 
 It's important to defines the access control lists, so that users are not AppEngine administrators.
 
   * Configure groups on https://my-auth-service.appspot.com/auth/groups as described at SwarmingAccessGroups.
-  * https://my-swarming-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
-  * https://my-isolate-service.appspot.com/auth/services to have it point to my-auth-service.appspot.com.
+  * TODO: configure auth-server groups
+  * TODO: configure isolate-server groups
 
 
-== 6. Cloud Storage configuration ==
+== 9. Cloud Storage configuration for isolate-server ==
 
 The isolate server uses [https://cloud.google.com/storage/ Google Cloud Storage] as its backend.
 
