@@ -17,21 +17,12 @@ This requires paying account for [https://cloud.google.com/products/ App Engine]
 
 == 2. Deploy server code and set it as default ==
 
-  * `update.py` uploads the code to !AppEngine. 
-  * `switch.py` changes the default instance version.
+  * `update.py` uploads the code to !AppEngine. `-S` tells to switch version immediately.
 
 {{{
-cd .../appengine/auth_service
-./tools/update.py -A my-auth-server
-./tools/switch.py -A my-auth-server
-
-cd .../appengine/swarming
-./tools/update.py -A my-swarming-server
-./tools/switch.py -A my-swarming-server
-
-cd .../appengine/isolate
-./tools/update.py -A my-isolate-server
-./tools/switch.py -A my-isolate-server
+./appengine/auth_service/tools/update.py -S -A my-auth-server
+./appengine/swarming/tools/update.py -S -A my-swarming-server
+./appengine/isolate/tools/update.py -S -A my-isolate-server
 }}}
 
 At this point you can visit each of the service via a web browser but they are still not functional.
