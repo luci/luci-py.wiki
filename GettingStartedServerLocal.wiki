@@ -9,38 +9,44 @@ A Swarming setup normally requires an isolate server and a swarming server. Then
 
 == Getting the App Engine SDK ==
 
-[https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python Download the SDK] and decompress it.
+[https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python Download the SDK] and decompress it if you don't have it already.
 
 
 == Swarming server ==
 
 The Swarming server is the task controller. That's where the Swarming bots connect to and it is the host to use to trigger tasks.
 
-Use `--open` only if you plan to connect a bot or trigger from another host. Otherwise leave it out.
+Use `--open` *only* if you plan to connect a bot or trigger from another host. Otherwise leave it out.
 
 {{{
 ./appengine/swarming/tools/run_dev_appserver.py --open
 }}}
 
+Open http://localhost:8080 to ensure it works.
+
+Ctrl-C out to terminate.
+
 
 == Isolate server ==
 
-Currently, the Isolate Server *only* works on AppEngine, see GettingStartedServerAppEngine.
+Currently, the Isolate Server *only* works on !AppEngine, see GettingStartedServerAppEngine.
 
 
 == Bots ==
 
-Now that you have a server up and running, you'll need GettingStartedBots to connect at least one bot to your server. You can run a bot directly on the same host than the server for testing purposes.
+Connect at least one bot to your server. You can run a bot directly on the same host than the server for testing purposes.
 
 {{{
 curl http://localhost:8080/get_slave_code -o swarming_bot.zip
 python swarming_bot.zip
 }}}
 
+Ctrl-C out to terminate.
+
 
 == Triggering your first job ==
 
-This tests that your setup works end-to-end.
+This tests that your setup works end-to-end. Replace with your isolate server instance.
 
 {{{
 ./client/3_swarming_run_auto_upload.py -I https://my-isolate-server.appspot.com -S http://localhost:8080
