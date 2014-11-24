@@ -49,7 +49,7 @@ Ctrl-C out to terminate.
 This tests that your setup works end-to-end. Replace with your isolate server instance.
 
 {{{
-./client/3_swarming_run_auto_upload.py -I https://my-isolate-server.appspot.com -S http://localhost:8080
+./client/example/3_swarming_run_auto_upload.py -I https://my-isolate-server.appspot.com -S http://localhost:8080
 }}}
 
 
