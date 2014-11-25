@@ -27,6 +27,8 @@ This requires paying account for [https://cloud.google.com/products/ App Engine]
 
 At this point you can visit each of the service via a web browser but they are still not functional.
 
+_Note:_ these are example names. You need to create your own instances at https://appengine.google.com.
+
 
 == 3. Tweak performance settings ==
 
