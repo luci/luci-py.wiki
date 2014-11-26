@@ -19,7 +19,7 @@ The Swarming server is the task controller. That's where the Swarming bots conne
 Use `--open` *only* if you plan to connect a bot or trigger from another host. Otherwise leave it out.
 
 {{{
-./appengine/swarming/tools/run_dev_appserver.py --open
+./appengine/swarming/tools/gae devserver --open
 }}}
 
 Open http://localhost:8080 to ensure it works.
