@@ -140,11 +140,11 @@ The bot code has been tested on Linux, Mac and Windows, Chrome OS' crouton and R
 
 == Bot dimensions ==
 
-The bot publishes a dictionary of _dimensions_, which is a key: values dictionary, where each key can have multiple values. For example, a Windows XP bot would have 'os': ['Windows', 'Windows-5.1']. This permits broad or scoped selection of bot type.
+The bot publishes a dictionary of _dimensions_, which is a dict(key, list(values)), where each value can have multiple values. For example, a Windows XP bot would have 'os': ['Windows', 'Windows-XP-SP3']. This permits broad or scoped selection of bot type.
 
 For desktop OSes, it's about the OS and hardware properties. For devices, it's about the device, not about the host driving it.
 
-These "dimensions" are used to associate tasks with the bots.
+These "dimensions" are used to associate tasks with the bots. See below.
 
 
 == Device Bot ==
@@ -163,7 +163,14 @@ Clients trigger tasks and requests results via a JSON REST API. It is not possib
 
 == Requesting a task ==
 
-When a client wishes to run something on swarming, they can use the REST API or use the client script `swarming.py trigger`. It's a simple HTTPS POST with the TaskRequest and TaskProperties serialized as JSON. The format is described in `task_request.py`.
+When a client wishes to run something on swarming, they can use the REST API or use the client script `swarming.py trigger`. It's a simple HTTPS POST with the TaskRequest and TaskProperties serialized as JSON.
+
+The format is described in `task_request.py` until the [https://code.google.com/p/swarming/issues/detail?id=179 API rewrite is done].
+
+
+== Task -> Bot assignment ==
+
+The bot selection process is inveryed. It's the bot that polls for tasks. It looks at all the products of all the `dimensions` it has and look at the oldest task with highest priority that has `dimensions` which are also defined on the bot.
 
 
 = Stats =
