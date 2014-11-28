@@ -58,7 +58,7 @@ Technically speaking, it's possible to do more elastic priority scheduling, like
 
 When a bot polls the server for work, the server assigns the first available matching task available.
 
-Matching is done via the dimensions of the request vs the dimensions of the bot. The bot must have all the dimensions listed on the request to be given the task. For example, it could be "os=Windows-6.1; gpu=15ad:0405".
+Matching is done via the dimensions of the request vs the dimensions of the bot. The bot must have all the dimensions listed on the request to be given the task. For example, it could be "os=Windows-Vista-SP2; gpu=15ad:0405".
 
 To make the proces efficient, the dimensions are MD5 hashed and only the first 32 bits are saved so integer comparison can be used. This greatly reduce the size of the hot TaskToRun entities used for task scheduling and the amount of memory necessary on the frontend server.
 
