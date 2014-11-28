@@ -32,7 +32,7 @@ Swarming tasks are normally running a isolated tree directly via run_isolated. A
   * The request metadata, e.g. who triggered it, when, tags, etc.
   * The request data, e.g. what command, what dimensions, environment variables if any, etc.
 
-The dimensions are important. For example be clear upfront if you assume an Intel processor, the OS distribution version, e.g. Windows-6.1 (Win7) vs Windows-6.0 (Vista).
+The dimensions are important. For example be clear upfront if you assume an Intel processor, the OS distribution version, e.g. Windows-7-SP1 vs Windows-Vista-SP2.
 
 
 == Task idempotency ==
