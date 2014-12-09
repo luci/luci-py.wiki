@@ -88,12 +88,19 @@ Auth server holds a set of named IP whitelists that gets replicated to isolate a
 
 == 8. Create ACLs ==
 
-It's important to defines the access control lists, so that users are not AppEngine administrators.
+Swarming and Isolate instances use predefined groups to control who can do what. By default in a fresh instance all groups are empty and no one can do anything :) Here's minimal configuration suitable for initial testing and development (group name are in bold, entries that contain `*` should go in "Patterns" section of a group, other groups should go into "Nested" section, all emails and such into "Members" section):
 
-  * Configure groups on https://my-auth-service.appspot.com/auth/groups as described at SwarmingAccessGroups.
-  * TODO: configure auth-server groups
-  * TODO: configure isolate-server groups
+  * *swarming-bots*: 
+    * bots:`*` (allow all whitelisted machine to act as a swarming bot).
+  * *swarming-users*:
+    * Emails of people who should be able to trigger swarming tasks. It's fine to use `*` pattern too, e.g. `*`@chromium.org.
+  * *swarming-privileged-users*:
+    * swarming-users (allow all users to see each other tasks, for simplicity during testing)
+  * *isolate-write-access*:
+    * swarming-bots (allow all bots to read and write from isolate storage)
+    * swarming-users (allow all users to read and write from isolate storage). 
 
+  See also SwarmingAccessGroups.
 
 == 9. Cloud Storage configuration for isolate-server ==
 
