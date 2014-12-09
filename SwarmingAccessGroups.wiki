@@ -35,5 +35,4 @@ Members of this group can do everything that swarming-users can do plus:
 Members of this group can do everything that swarming-privileged-users can do plus:
   * Cancel anyone's task.
   * Delete bots.
-  * Edit IP whitelist list.
   * Update bootstrap.py and bot_config.py.
