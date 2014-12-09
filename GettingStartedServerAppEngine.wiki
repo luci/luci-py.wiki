@@ -74,12 +74,16 @@ Actions are performed in Developer Console for my-swarming-server project: https
 
 == 7. Whitelisting IPs for bots ==
 
-This configuration is optimized for bots with static IPs.
+This configuration is optimized for bots with static IPs. It's fine to use exclusively IP whitelist for authentication during development and testing phase, but eventually production bots should use some stronger form of authentication, e.g. OAuth2 AND IP whitelist.
 
-  * Isolate Server: https://my-isolate-server.appspot.com/restricted/whitelistip
-  * Swarming: https://my-swarming-server.appspot.com/restricted/whitelist_ip
+_TODO: implement "stronger form of authentication" for bots_
 
-_Note: this will eventually be covered in the centralized auth server._
+Auth server holds a set of named IP whitelists that gets replicated to isolate and swarming services. There's a whitelist named "bots" that contains IP subnets the services trust unconditionally. If a request comes from such IP it will be authenticated as coming from 'bot:<ip address>' identity (unless some other authentication token is presented):
+  
+  * Go to https://my-auth-service.appspot.com/auth/ip_whitelists
+  * Pick "Create new IP whitelist"
+  * Name it "bots", description can be whatever you like.
+  * Add IPs or IP subnets to whitelist.
 
 
 == 8. Create ACLs ==
