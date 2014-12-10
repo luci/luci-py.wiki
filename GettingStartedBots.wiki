@@ -19,12 +19,13 @@ Visit SwarmingBotSizing for details about how to chose the right amount of CPU/R
 
 == Bootstrapping automatically ==
 
-The server has a self-bootstrapping script that is hosted by default at the /bootstrap URL. It is also advertized on the swarming server itself. Bootstrapping a bot boils down to running the python script directly:
+The server has a self-bootstrapping script that is hosted by default at the /bootstrap URL. It is also advertised on the swarming server itself. Bootstrapping a bot boils down to running the python script directly:
 
 {{{
 python -c "import urllib; exec urllib.urlopen('https://my-swarming-server.appspot.com/bootstrap').read()"
 }}}
 
+_TODO: it only works for IP whitelisted bots currently_
 
 == Bootstrapping Manually ==
 
@@ -36,6 +37,7 @@ curl -sSLOJ https://my-swarming-server.appspot.com/get_slave_code
 python swarming_bot.zip
 }}}
 
+_TODO: it only works for IP whitelisted bots currently_
 
 == Configuration ==
 
