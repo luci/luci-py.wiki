@@ -96,7 +96,7 @@ Swarming and Isolate instances use groups with some predefined names to control 
     * Emails of people who should be able to trigger swarming tasks. It's fine to use `*` pattern too, e.g. `*`@chromium.org.
   * *swarming-privileged-users*:
     * swarming-users (allow all users to see all tasks, for simplicity during testing).
-  * *isolate-write-access*:
+  * *isolate-access*:
     * swarming-bots (allow all bots to read and write from isolate storage).
     * swarming-users (allow all users to read and write from isolate storage). 
 
