@@ -88,7 +88,7 @@ Auth server holds a set of named IP whitelists that gets replicated to isolate a
 
 == 8. Create ACLs ==
 
-Swarming and Isolate instances use groups with some predefined names to control who can do what. By default in a fresh instance all groups are empty and no one can do anything :) Here's a minimal configuration suitable for initial testing and development (group names are in bold, what to add to the group is in the sublist: entries that contain `*` should go into "Patterns" section of a group, other groups should go into "Nested" section, all emails and such into "Members" section):
+Swarming and Isolate instances use groups with some predefined names to control who can do what. By default in a fresh instance all groups are empty and no one can do anything :) Here's a minimal configuration suitable for initial testing and development:
 
   * *swarming-bots*: 
     * bots:`*` (allow all whitelisted machines to act as a swarming bots).
