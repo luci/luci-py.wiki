@@ -38,5 +38,6 @@ When a Swarming bot is running a task, the following environment variables are a
 
 == state ==
 
+  * `cost_usd_hour`: reports the base cost of this bot in $USD/hour.
   * `periodic_reboot_secs`: when set to a integer, instructs the server to send a reboot command after this period. The actual period is fuzzed with a 10% delta.
   * `quarantined`: has the same meaning than in `dimensions`. It's also supported as a state.
