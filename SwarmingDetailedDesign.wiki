@@ -188,7 +188,7 @@ APIs are XSRF token protected. !AppEngine presents a valid SSL certificate that 
    * Web users are authenticated via !AppEngine's native flow.
    * Client users are authenticated via OAuth2 flow.
    * Bots using the REST APIs can optionally be whitelisted by IPs.
-   * The ACLs can be federated through a third party !AppEngine instance. (TODO: Document this functionality)
+   * The ACLs can be federated through a third party !AppEngine instance. Design doc is at AuthDesign.
 
 
 == Access control and Federation ==
