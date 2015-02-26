@@ -39,6 +39,12 @@ The dimensions are important. For example be clear upfront if you assume an Inte
 
 It's important to be very careful with the request data, as if the data is deterministic (including the files themselves) it is possible to use the `--idempotent` flag. This flag tells the server to *skip* the task if the exact same command was run previously and succeeded. This basically means that if you run the test twice and it succeeded, the second request is served the results from the first request. This saves a lot of time and infrastructure usage.
 
+For a task to be idempotent, it must depend on nothing else than the task description:
+   * isolated files mapped in
+   * dimensions are uniquely describe the type of bot required (exact OS version, any other important detail)
+
+If a task fetches anything from a remote service, it must not be marked as idempotent since it is not reproducible by definition.
+
 
 = Running a task asynchronously =
 
