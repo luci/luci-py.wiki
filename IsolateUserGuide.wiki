@@ -18,17 +18,34 @@
 
 == Minimal .isolate file ==
 
-Here is an example of a minimal .isolate file, assuming the command to run is the same on all OSes, which is rarely the case:
+Here is an example of a minimal .isolate file where an additional file is needed only on Windows and the command there is different:
 {{{
 {
+  # Global level.
+  'variables': {
+    'files': [
+      '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
+    ],
+  },
+
+  # Things that are configuration or OS specific.
   'conditions': [
-    ['OS=="android" or OS=="linux" or OS=="mac" or OS=="win"', {
+    ['OS=="android" or OS=="linux" or OS=="mac"', {
       'variables': {
         'command': [
           '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
         ],
-        'files': [
+      },
+    }],
+
+    ['OS=="win"', {
+      'variables': {
+        'command': [
+          'setup_env.py',
           '<(PRODUCT_DIR)/foo_unittests<(EXECUTABLE_SUFFIX)',
+        ],
+        'files': [
+          'setup_env.py',
         ],
       },
     }],
