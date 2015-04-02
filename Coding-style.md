@@ -5,6 +5,8 @@
   * ClassName
   * variable_name
   * +2 space indent, a legacy from Google.
+  * 2 empty lines between file level symbols
+  * 1 empty line between class methods
 
 ## Import statements
 
