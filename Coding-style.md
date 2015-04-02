@@ -1,4 +1,4 @@
-Generally:
+## Generally
 
   * ALL_CAPS_GLOBALS at top.
   * function_name
@@ -6,7 +6,11 @@ Generally:
   * variable_name
   * +2 space indent, a legacy from Google.
 
-Import statements:
+## Import statements
+
+  * import modules, not symbols.
+
+Separations:
 
     <import block of stdlib>
     
