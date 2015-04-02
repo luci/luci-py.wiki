@@ -11,6 +11,8 @@
 ## Import statements
 
   * import modules, not symbols.
+  * `from X import Y` statements, then `import X` statements within a single block
+
 
 Separations:
 
