@@ -1,4 +1,4 @@
-# Config server: config file import
+# Config service: config file import
 
 Configs are continuously imported from external sources to the datastore by config server backend.
 Requests to read a config never cause requests to external sources, so failure of
