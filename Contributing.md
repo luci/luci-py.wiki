@@ -1,9 +1,6 @@
-# How to submit a change to Swarming.
-
-
 # Prerequisites
 
-  1. Get all the sources at GettingTheSources.
+  1. Get all the sources at [[Getting-The-Sources]].
   1. Grab [depot_tools](https://sites.google.com/a/chromium.org/dev/developers/how-tos/install-depot-tools) to get `git cl`.
 
 
@@ -20,9 +17,9 @@
 git cl upload --send-mail
 ```
 
-We don't support merge request at the moment.
+We don't support pull request at the moment.
 
 # Stable branch
 
   - The `stable` branch in `client` repository is a pointer to the master branch to the known good commit. It normally is set to `master` directly shortly after commits to `master`.
-  - `client` is also versioned via swarming/.gitmodules. It is normally rolled to `master` too but may disagree with `stable`.
+  - `client` is also mirrored in https://github.com/luci/client-py.
