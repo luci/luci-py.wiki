@@ -25,4 +25,4 @@ Want to contribute? See [[Contributing]].
 
 # Try it out!
 
-Once you got the sources, you can try it out on !AppEngine: GettingStartedServerAppEngine.
+Once you got the sources, you can try it out on AppEngine: [[Getting-Started-Server-App-Engine]].
