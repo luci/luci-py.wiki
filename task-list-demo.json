@@ -1992,7 +1992,7 @@ var list = {
    ],
    "exit_code": "0",
    "name": "heartbeat-2016-08-16_13:12:32-os=Mac/pool=Chrome",
-   "failure": false,
+   "failure": true,
    "state": "COMPLETED",
    "modified_ts": "2016-08-16T13:12:36.147630",
    "user": "",
@@ -18879,7 +18879,3394 @@ var list = {
    "completed_ts": "2016-08-16T13:12:18.732360",
    "started_ts": "2016-08-16T13:11:36.034590",
    "kind": "swarming#tasksItem"
-  }
+  },
+  {
+   "created_ts": "2016-08-22T15:13:06.545500",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cba1766dcb0910",
+   "tags": [
+    "buildername:Mac10.9 Tests",
+    "buildnumber:27146",
+    "cpu:x86-64",
+    "data:20e933a64c1fcca99f7e45ee50ced96c3bada8d7",
+    "gpu:none",
+    "master:chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "pool:Chrome",
+    "priority:25",
+    "project:chromium",
+    "purpose:CI",
+    "purpose:post-commit",
+    "slavename:vm600-m1",
+    "stepname:browser_tests on Mac-10.9",
+    "user:"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm1122-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.019368309829694817,
+    0.06064449345860598
+   ],
+   "name": "browser_tests/Mac-10.9/20e933a64c/Mac10.9 Tests/27146:3:10",
+   "abandoned_ts": "2016-08-22T15:30:05.663920",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-22T15:30:05.663920",
+   "user": "",
+   "bot_id": "vm1122-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-22T15:20:07.830880",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T13:07:16.474090",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cb2e417bfecf10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121082",
+    "cpu:x86-64",
+    "data:2c9e33d87e90c0428db5313bda0fa0fbfc127e9c",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2267663003/#ps1",
+    "slavename:build165-m4",
+    "stepname:browser_tests (with patch) on Mac-10.10",
+    "user:petrcermak@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm57-m1"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.10"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "6.3"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.0
+   ],
+   "name": "browser_tests (with patch)/Mac-10.10/2c9e33d87e/mac_chromium_10.10_rel_ng/121082:5:10",
+   "abandoned_ts": "2016-08-22T14:12:05.271920",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-22T14:12:05.271920",
+   "user": "petrcermak@chromium.org",
+   "bot_id": "vm57-m1",
+   "try_number": "1",
+   "started_ts": "2016-08-22T14:05:54.819010",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T13:07:16.118370",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cb2e401dab0310",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121082",
+    "cpu:x86-64",
+    "data:2c9e33d87e90c0428db5313bda0fa0fbfc127e9c",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2267663003/#ps1",
+    "slavename:build165-m4",
+    "stepname:browser_tests (with patch) on Mac-10.10",
+    "user:petrcermak@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm64-m1"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.10"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "6.3"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.0
+   ],
+   "name": "browser_tests (with patch)/Mac-10.10/2c9e33d87e/mac_chromium_10.10_rel_ng/121082:4:10",
+   "abandoned_ts": "2016-08-22T14:12:04.317370",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-22T14:12:04.317370",
+   "user": "petrcermak@chromium.org",
+   "bot_id": "vm64-m1",
+   "try_number": "1",
+   "started_ts": "2016-08-22T14:05:53.196910",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T02:06:57.130550",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30c8d1b66df8bb10",
+   "tags": [
+    "buildername:mac_chromium_rel_ng",
+    "buildnumber:281887",
+    "cpu:x86-64",
+    "data:241a9eb18ac82a1d4c54442d70f3b50a2c941025",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2253233004/#ps20001",
+    "slavename:vm295-m4",
+    "stepname:browser_tests (with patch) on Mac-10.9",
+    "user:ricea@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm991-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.053802038273032295,
+    0.07371597302350333
+   ],
+   "name": "browser_tests (with patch)/Mac-10.9/241a9eb18a/mac_chromium_rel_ng/281887:1:10",
+   "abandoned_ts": "2016-08-22T02:28:03.379160",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-22T02:28:03.379160",
+   "user": "ricea@chromium.org",
+   "bot_id": "vm991-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-22T02:17:04.097670",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T01:52:14.027690",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30c8c43cd0f4fc10",
+   "tags": [
+    "buildername:mac_chromium_rel_ng",
+    "buildnumber:281883",
+    "cpu:x86-64",
+    "data:e195c29c7fb579863049375ee5a537228b68d8db",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2256813005/#ps1",
+    "slavename:vm702-m4",
+    "stepname:browser_tests (with patch) on Mac-10.9",
+    "user:ricea@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm1046-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.05614121867564392,
+    0.06287864038754412
+   ],
+   "name": "browser_tests (with patch)/Mac-10.9/e195c29c7f/mac_chromium_rel_ng/281883:7:10",
+   "abandoned_ts": "2016-08-22T02:12:03.931550",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-22T02:12:03.931550",
+   "user": "ricea@chromium.org",
+   "bot_id": "vm1046-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-22T02:02:04.243810",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-20T19:42:29.630140",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30c24b5f1486fe10",
+   "tags": [
+    "buildername:mac_chromium_rel_ng",
+    "buildnumber:281745",
+    "cpu:x86-64",
+    "data:314074ba3d465841da6ddce9ab576595921dc4a6",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2252283005/#ps40001",
+    "slavename:vm706-m4",
+    "stepname:browser_tests (with patch) on Mac-10.9",
+    "user:vabr@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm1061-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.050223179742949396,
+    0.011273201594609396
+   ],
+   "name": "browser_tests (with patch)/Mac-10.9/314074ba3d/mac_chromium_rel_ng/281745:9:10",
+   "abandoned_ts": "2016-08-20T19:58:03.940790",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-20T19:58:03.940790",
+   "user": "vabr@chromium.org",
+   "bot_id": "vm1061-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-20T19:52:04.681250",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-20T06:01:25.669830",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30bf5ba9a8b13710",
+   "tags": [
+    "buildername:Mac10.9 Tests",
+    "buildnumber:27055",
+    "cpu:x86-64",
+    "data:74a62ecb30d88395fa1de5bbe37240125c72d8ca",
+    "gpu:none",
+    "master:chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "pool:Chrome",
+    "priority:25",
+    "project:chromium",
+    "purpose:CI",
+    "purpose:post-commit",
+    "slavename:vm600-m1",
+    "stepname:browser_tests on Mac-10.9",
+    "user:"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm878-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.040526087033024204,
+    0.04527571194914406
+   ],
+   "name": "browser_tests/Mac-10.9/74a62ecb30/Mac10.9 Tests/27055:8:10",
+   "abandoned_ts": "2016-08-20T06:19:07.672800",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-20T06:19:07.672800",
+   "user": "",
+   "bot_id": "vm878-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-20T06:10:03.184960",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-20T04:51:34.578920",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30bf1bb634d72310",
+   "tags": [
+    "buildername:Mac10.9 Tests",
+    "buildnumber:27053",
+    "cpu:x86-64",
+    "data:2b0021c05f463368f517e19b30986fa281b13e80",
+    "gpu:none",
+    "master:chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "pool:Chrome",
+    "priority:25",
+    "project:chromium",
+    "purpose:CI",
+    "purpose:post-commit",
+    "slavename:vm600-m1",
+    "stepname:browser_tests on Mac-10.9",
+    "user:"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm888-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.05444264371708087,
+    0.04726870956575273
+   ],
+   "name": "browser_tests/Mac-10.9/2b0021c05f/Mac10.9 Tests/27053:6:10",
+   "abandoned_ts": "2016-08-20T05:10:03.148790",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-20T05:10:03.148790",
+   "user": "",
+   "bot_id": "vm888-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-20T05:01:05.827070",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-20T04:38:23.377560",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30bf0fa393becc10",
+   "tags": [
+    "buildername:mac_chromium_rel_ng",
+    "buildnumber:281669",
+    "cpu:x86-64",
+    "data:59698a160ffae2dac14e7ba23f362884cf07140c",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:browser_tests",
+    "os:Mac-10.9",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2258523006/#ps1",
+    "slavename:vm688-m4",
+    "stepname:browser_tests (with patch) on Mac-10.9",
+    "user:trchen@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm1175-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.9"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "5.1.1"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.06263599768341974,
+    0.009268261227604217
+   ],
+   "name": "browser_tests (with patch)/Mac-10.9/59698a160f/mac_chromium_rel_ng/281669:0:10",
+   "abandoned_ts": "2016-08-20T04:55:03.153790",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-20T04:55:03.153790",
+   "user": "trchen@chromium.org",
+   "bot_id": "vm1175-m4",
+   "try_number": "2",
+   "started_ts": "2016-08-20T04:49:04.229470",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-20T03:40:34.511560",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30bedab553819610",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:120873",
+    "cpu:x86-64",
+    "data:f21a22fbdabfb005f9f1d77ec0c1989f63c98db9",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:telemetry_perf_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2254893012/#ps40001",
+    "slavename:build165-m4",
+    "stepname:telemetry_perf_unittests (with patch) on Mac-10.10",
+    "user:hcarmona@chromium.org"
+   ],
+   "internal_failure": true,
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm58-m1"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Mac",
+      "Mac-10.10"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "6.3"
+     ],
+     "key": "xcode_version"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "costs_usd": [
+    0.0
+   ],
+   "name": "telemetry_perf_unittests (with patch)/Mac-10.10/f21a22fbda/mac_chromium_10.10_rel_ng/120873:2:12",
+   "abandoned_ts": "2016-08-20T04:41:01.967510",
+   "failure": false,
+   "state": "BOT_DIED",
+   "modified_ts": "2016-08-20T04:41:01.967510",
+   "user": "hcarmona@chromium.org",
+   "bot_id": "vm58-m1",
+   "try_number": "1",
+   "started_ts": "2016-08-20T04:35:48.089490",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-19T06:01:36.996340",
+   "name": "bisect/gpu_process_launch_tests/r396136",
+   "task_id": "30ba3579e875c410",
+   "tags": [
+    "cpu:x86-64",
+    "gpu:10de:104a",
+    "os:Linux",
+    "pool:Chrome",
+    "priority:100",
+    "tag:bisect",
+    "tag:vmiura",
+    "user:vmiura@chromium.org"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-19T06:02:29.073520",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-19T06:02:29.073520",
+   "user": "vmiura@chromium.org",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-19T06:01:36.055710",
+   "name": "bisect/gpu_process_launch_tests/r396136",
+   "task_id": "30ba35763a3b0b10",
+   "tags": [
+    "cpu:x86-64",
+    "gpu:10de:104a",
+    "os:Linux",
+    "pool:Chrome",
+    "priority:100",
+    "tag:bisect",
+    "tag:vmiura",
+    "user:vmiura@chromium.org"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-19T06:02:29.913360",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-19T06:02:29.913360",
+   "user": "vmiura@chromium.org",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-19T06:01:35.949820",
+   "name": "bisect/gpu_process_launch_tests/r396136",
+   "task_id": "30ba3575d7061710",
+   "tags": [
+    "cpu:x86-64",
+    "gpu:10de:104a",
+    "os:Linux",
+    "pool:Chrome",
+    "priority:100",
+    "tag:bisect",
+    "tag:vmiura",
+    "user:vmiura@chromium.org"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-19T06:02:30.474400",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-19T06:02:30.474400",
+   "user": "vmiura@chromium.org",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-17T21:09:10.772330",
+   "name": "Terminate build570-m4",
+   "task_id": "30b327a7f86cec10",
+   "tags": [
+    "id:build570-m4",
+    "priority:0",
+    "terminate:1",
+    "user:user:maruel@google.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-17T21:11:22.328550",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-17T21:11:22.328550",
+   "user": "user:maruel@google.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-11T15:23:29.544010",
+   "name": "maruel@google.com/cpu=x86-64_os=Ubuntu-12.04_pool=chrome/9dfb6d97edac77f66f02bec13bda0f715b3db90a",
+   "task_id": "309305038f569310",
+   "tags": [
+    "cpu:x86-64",
+    "os:Ubuntu-12.04",
+    "pool:chrome",
+    "priority:100",
+    "user:maruel@google.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-11T15:24:55.941280",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-11T15:24:55.941280",
+   "user": "maruel@google.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-09T10:23:01.023280",
+   "name": "ct_skps_skia/Ubuntu/87293164c2/Perf-Ubuntu-GCC-Golo-GPU-GT610-x86_64-Release-CT_BENCH_1k_SKPs-Trybot/1",
+   "task_id": "3087a533a3d96f10",
+   "tags": [
+    "allow_milo:1",
+    "buildername:Perf-Ubuntu-GCC-Golo-GPU-GT610-x86_64-Release-CT_BENCH_1k_SKPs-Trybot",
+    "buildnumber:1",
+    "data:87293164c2cafe11978a7f21c40e33673cbd93df",
+    "gpu:10de:104a",
+    "id:skia-ct-vm-131",
+    "master:client.skia",
+    "name:ct_skps_skia",
+    "os:Ubuntu",
+    "pool:SkiaCT",
+    "priority:90",
+    "revision:2825bad08cc2ad63f0f11f50039c944914d07e0a",
+    "rietveld:https://codereview.chromium.org/2213403003/#ps490001",
+    "slavename:skiabot-linux-swarm-010",
+    "stepname:ct_skps_skia on Ubuntu",
+    "user:rmistry@google.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-09T11:24:13.144220",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-09T11:24:13.144220",
+   "user": "rmistry@google.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-08T20:30:51.470970",
+   "name": "ct_skps_skia/Ubuntu/9da114d582/Test-Ubuntu-GCC-GCE-CPU-AVX2-x86_64-Debug-CT_DM_1k_SKPs-Trybot/1",
+   "task_id": "3084ab5652047e10",
+   "tags": [
+    "allow_milo:1",
+    "buildername:Test-Ubuntu-GCC-GCE-CPU-AVX2-x86_64-Debug-CT_DM_1k_SKPs-Trybot",
+    "buildnumber:1",
+    "cpu:x86-64-avx2",
+    "data:9da114d582b03f48ad0a4b8966ea62100f481231",
+    "gpu:none",
+    "id:skia-vm-072",
+    "master:client.skia",
+    "name:ct_skps_skia",
+    "os:Ubuntu",
+    "pool:SkiaCT",
+    "priority:90",
+    "revision:2825bad08cc2ad63f0f11f50039c944914d07e0a",
+    "rietveld:https://codereview.chromium.org/2213403003/#ps410001",
+    "slavename:skiabot-linux-swarm-010",
+    "stepname:ct_skps_skia on Ubuntu",
+    "user:rmistry@google.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-08T21:05:48.835440",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-08T21:05:48.835440",
+   "user": "rmistry@google.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-08T13:37:02.127660",
+   "name": "buildbucket-master.client.skia.fyi-Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+   "task_id": "30833078b78f9110",
+   "tags": [
+    "allow_milo:1",
+    "buildbucket_bucket:master.client.skia.fyi",
+    "buildbucket_hostname:cr-buildbucket.appspot.com",
+    "buildbucket_template_canary:false",
+    "builder:Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+    "gpu:none",
+    "id:skia-trigger-117",
+    "os:Linux",
+    "pool:SkiaTriggers",
+    "priority:100",
+    "recipe_name:swarmbucket_wrapper",
+    "recipe_repository:https://skia.googlesource.com/skia.git",
+    "recipe_revision:",
+    "user:"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-08T13:37:10.801580",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-08T13:37:10.801580",
+   "user": "",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-08T13:18:47.711100",
+   "name": "buildbucket-master.client.skia.fyi-Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+   "task_id": "30831fc5ab02b210",
+   "tags": [
+    "allow_milo:1",
+    "buildbucket_bucket:master.client.skia.fyi",
+    "buildbucket_hostname:cr-buildbucket.appspot.com",
+    "buildbucket_template_canary:false",
+    "builder:Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+    "gpu:none",
+    "id:skia-trigger-117",
+    "os:Linux",
+    "pool:SkiaTriggers",
+    "priority:100",
+    "recipe_name:swarmbucket_wrapper",
+    "recipe_repository:https://skia.googlesource.com/skia.git",
+    "recipe_revision:",
+    "user:"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-08T13:18:56.694880",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-08T13:18:56.694880",
+   "user": "",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-08T13:08:54.234770",
+   "name": "buildbucket-master.client.skia.fyi-Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+   "task_id": "308316b75fafc610",
+   "tags": [
+    "allow_milo:1",
+    "buildbucket_bucket:master.client.skia.fyi",
+    "buildbucket_hostname:cr-buildbucket.appspot.com",
+    "buildbucket_template_canary:false",
+    "builder:Build-Ubuntu-GCC-x86_64-Release-Swarmbucket",
+    "gpu:none",
+    "id:skia-trigger-117",
+    "os:Linux",
+    "pool:SkiaTriggers",
+    "priority:100",
+    "recipe_name:swarmbucket_wrapper",
+    "recipe_repository:https://skia.googlesource.com/skia.git",
+    "recipe_revision:",
+    "user:"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-08T13:09:19.781130",
+   "failure": false,
+   "state": "CANCELED",
+   "modified_ts": "2016-08-08T13:09:19.781130",
+   "user": "",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:06:07.600110",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm274-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc76cb74b5ca10",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278303",
+    "cpu:x86-64",
+    "data:77ce0bd4a0ce21fed07e542b048e8a7cff2566bc",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:mash_unittests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2259153002/#ps80001",
+    "slavename:vm241-m4",
+    "stepname:mash_unittests (with patch) on Windows-7-SP1",
+    "user:msw@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.002632774620387673
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "247a65a8ce373a874c29ae93ca6c31778606c3fd"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "mash_unittests (with patch)/Windows-7-SP1/77ce0bd4a0/win_chromium_rel_ng/278303",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:06:22.840460",
+   "user": "msw@chromium.org",
+   "bot_id": "vm274-m4",
+   "duration": 1.6559998989105225,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:06:22.840460",
+   "started_ts": "2016-08-22T19:06:11.853120",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:19.091760",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm104-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc752397e01a10",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.015449420362999027
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "e3adb089176bf4b4d9dc7bfbea36764536b17488"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:9:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:48.689590",
+   "user": "fs@opera.com",
+   "bot_id": "vm104-m4",
+   "duration": 35.76800012588501,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:48.689590",
+   "started_ts": "2016-08-22T19:04:22.975230",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:17.772520",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm447-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc751e702e8210",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.010607046982416731
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "95c5141f6111b51863d3218be91cf0891c50abf5"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:7:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:19.626230",
+   "user": "fs@opera.com",
+   "bot_id": "vm447-m4",
+   "duration": 21.032999992370605,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:19.626230",
+   "started_ts": "2016-08-22T19:04:21.885570",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:17.119990",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm74-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc751bf1951410",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.0172958438051518
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "8927624285da11a9533be15fd2b87951d229ec13"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:6:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:57.094040",
+   "user": "fs@opera.com",
+   "bot_id": "vm74-m4",
+   "duration": 39.75999999046326,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:57.094040",
+   "started_ts": "2016-08-22T19:04:21.689820",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:16.757480",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm33-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc751a7901b010",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.007233242662308159
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "ad72e2dfee756adc4f8515e4832b3cdbcaa5a6c1"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:5:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:04:58.294420",
+   "user": "fs@opera.com",
+   "bot_id": "vm33-m4",
+   "duration": 9.220999956130981,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:04:58.294420",
+   "started_ts": "2016-08-22T19:04:19.324490",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:16.073480",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm381-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc7517e326ff10",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.010070925638836544
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "706fdb3b709e97354943b82ea2129cdec497d2b2"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:4:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:14.791070",
+   "user": "fs@opera.com",
+   "bot_id": "vm381-m4",
+   "duration": 27.158999919891357,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:14.791070",
+   "started_ts": "2016-08-22T19:04:19.678860",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:15.250930",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm218-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc75149866fc10",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.00913040686632517
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "2de4fcadbd52fdf8ecce673563e4eeabda1b2cbf"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:3:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:06.811110",
+   "user": "fs@opera.com",
+   "bot_id": "vm218-m4",
+   "duration": 19.55999994277954,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:06.811110",
+   "started_ts": "2016-08-22T19:04:19.177100",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:14.628170",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm69-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc7512610d0310",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.01595294399133394
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "968da2954088b28db446eac88046a90ad1ef252d"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:2:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:46.606280",
+   "user": "fs@opera.com",
+   "bot_id": "vm69-m4",
+   "duration": 33.97000002861023,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:46.606280",
+   "started_ts": "2016-08-22T19:04:18.381630",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:13.543710",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm440-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc750dea012d10",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.008450565253205096
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "74b96f52d3c097cea27a0f76f9aa1d5c668495e7"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:1:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:02.948780",
+   "user": "fs@opera.com",
+   "bot_id": "vm440-m4",
+   "duration": 16.651000022888184,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:02.948780",
+   "started_ts": "2016-08-22T19:04:16.808300",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T19:04:12.739070",
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "vm38-m4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-highcpu-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Windows",
+      "Windows-7-SP1"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc750ad46ee110",
+   "tags": [
+    "buildername:win_chromium_rel_ng",
+    "buildnumber:278242",
+    "cpu:x86-64",
+    "data:3c926ad0660622c3a1eea7e7584b8e3406f339d2",
+    "gpu:none",
+    "master:tryserver.chromium.win",
+    "name:browser_tests",
+    "os:Windows-7-SP1",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265113002/#ps1",
+    "slavename:vm613-m4",
+    "stepname:browser_tests (without patch) on Windows-7-SP1",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.008508880509931434
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "e84559c0aacf027d810926b8743be6c4a285a532"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "1",
+   "name": "browser_tests (without patch)/Windows-7-SP1/3c926ad066/win_chromium_rel_ng/278242:0:10",
+   "failure": true,
+   "state": "COMPLETED",
+   "modified_ts": "2016-08-22T19:05:01.677950",
+   "user": "fs@opera.com",
+   "bot_id": "vm38-m4",
+   "duration": 19.585999965667725,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T19:05:01.677950",
+   "started_ts": "2016-08-22T19:04:14.193450",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:27.438610",
+   "name": "unit_tests (with patch)/Mac-10.10/31cc49a4df/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eba32a32c10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:31cc49a4dfcf2bada0bfb5feeda0c84cbaa6eecc",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:unit_tests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:unit_tests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:13.599470",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:13.599470",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:26.492570",
+   "name": "sync_integration_tests (with patch)/Mac-10.10/303e1b19df/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eb6b6c9eb10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:303e1b19dfbab99ab8486ce224ceb016134cd672",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:sync_integration_tests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:sync_integration_tests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:13.305970",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:13.305970",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:25.987540",
+   "name": "media_blink_unittests (with patch)/Mac-10.10/75fac6c7a0/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eb485a6b210",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:75fac6c7a001fab52ff934539fc457bb15f91889",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:media_blink_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:media_blink_unittests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:13.104520",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:13.104520",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:25.396740",
+   "name": "interactive_ui_tests (with patch)/Mac-10.10/a80dd7180c/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eb23bcf3a10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:a80dd7180cb2d79bb62210ea1d9644f016d3af18",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:interactive_ui_tests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:interactive_ui_tests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:12.665010",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:12.665010",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:24.592210",
+   "name": "extensions_unittests (with patch)/Mac-10.10/b4d82f6564/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eaf15517b10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:b4d82f656446c59c8331710527c39f7228ef87a3",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:extensions_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:extensions_unittests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:12.300950",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:12.300950",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:23.745680",
+   "name": "content_unittests (with patch)/Mac-10.10/0faef6b63f/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0eabc5692410",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:0faef6b63f20d05894d1a8627095724e053d9ad0",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:content_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:content_unittests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:11.777230",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:11.777230",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:23.138520",
+   "name": "content_browsertests (with patch)/Mac-10.10/0337e9c059/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0ea966cce810",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:0337e9c059037154f978cf1a0305aa72148fcfa2",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:content_browsertests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:content_browsertests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:11.049490",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:11.049490",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:22.594560",
+   "name": "components_unittests (with patch)/Mac-10.10/94fce31179/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0ea74c1ce810",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:94fce31179ae2a07780cbe6d7048bf4c30a563f5",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:components_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:components_unittests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:10.487060",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:10.487060",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:22.110710",
+   "name": "components_browsertests (with patch)/Mac-10.10/f3961f9b12/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0ea561f9be10",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:f3961f9b12aa7ed2097207ef1d3c977943455cbb",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:components_browsertests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:components_browsertests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:09.499450",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:09.499450",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:21.271850",
+   "name": "chrome_app_unittests (with patch)/Mac-10.10/f99caf4b4a/mac_chromium_10.10_rel_ng/121138",
+   "task_id": "30cc0ea2517e4210",
+   "tags": [
+    "buildername:mac_chromium_10.10_rel_ng",
+    "buildnumber:121138",
+    "cpu:x86-64",
+    "data:f99caf4b4a4c05561f9faaa3120496b9b324dc3e",
+    "gpu:none",
+    "master:tryserver.chromium.mac",
+    "name:chrome_app_unittests",
+    "os:Mac-10.10",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265123002/#ps20001",
+    "slavename:build181-m4",
+    "stepname:chrome_app_unittests (with patch) on Mac-10.10",
+    "user:fs@opera.com"
+   ],
+   "internal_failure": false,
+   "abandoned_ts": "2016-08-22T18:13:08.949390",
+   "failure": false,
+   "state": "EXPIRED",
+   "modified_ts": "2016-08-22T18:13:08.949390",
+   "user": "fs@opera.com",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T18:10:31.129920",
+   "bot_dimensions": [
+    {
+     "value": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build88-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc43e25d30c010",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127130",
+    "data:c41af43d81351deaceedffa46e108e8aa84f0739",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2261163003/#ps1",
+    "slavename:slave1039-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:bshe@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11504257095277638
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/c41af43d81/linux_android_rel_ng/127130",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T18:42:49.076960",
+   "user": "bshe@chromium.org",
+   "bot_id": "build88-b4",
+   "duration": 960.00701212883,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T18:42:49.076960",
+   "started_ts": "2016-08-22T18:26:26.425530",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T18:02:55.487520",
+   "bot_dimensions": [
+    {
+     "value": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build70-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc3cee825a9710",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127122",
+    "data:efc0fa7f9e9211e8ca8fc49efb7c4a0a8e4c528c",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2255943002/#ps40001",
+    "slavename:slave653-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:ddorwin@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11660969622029313
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/efc0fa7f9e/linux_android_rel_ng/127122",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T18:32:19.603870",
+   "user": "ddorwin@chromium.org",
+   "bot_id": "build70-b4",
+   "duration": 960.0066230297089,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T18:32:19.603870",
+   "started_ts": "2016-08-22T18:15:45.418720",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T18:01:52.236810",
+   "bot_dimensions": [
+    {
+     "value": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build61-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc3bf76f510010",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127115",
+    "data:bb827b0c4936bf0341c4da7257853b585b73a7f5",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265143004/#ps1",
+    "slavename:slave145-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:catapult-deps-roller@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11681509435418373
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/bb827b0c49/linux_android_rel_ng/127115",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T18:24:27.954620",
+   "user": "catapult-deps-roller@chromium.org",
+   "bot_id": "build61-b4",
+   "duration": 960.006854057312,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T18:24:27.954620",
+   "started_ts": "2016-08-22T18:07:50.611600",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:50:22.342630",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc3170de5a9a10",
+   "tags": [
+    "allow_milo:1",
+    "buildername:Infra-PerCommit-Trybot",
+    "buildnumber:4753",
+    "data:f7787a943a524cb3cfd066d430a3cc2a505bfdda",
+    "gpu:none",
+    "master:client.skia.fyi",
+    "name:infra_skia",
+    "os:Ubuntu",
+    "pool:Skia",
+    "priority:90",
+    "rietveld:https://codereview.chromium.org/2263083003/#ps1",
+    "slavename:skiabot-linux-swarm-095",
+    "stepname:infra_skia on Ubuntu",
+    "user:"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.5864880344991801
+   ],
+   "bot_dimensions": [
+    {
+     "value": [
+      "16"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64",
+      "x86-64-avx2"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "skia-vm-053"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-standard-16"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Linux",
+      "Ubuntu",
+      "Ubuntu-14.04"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Skia"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "us-central1-c"
+     ],
+     "key": "zone"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "infra_skia/Ubuntu/f7787a943a/Infra-PerCommit-Trybot/4753",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T18:34:06.304520",
+   "user": "",
+   "bot_id": "skia-vm-053",
+   "duration": 2609.40052986145,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T18:34:06.304520",
+   "started_ts": "2016-08-22T17:50:29.867850",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:49:37.617430",
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc30c217ab3710",
+   "tags": [
+    "buildername:linux_chromium_chromeos_rel_ng",
+    "buildnumber:265216",
+    "cpu:x86-64",
+    "data:474b3fa0cce177848f1ab663b551d6e8e5ba15ef",
+    "gpu:none",
+    "master:tryserver.chromium.linux",
+    "name:browser_tests",
+    "os:Ubuntu-12.04",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2260983002/#ps1",
+    "slavename:slave533-c4",
+    "stepname:browser_tests (with patch) on Ubuntu-12.04",
+    "user:ekaramad@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.4177736411545589
+   ],
+   "bot_dimensions": [
+    {
+     "value": [
+      "8"
+     ],
+     "key": "cores"
+    },
+    {
+     "value": [
+      "x86",
+      "x86-64",
+      "x86-64-avx2"
+     ],
+     "key": "cpu"
+    },
+    {
+     "value": [
+      "none"
+     ],
+     "key": "gpu"
+    },
+    {
+     "value": [
+      "swarm60-c4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "n1-standard-8"
+     ],
+     "key": "machine_type"
+    },
+    {
+     "value": [
+      "Linux",
+      "Ubuntu",
+      "Ubuntu-12.04"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    },
+    {
+     "value": [
+      "us-central1-b"
+     ],
+     "key": "zone"
+    }
+   ],
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "browser_tests (with patch)/Ubuntu-12.04/474b3fa0cc/linux_chromium_chromeos_rel_ng/265216:1:5",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T18:53:01.941230",
+   "user": "ekaramad@chromium.org",
+   "bot_id": "swarm60-c4",
+   "duration": 3600.0090980529785,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T18:53:01.941230",
+   "started_ts": "2016-08-22T17:52:30.349520",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:18:23.167150",
+   "bot_dimensions": [
+    {
+     "value": [
+      "7",
+      "6",
+      "5",
+      "4"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build95-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc1427c2919310",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127080",
+    "data:f951ee9fadca01e5d3118d0dfc1736112c6df43e",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2240823003/#ps80001",
+    "slavename:slave1007-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:afakhry@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11445741972900224
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/f951ee9fad/linux_android_rel_ng/127080",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T17:44:56.190650",
+   "user": "afakhry@chromium.org",
+   "bot_id": "build95-b4",
+   "duration": 960.0069131851196,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T17:44:56.190650",
+   "started_ts": "2016-08-22T17:28:39.656380",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:12:32.925160",
+   "bot_dimensions": [
+    {
+     "value": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build24-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc0ecfa0990d10",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127072",
+    "data:f71af6ee7ccab2e37096fe887b029f45009b9139",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2037883004/#ps310001",
+    "slavename:slave979-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:chrisha@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.06151464237628341
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/f71af6ee7c/linux_android_rel_ng/127072",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T17:37:41.515450",
+   "user": "chrisha@chromium.org",
+   "bot_id": "build24-b4",
+   "duration": 960.0059559345245,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T17:37:41.515450",
+   "started_ts": "2016-08-22T17:21:05.640050",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T17:00:04.267040",
+   "bot_dimensions": [
+    {
+     "value": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build88-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc0363307aab10",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127066",
+    "data:8482cb60f1fdc1c52d5069b4d95b7d7f2a79b96b",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265143004/#ps1",
+    "slavename:slave657-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:catapult-deps-roller@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11434154491912855
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/8482cb60f1/linux_android_rel_ng/127066",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T17:24:10.805370",
+   "user": "catapult-deps-roller@chromium.org",
+   "bot_id": "build88-b4",
+   "duration": 960.0050899982452,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T17:24:10.805370",
+   "started_ts": "2016-08-22T17:07:56.481670",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T16:57:10.957660",
+   "bot_dimensions": [
+    {
+     "value": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build63-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cc00be30996e10",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127063",
+    "data:a94ac8f1c4aa9175510f9a16df1aa9c09a94f348",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2268623002/#ps1",
+    "slavename:slave150-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:pdfium-deps-roller@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.11625252616181213
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/a94ac8f1c4/linux_android_rel_ng/127063",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T17:21:34.403940",
+   "user": "pdfium-deps-roller@chromium.org",
+   "bot_id": "build63-b4",
+   "duration": 960.0069580078125,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T17:21:34.403940",
+   "started_ts": "2016-08-22T17:05:05.236430",
+   "kind": "swarming#tasksItem"
+  },
+  {
+   "created_ts": "2016-08-22T16:50:32.284940",
+   "bot_dimensions": [
+    {
+     "value": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "key": "android_devices"
+    },
+    {
+     "value": [
+      "K",
+      "KTU84P"
+     ],
+     "key": "device_os"
+    },
+    {
+     "value": [
+      "hammerhead"
+     ],
+     "key": "device_type"
+    },
+    {
+     "value": [
+      "build78-b4"
+     ],
+     "key": "id"
+    },
+    {
+     "value": [
+      "Android"
+     ],
+     "key": "os"
+    },
+    {
+     "value": [
+      "Chrome"
+     ],
+     "key": "pool"
+    }
+   ],
+   "bot_version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "task_id": "30cbfaa8e162d610",
+   "tags": [
+    "android_devices:4",
+    "buildername:linux_android_rel_ng",
+    "buildnumber:127055",
+    "data:11b37cf10cbe5f032aab21f74336648c03823e50",
+    "device_os:KTU84P",
+    "device_type:hammerhead",
+    "master:tryserver.chromium.android",
+    "name:telemetry_perf_unittests",
+    "os:Android",
+    "patch_project:chromium",
+    "pool:Chrome",
+    "priority:30",
+    "project:chromium",
+    "purpose:CQ",
+    "purpose:pre-commit",
+    "rietveld:https://codereview.chromium.org/2265013003/#ps1",
+    "slavename:slave981-c4",
+    "stepname:telemetry_perf_unittests (with patch) on Android",
+    "user:thakis@chromium.org"
+   ],
+   "internal_failure": false,
+   "costs_usd": [
+    0.114788463913122
+   ],
+   "outputs_ref": {
+    "isolatedserver": "https://isolateserver.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "b5d51e3f0470827e073ba2a8e74505b6c2e0ab36"
+   },
+   "server_versions": [
+    "2280-0695da9"
+   ],
+   "exit_code": "-15",
+   "name": "telemetry_perf_unittests (with patch)/Android/11b37cf10c/linux_android_rel_ng/127055",
+   "failure": true,
+   "state": "TIMED_OUT",
+   "modified_ts": "2016-08-22T17:11:41.314920",
+   "user": "thakis@chromium.org",
+   "bot_id": "build78-b4",
+   "duration": 960.007493019104,
+   "try_number": "1",
+   "completed_ts": "2016-08-22T17:11:41.314920",
+   "started_ts": "2016-08-22T16:55:21.310890",
+   "kind": "swarming#tasksItem"
+  },
  ],
  "now": "2016-08-16T13:12:40.701430",
  "kind": "swarming#tasks",
