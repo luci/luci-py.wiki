@@ -1,4 +1,213 @@
-// Copyright 2016 The LUCI Authors. All rights reserved.
-// Use of this source code is governed by the Apache v2.0 license that can be
-// found in the LICENSE file.
-var fleetData = {"bots_dimensions":[{"key":"android_devices","value":["1","2","3","4","5","6","7"]},{"key":"cores","value":["24","4","8","2"]},{"key":"cpu","value":["x86","x86-64","x86-64-avx2","arm","arm-32","armv7l","armv7l-32"]},{"key":"device_type","value":["flo", "hammerhead","mako","bullhead"]},{"key":"device_os","value":["K","KTU84P","KOT49H","L","LMY48I","M","MMB29Q","MDB08O"]},{"key":"gpu","value":["1002","8086","102b","102b:0534","10de","10de:0fe9","8086:0d26","102b:0532","10de:104a","1002:6779","1002:6821","none","8086:0a2e","102b:0522","8086:041a","1002:9830"]},{"key":"os","value":["Android","Linux","Ubuntu","Ubuntu-14.04","Mac","Mac-10.9","Windows","Windows-2008ServerR2-SP1","Mac-10.10","Windows-2012ServerR2-SP0","Mac-10.11","Windows-10-10586"]},{"key":"pool","value":["Chrome","CT","V8-AVX2","QO","Skia","Chrome-perf"]}]};
+var fleetData = {
+ "ts": "2016-08-12T14:07:02.295870",
+ "bots_dimensions": [
+  {
+   "value": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "key": "android_devices"
+  },
+  {
+   "value": [
+    "1",
+    "16",
+    "2",
+    "24",
+    "32",
+    "4",
+    "8"
+   ],
+   "key": "cores"
+  },
+  {
+   "value": [
+    "arm",
+    "arm-32",
+    "armv7l",
+    "armv7l-32",
+    "x86",
+    "x86-32",
+    "x86-64",
+    "x86-64-avx2"
+   ],
+   "key": "cpu"
+  },
+  {
+   "value": [
+    "iPad4,1"
+   ],
+   "key": "device"
+  },
+  {
+   "value": [
+    "J",
+    "JSS15J",
+    "K",
+    "KOT49H",
+    "KTU84P",
+    "KTU84U",
+    "L",
+    "LMY48I",
+    "LMY49K.LZC89",
+    "LRW77",
+    "LRX22H",
+    "M",
+    "MDB08O",
+    "MMB29K",
+    "MMB29Q",
+    "MOB30K",
+    "MRA58K",
+    "MRA59F"
+   ],
+   "key": "device_os"
+  },
+  {
+   "value": [
+    "bullhead",
+    "flo",
+    "flounder",
+    "foster",
+    "fugu",
+    "gce_x86",
+    "grouper",
+    "hammerhead",
+    "m0",
+    "mako",
+    "manta",
+    "shamu",
+    "sprout"
+   ],
+   "key": "device_type"
+  },
+  {
+   "value": [
+    "[Errno 110] Connection timed out",
+    "[Errno 111] Connection refused"
+   ],
+   "key": "error"
+  },
+  {
+   "value": [
+    "1002",
+    "1002:6779",
+    "1002:6821",
+    "1002:683d",
+    "1002:9830",
+    "102b",
+    "102b:0522",
+    "102b:0532",
+    "102b:0534",
+    "10de",
+    "10de:08a4",
+    "10de:0fe9",
+    "10de:104a",
+    "10de:11c0",
+    "10de:1244",
+    "10de:1401",
+    "8086",
+    "8086:0412",
+    "8086:041a",
+    "8086:0a2e",
+    "8086:0d26",
+    "8086:22b1",
+    "none"
+   ],
+   "key": "gpu"
+  },
+  {
+   "value": [
+    "0",
+    "1"
+   ],
+   "key": "hidpi"
+  },
+  {
+   "value": [
+    "n1-highcpu-16",
+    "n1-highcpu-2",
+    "n1-highcpu-4",
+    "n1-highcpu-8",
+    "n1-highmem-2",
+    "n1-highmem-32",
+    "n1-highmem-4",
+    "n1-standard-1",
+    "n1-standard-16",
+    "n1-standard-2",
+    "n1-standard-4",
+    "n1-standard-8"
+   ],
+   "key": "machine_type"
+  },
+  {
+   "value": [
+    "Android",
+    "Linux",
+    "Mac",
+    "Mac-10.10",
+    "Mac-10.11",
+    "Mac-10.9",
+    "Ubuntu",
+    "Ubuntu-12.04",
+    "Ubuntu-14.04",
+    "Windows",
+    "Windows-10-10240",
+    "Windows-10-10586",
+    "Windows-2008ServerR2-SP1",
+    "Windows-2012ServerR2-SP0",
+    "Windows-7-SP1",
+    "Windows-8.1-SP0",
+    "iOS-9.2"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "AndroidBuilder",
+    "CT",
+    "Chrome",
+    "Chrome-perf",
+    "LinuxBuilder",
+    "QO",
+    "Skia",
+    "SkiaCT",
+    "SkiaTriggers",
+    "Swarmbucket-Testing",
+    "V8-AVX2",
+    "default"
+   ],
+   "key": "pool"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "quarantined"
+  },
+  {
+   "value": [
+    "5.1.1",
+    "6.3",
+    "7.0",
+    "7.3",
+    "7.3.1"
+   ],
+   "key": "xcode_version"
+  },
+  {
+   "value": [
+    "us-central1-a",
+    "us-central1-b",
+    "us-central1-c"
+   ],
+   "key": "zone"
+  }
+ ],
+ "kind": "swarming#botsItem",
+ "etag": "\"d6G6dOeYK-vHGD-PwSbeOsCnwa8/Bc6D9yOV3qWztuAExH_BbC_5oNM\""
+};

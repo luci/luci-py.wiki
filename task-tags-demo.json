@@ -1,0 +1,422 @@
+var tags = {
+ "tasks_tags": [
+  {
+   "value": [
+    "1"
+   ],
+   "key": "allow_milo"
+  },
+  {
+   "value": [
+    "4",
+    "6"
+   ],
+   "key": "android_devices"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "asan"
+  },
+  {
+   "value": [
+    "32"
+   ],
+   "key": "cores"
+  },
+  {
+   "value": [
+    "armv7l",
+    "x86-32",
+    "x86-64",
+    "x86-64-avx2"
+   ],
+   "key": "cpu"
+  },
+  {
+   "value": [
+    "iPad4,1"
+   ],
+   "key": "device"
+  },
+  {
+   "value": [
+    "KTU84P",
+    "M",
+    "MMB29Q"
+   ],
+   "key": "device_os"
+  },
+  {
+   "value": [
+    "bullhead",
+    "flounder",
+    "foster",
+    "fugu",
+    "gce_x86",
+    "grouper",
+    "hammerhead",
+    "m0",
+    "manta",
+    "shamu",
+    "sprout"
+   ],
+   "key": "device_type"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "findit"
+  },
+  {
+   "value": [
+    "1002:6779",
+    "1002:6821",
+    "1002:683d",
+    "102b",
+    "10de:08a4",
+    "10de:0fe9",
+    "10de:104a",
+    "10de:11c0",
+    "10de:1244",
+    "10de:1401",
+    "8086:0412",
+    "8086:0a2e",
+    "none"
+   ],
+   "key": "gpu"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "heartbeat"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "hidpi"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "lsan"
+  },
+  {
+   "value": [
+    "chromium.android",
+    "chromium.chromiumos",
+    "chromium.fyi",
+    "chromium.gpu",
+    "chromium.gpu.fyi",
+    "chromium.linux",
+    "chromium.mac",
+    "chromium.memory",
+    "chromium.memory.full",
+    "chromium.webkit",
+    "chromium.win",
+    "client.skia",
+    "client.skia.android",
+    "client.skia.compile",
+    "client.skia.fyi",
+    "client.v8",
+    "client.v8.ports",
+    "tryserver.blink",
+    "tryserver.chromium.android",
+    "tryserver.chromium.linux",
+    "tryserver.chromium.mac",
+    "tryserver.chromium.win",
+    "tryserver.v8"
+   ],
+   "key": "master"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "msan"
+  },
+  {
+   "value": [
+    "Android",
+    "Linux",
+    "Mac",
+    "Mac-10.10",
+    "Mac-10.9",
+    "Ubuntu",
+    "Ubuntu-12.04",
+    "Ubuntu-14.04",
+    "Windows",
+    "Windows-10-10586",
+    "Windows-2008ServerR2-SP1",
+    "Windows-2012ServerR2-SP0",
+    "Windows-7-SP1",
+    "iOS-9.2"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "chromium",
+    "v8"
+   ],
+   "key": "patch_project"
+  },
+  {
+   "value": [
+    "CT",
+    "Chrome",
+    "LinuxBuilder",
+    "Skia",
+    "SkiaCT",
+    "V8-AVX2"
+   ],
+   "key": "pool"
+  },
+  {
+   "value": [
+    "150",
+    "25",
+    "27",
+    "28",
+    "30",
+    "35",
+    "5",
+    "90"
+   ],
+   "key": "priority"
+  },
+  {
+   "value": [
+    "Chromium",
+    "chromium",
+    "v8"
+   ],
+   "key": "project"
+  },
+  {
+   "value": [
+    "CI",
+    "CQ",
+    "ManualTS",
+    "deflake",
+    "post-commit",
+    "pre-commit"
+   ],
+   "key": "purpose"
+  },
+  {
+   "value": [
+    "Linux Chromium OS ASan LSan Tests (1)",
+    "Linux ChromiumOS Tests (1)",
+    "Win 7 Tests x64 (1)",
+    "Win7 Tests (1)",
+    "Win7 Tests (dbg)(1)"
+   ],
+   "key": "ref_buildername"
+  },
+  {
+   "value": [
+    "15528",
+    "16162",
+    "25005",
+    "51928",
+    "56451",
+    "56453"
+   ],
+   "key": "ref_buildnumber"
+  },
+  {
+   "value": [
+    "chromium.chromiumos",
+    "chromium.memory",
+    "chromium.win"
+   ],
+   "key": "ref_master"
+  },
+  {
+   "value": [
+    "browser_tests",
+    "interactive_ui_tests"
+   ],
+   "key": "ref_name"
+  },
+  {
+   "value": [
+    "browser_tests on Ubuntu-12.04",
+    "browser_tests on Windows-7-SP1",
+    "interactive_ui_tests on Windows-7-SP1"
+   ],
+   "key": "ref_stepname"
+  },
+  {
+   "value": [
+    "30c4c4ee3d29cf10",
+    "30c4d73b10b82a10",
+    "30c58dc482598510",
+    "30c59286bcf42d10",
+    "30c5c191cbe63210",
+    "30c641112a69a410"
+   ],
+   "key": "ref_task_id"
+  },
+  {
+   "value": [
+    "01a16992cc9297d4985dc80e3177cc7475b9b385",
+    "02fa32c6d1ef4b7b05aa06df8be4add42a1712d3",
+    "0367568d4af6a8ffd75bfd07bcb0172fef415940",
+    "0a61270f4ba85d10659fb63a86817b435ec04c94",
+    "0e7bddfb340a558f1ef0f554e64b4339ca939aea",
+    "10e3d9bf59bdec92c05367ae0b71e1ce1ee4a690",
+    "138c26300f2686175f68b5a3528133f5c9edb596",
+    "1ae57b37bd718418f564e13675b5cfebe499f7db",
+    "1da01c123ddcae083319d70d742db3142725f92c",
+    "212c7c389e81053b84a3ed7775f2031d76d5ee70",
+    "280e282d2a89ba3b9ff05dd2475d7452b7dccdbe",
+    "28341fad8438b294ed7311edbc68d8cb34a990ab",
+    "2d5b7147032e3806b5895667a899440119707c2d",
+    "31df31c12fe2ce2a6688f226dd3ea24c06999f63",
+    "3688bfa710d4519c2d306a76bf5500481c1d1559",
+    "3896effcad3583463bae3ffe51b309f298a5547c",
+    "3aafe111b6cc388400092851cc53bbbdfcb8a81c",
+    "429428660b247bb3ccb3195aa8b3abe3194d4d5b",
+    "48d91b52e4eb27f6bcb8eadb68558707a3c30875",
+    "4a16717bc7aa471fad10ec3157774771a76e5106",
+    "4c56b9fa714d1bee54666adf7e5e1db5fb398dc7",
+    "4f81caf16995679adc05131823e209bf12844d3c",
+    "52d721580ee22525c285e2d13cf3975a7a1b2843",
+    "530032a18e373ee673ae96fdbfa1fae6292f8f08",
+    "549ca329cfbd0ffaa436c7208a67d9af8b2e6e7d",
+    "5814b8a1dda25665810e05408895ed202d31d472",
+    "589a39eb81d25fa7af95e7366db17ac7a70a7d03",
+    "5e0d92769439db419b78190e76f16f0ece414987",
+    "5fa47f4fd13b3158de4599414c86d17649c2dd1c",
+    "671fec43e51533b9969502c072cd29d88ebef6ea",
+    "68d952cf4061dc455d6a6040ce1e4625e4f2ab29",
+    "69c166d2ce3f4d2099f35f8e88f1aa56ceeaf960",
+    "6b7a6c74dcf84ee00ed5a24d27ed9baca8fce10f",
+    "6c177a1a49fcfe8bfd5f3ffda3ee50bbe2679463",
+    "6cb807bf99ac0f8f166e1790f91bcb3afbfb5458",
+    "6d391b6c37c66770913aaecc50ddb466705dde31",
+    "70f5251cc59191040a14cd0f1567aa2129e1f7c6",
+    "71c5eee9d55af9b93696b8825561f986cb3b7b9b",
+    "7c1235457f7ef69d3bde48306e9be528718da7e6",
+    "7fc08585d0d4daada1c8600b6cdef970ee6c2369",
+    "83b24ff0825eadf200c3b5d87c669beb270a8680",
+    "86b6eabeae80c3db69226cd1693d7f1c4591d88e",
+    "8ccc075a90e827810916a3eb3a823e5897cb2c8a",
+    "8d3f92a92be713cedfee48e01987264bd4f3083f",
+    "91cd2803e78c876bc8eac07480465d9bf8457786",
+    "93242c4ae50dfcc0d922cdb3ba80bbc7b4bbe93d",
+    "93f366d675aa39197d6754c47979879baf379597",
+    "954df2fe9f4f66655c99af08b108cb582c402c5d",
+    "9637ea91b88ff8f8e95325bfc41417ffc4d5ee0b",
+    "9c3887c975ae00a5c5522c2dfb367d13c0601953",
+    "9da5a5a198e5dc9148f7f30a6089377590eee55b",
+    "9da5dbdda3aec9875cdaa05c1815b4d8c17cb130",
+    "a7eaf2e7e84ff10d1ed76b5d1e039c1a2d931392",
+    "abe795e4db533c2e230be0c2be868754e5a02a7e",
+    "ac3aa245acc7b469aa2f0d0078e53401d78ac8b9",
+    "adf4edc4d6ddf781b2910f457ba360d99072604a",
+    "af0f6efa3502f03b52747f0ede5399e075dbfe5d",
+    "b6a40b83f36b905cf85e2e3dcd88d6423938b505",
+    "bd4121ab24f16f0ddaef4701e3636eae94d2c301",
+    "bf63e616a67e8992e150d982cfcd6403994f39ad",
+    "c3953afe5a1abca3392074f84eb0ff1390f92b81",
+    "ce25041865e776a6c58d15ac3a201d5059bd98d9",
+    "cee13425b5cd862189d1e5d7cf8f258bccae5f5d",
+    "d092ffd5a89906ced1387b41c224ae7d9446ff0f",
+    "d24ee1419f17fe3ac70373ca74136a766522e399",
+    "d7315f91330614342195c30b6169c696ad9d12d3",
+    "da082a5767d7edfd3abe74fc683392422565a606",
+    "deb8136c9ce4c65b707a1625a6b7d94d3cad9f4f",
+    "e4f2461113806e3080aeb8bc5637e82d1b3d8295",
+    "e553b64bca57723db2b8da1c015a5ebf467eade9",
+    "e9fd0f8eafb68ff92aab257e9a7429eb29047327",
+    "f1b6030b44a4a9523183c3809a165b6b5353fff5",
+    "f1c6cd7603bd8c3f55b5070c8faa666652e98cc2",
+    "ff863bc550a8738c9c2667be225e653636617a90"
+   ],
+   "key": "revision"
+  },
+  {
+   "value": [
+    "https://codereview.chromium.org/2235973002/#ps310001",
+    "https://codereview.chromium.org/2236993004/#ps1",
+    "https://codereview.chromium.org/2250623003/#ps140001",
+    "https://codereview.chromium.org/2251213006/#ps200001",
+    "https://codereview.chromium.org/2252283005/#ps40001",
+    "https://codereview.chromium.org/2252283005/#ps60001",
+    "https://codereview.chromium.org/2252283005/#ps80001",
+    "https://codereview.chromium.org/2254753002/#ps1",
+    "https://codereview.chromium.org/2256833006/#ps20001",
+    "https://codereview.chromium.org/2257533007/#ps1",
+    "https://codereview.chromium.org/2257553002/#ps40001",
+    "https://codereview.chromium.org/2257943002/#ps80001",
+    "https://codereview.chromium.org/2258423002/#ps1",
+    "https://codereview.chromium.org/2259533003/#ps140001",
+    "https://codereview.chromium.org/2260393002/#ps140001",
+    "https://codereview.chromium.org/2261983002/#ps1",
+    "https://codereview.chromium.org/2263863002/#ps60001",
+    "https://codereview.chromium.org/2263863002/#ps70001",
+    "https://codereview.chromium.org/2264893002/#ps1",
+    "https://codereview.chromium.org/2265703002/#ps1",
+    "https://codereview.chromium.org/2265773002/#ps1",
+    "https://codereview.chromium.org/2265783002/#ps20001",
+    "https://codereview.chromium.org/2266723002/#ps1",
+    "https://codereview.chromium.org/2266733002/#ps1",
+    "https://codereview.chromium.org/2267573002/#ps1",
+    "https://codereview.chromium.org/2268433002/#ps1",
+    "https://codereview.chromium.org/2269433002/#ps1"
+   ],
+   "key": "rietveld"
+  },
+  {
+   "value": [
+    "rmistry-20160821093942",
+    "rmistry-20160821094450"
+   ],
+   "key": "runid"
+  },
+  {
+   "value": [
+    "1"
+   ],
+   "key": "tsan"
+  },
+  {
+   "value": [
+    "",
+    "446450136466-6e5lopuibvkord5v341iu13lmnq5t8f7@developer.gserviceaccount.com",
+    "alemate@chromium.org",
+    "dimich@chromium.org",
+    "gab@chromium.org",
+    "horo@chromium.org",
+    "hs1217.lee@samsung.com",
+    "krasin@chromium.org",
+    "maxbogue@chromium.org",
+    "olka@chromium.org",
+    "piman@chromium.org",
+    "pwnall@chromium.org",
+    "rch@chromium.org",
+    "robhogan@gmail.com",
+    "skia-deps-roller@chromium.org",
+    "v8-autoroll@chromium.org",
+    "vabr@chromium.org",
+    "vmpstr@chromium.org",
+    "whitelisted-ip",
+    "yoav@yoav.ws",
+    "yukishiino@chromium.org",
+    "yusufo@chromium.org"
+   ],
+   "key": "user"
+  }
+ ],
+ "ts": "2016-08-21T14:56:00.529650",
+ "kind": "swarming#tasksItem",
+ "etag": "\"T39OVEjMQI-BvjxgfutBZnC9QoM/2JR-3Nv4wn2jW14ZeIj2RvD2TzQ\""
+};
