@@ -1,0 +1,54 @@
+var bots = [{
+ "authenticated_as": "bot:whitelisted-ip",
+ "dimensions": [
+  {
+   "value": [
+    "1"
+   ],
+   "key": "android_devices"
+  },
+  {
+   "value": [
+    "L",
+    "LRW77"
+   ],
+   "key": "device_os"
+  },
+  {
+   "value": [
+    "flounder"
+   ],
+   "key": "device_type"
+  },
+  {
+   "value": [
+    "test-bot-001"
+   ],
+   "key": "id"
+  },
+  {
+   "value": [
+    "Android"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "Skia"
+   ],
+   "key": "pool"
+  }
+ ],
+ "task_id": "30e144b0a6355311",
+ "external_ip": "172.23.215.237",
+ "is_dead": false,
+ "quarantined": false,
+ "state": "{\"audio\":null,\"bot_group_cfg_version\":\"hash:12f402fb3d7c64\",\"cores\":[\"4\"],\"cost_usd_hour\":0.15270219184027778,\"cpu\":[\"armv7l\",\"armv7l-32\"],\"cwd\":\"/b/s\",\"devices\":{\"HT4ADJT03339\":{\"battery\":{\"health\":2,\"level\":100,\"power\":[\"USB\"],\"status\":5,\"temperature\":245,\"voltage\":4347},\"build\":{\"board.platform\":\"tegra132\",\"build.fingerprint\":\"google/volantis/flounder:L/LRW77/1438570:userdebug/dev-keys\",\"build.id\":\"LRW77\",\"build.version.sdk\":\"21\",\"product.board\":\"flounder\",\"product.cpu.abi\":\"arm64-v8a\"},\"cpu\":{\"cur\":\"1020000\",\"governor\":\"interactive\"},\"disk\":{\"cache\":{\"free_mb\":242.59999999999999,\"size_mb\":248.0},\"data\":{\"free_mb\":23246.900000000001,\"size_mb\":26226.0},\"system\":{\"free_mb\":1620.5999999999999,\"size_mb\":2550.5}},\"imei\":\"Requires READ_PHONE_STATE: Neither user 2000 nor current process has android.permission.READ_PHONE_STATE.\",\"ip\":{},\"max_uid\":null,\"mem\":{\"avail\":824744,\"buffers\":4324,\"cached\":696996,\"free\":123424,\"total\":1777836,\"used\":953092},\"other_packages\":[\"com.htc.android.qxdm2sd\"],\"port_path\":\"1/16\",\"processes\":161,\"state\":\"available\",\"temp\":{\"CPU-therm\":32.5,\"GPU-therm\":29.0,\"MEM-therm\":27.5,\"PLL-therm\":32.5,\"battery\":24.5},\"uptime\":753.60000000000002}},\"disks\":{\"/b\":{\"free_mb\":9968.3999999999996,\"size_mb\":26836.900000000001},\"/boot\":{\"free_mb\":40.399999999999999,\"size_mb\":59.899999999999999},\"/home/chrome-bot\":{\"free_mb\":987.60000000000002,\"size_mb\":988.89999999999998},\"/tmp\":{\"free_mb\":974.60000000000002,\"size_mb\":975.89999999999998},\"/var\":{\"free_mb\":971.39999999999998,\"size_mb\":975.89999999999998}},\"gpu\":[\"none\"],\"hostname\":\"skia-rpi-005\",\"ip\":\"192.168.1.205\",\"locale\":\"Unknown\",\"machine_type\":[\"n1-highcpu-4\"],\"nb_files_in_temp\":7,\"periodic_reboot_secs\":43200,\"pid\":707,\"ram\":926,\"running_time\":654,\"sleep_streak\":17,\"started_ts\":1472241164,\"temp\":{\"thermal_zone0\":40.780000000000001},\"uptime\":21953,\"user\":\"chrome-bot\"}",
+ "version": "7da49e298d6436077a2eeecc5aa5d67e0c462c65",
+ "first_seen_ts": "2016-04-22T13:34:56.134500",
+ "task_name": "perf_skia/Android/82f801ac94/Perf-Android-GCC-Nexus9-CPU-Denver-Arm64-Debug/230",
+ "last_seen_ts": "2016-08-26T20:35:04.990120",
+ "bot_id": "skia-rpi-005",
+ "kind": "swarming#botItem",
+ "etag": "\"Lp3tdFRN5ApBBbEUh2k5NDkZ5qc/5AKB739fmh7sDtYgGRlnd9F3GvM\""
+}];

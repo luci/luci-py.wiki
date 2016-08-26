@@ -1,0 +1,1391 @@
+var events = [{
+ "items": [
+  {
+   "task_id": "30e144b0a6355311",
+   "ts": "2016-08-26T20:03:42.314280",
+   "quarantined": false,
+   "version": "7da49e298d6436077a2eeecc5aa5d67e0c462c65",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-26T19:52:50.375860",
+   "quarantined": false,
+   "version": "7da49e298d6436077a2eeecc5aa5d67e0c462c65",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-26T19:52:32.725320",
+   "quarantined": true,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Bot self-quarantined",
+   "event_type": "request_update"
+  },
+  {
+   "task_id": "30e0eb43bf331811",
+   "ts": "2016-08-26T19:52:21.889920",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30e0eb43bf331811",
+   "ts": "2016-08-26T18:25:51.847310",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30e0c8bd92ed8011",
+   "ts": "2016-08-26T18:24:05.100090",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30e0c8bd92ed8011",
+   "ts": "2016-08-26T17:48:21.365740",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30e0799d85159411",
+   "ts": "2016-08-26T17:42:01.343190",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30e0799d85159411",
+   "ts": "2016-08-26T16:22:08.203090",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dffd7c1b3d5b11",
+   "ts": "2016-08-26T16:13:49.089650",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dffd7c1b3d5b11",
+   "ts": "2016-08-26T14:06:07.576170",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-26T13:58:26.387000",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-26T13:57:34.095020",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Periodic reboot: running longer than 42248s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-26T13:57:33.220610",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_restart"
+  },
+  {
+   "task_id": "30dfbb31214a1411",
+   "ts": "2016-08-26T13:57:17.427900",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dfbb31214a1411",
+   "ts": "2016-08-26T12:54:23.466390",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30df9e87df987611",
+   "ts": "2016-08-26T12:48:10.916270",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30df9e87df987611",
+   "ts": "2016-08-26T12:22:25.707440",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30df69d63d26f911",
+   "ts": "2016-08-26T12:21:39.891160",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30df69d63d26f911",
+   "ts": "2016-08-26T11:25:00.986860",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30df33b787ef8c11",
+   "ts": "2016-08-26T11:23:25.370010",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30df33b787ef8c11",
+   "ts": "2016-08-26T10:25:58.707280",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30defc517f24df11",
+   "ts": "2016-08-26T10:03:28.060350",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30defc517f24df11",
+   "ts": "2016-08-26T09:25:41.034630",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dee1d55a301c11",
+   "ts": "2016-08-26T09:18:11.956820",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dee1d55a301c11",
+   "ts": "2016-08-26T08:56:48.409380",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30de51aafce09d11",
+   "ts": "2016-08-26T08:44:56.393180",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30de51aafce09d11",
+   "ts": "2016-08-26T06:19:37.086750",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30de05b27cdf5c11",
+   "ts": "2016-08-26T06:12:10.366490",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30de05b27cdf5c11",
+   "ts": "2016-08-26T04:56:32.272420",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dde3d293347c11",
+   "ts": "2016-08-26T04:56:00.521460",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dde3d293347c11",
+   "ts": "2016-08-26T04:18:54.997850",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30ddae3e64da4411",
+   "ts": "2016-08-26T03:57:57.958330",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30ddae3e64da4411",
+   "ts": "2016-08-26T03:20:20.951080",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dd77a1cec78511",
+   "ts": "2016-08-26T03:19:46.967830",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dd77a1cec78511",
+   "ts": "2016-08-26T02:21:27.299310",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-26T02:08:15.768410",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-26T02:07:29.847110",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Periodic reboot: running longer than 45437s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-26T02:07:29.066190",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_restart"
+  },
+  {
+   "task_id": "30dd0c0c1f1a2e11",
+   "ts": "2016-08-26T02:07:13.416730",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dd0c0c1f1a2e11",
+   "ts": "2016-08-26T00:23:16.286270",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dcbe3ed9418711",
+   "ts": "2016-08-25T23:51:53.619980",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dcbe3ed9418711",
+   "ts": "2016-08-25T22:58:21.659200",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dca71090cee811",
+   "ts": "2016-08-25T22:57:34.317850",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dca71090cee811",
+   "ts": "2016-08-25T22:32:57.456910",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dc71c27d1f9e11",
+   "ts": "2016-08-25T22:32:13.759200",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dc71c27d1f9e11",
+   "ts": "2016-08-25T21:35:19.034320",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dc5055ae44d111",
+   "ts": "2016-08-25T21:26:10.026380",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dc5055ae44d111",
+   "ts": "2016-08-25T20:58:38.442140",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dbaf3588185511",
+   "ts": "2016-08-25T20:26:29.029590",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dbaf3588185511",
+   "ts": "2016-08-25T18:02:14.584440",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30db93a55a0ff511",
+   "ts": "2016-08-25T18:01:26.854470",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30db93a55a0ff511",
+   "ts": "2016-08-25T17:32:05.560830",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30db4cdfed4a0711",
+   "ts": "2016-08-25T17:29:40.100120",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30db4cdfed4a0711",
+   "ts": "2016-08-25T16:14:41.926310",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30dafe31a4603d11",
+   "ts": "2016-08-25T15:59:15.386150",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30dafe31a4603d11",
+   "ts": "2016-08-25T14:48:54.574860",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "\u003cDevice 1/5 HT4ADJT03339\u003e: Failed to set CPU frequency",
+   "event_type": "bot_log"
+  },
+  {
+   "task_id": "30dafe31a4603d11",
+   "ts": "2016-08-25T14:48:47.581800",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T12:42:58.051160",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-25T12:42:46.463780",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_update"
+  },
+  {
+   "ts": "2016-08-25T12:42:34.800900",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-25T01:45:00.931830",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d82e108d699f11",
+   "ts": "2016-08-25T01:43:33.349430",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Internal exception occured: [Errno 30] Read-only file system\nTraceback (most recent call last):\n  File \"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\", line 625, in run_manifest\n    file_path.rmtree(work_dir)\n  File \"/b/s/swarming_bot.2.zip/utils/file_path.py\", line 1115, in rmtree\nIOError: [Errno 30] Read-only file system\n",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d82e108d699f11",
+   "ts": "2016-08-25T01:43:33.018170",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T01:43:06.261950",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "swarming_bot.zip failure during run_isolated --clean:\n/usr/bin/python: can't open file '/b/s/swarming_bot.2.zip': [Errno 2] No such file or directory\n",
+   "event_type": "bot_error"
+  },
+  {
+   "ts": "2016-08-25T01:43:04.861450",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d82c58f3aab711",
+   "ts": "2016-08-25T01:41:37.554150",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Internal exception occured: [Errno 30] Read-only file system\nTraceback (most recent call last):\n  File \"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\", line 625, in run_manifest\n    file_path.rmtree(work_dir)\n  File \"/b/s/swarming_bot.2.zip/utils/file_path.py\", line 1115, in rmtree\nIOError: [Errno 30] Read-only file system\n",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d82c58f3aab711",
+   "ts": "2016-08-25T01:41:36.110890",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T01:41:11.997530",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "swarming_bot.zip failure during run_isolated --clean:\n/usr/bin/python: can't open file '/b/s/swarming_bot.2.zip': [Errno 2] No such file or directory\n",
+   "event_type": "bot_error"
+  },
+  {
+   "ts": "2016-08-25T01:41:10.925440",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d82aa66ea54211",
+   "ts": "2016-08-25T01:39:44.791390",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Internal exception occured: [Errno 30] Read-only file system\nTraceback (most recent call last):\n  File \"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\", line 625, in run_manifest\n    file_path.rmtree(work_dir)\n  File \"/b/s/swarming_bot.2.zip/utils/file_path.py\", line 1115, in rmtree\nIOError: [Errno 30] Read-only file system\n",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d82aa66ea54211",
+   "ts": "2016-08-25T01:39:44.465360",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T01:39:24.967270",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "swarming_bot.zip failure during run_isolated --clean:\n/usr/bin/python: can't open file '/b/s/swarming_bot.2.zip': [Errno 2] No such file or directory\n",
+   "event_type": "bot_error"
+  },
+  {
+   "ts": "2016-08-25T01:39:23.200520",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d8290aace23311",
+   "ts": "2016-08-25T01:37:55.193620",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Internal exception occured: [Errno 30] Read-only file system\nTraceback (most recent call last):\n  File \"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\", line 625, in run_manifest\n    file_path.rmtree(work_dir)\n  File \"/b/s/swarming_bot.2.zip/utils/file_path.py\", line 1115, in rmtree\nIOError: [Errno 30] Read-only file system\n",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d8290aace23311",
+   "ts": "2016-08-25T01:37:54.573740",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T01:27:55.663440",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "swarming_bot.zip failure during run_isolated --clean:\n/usr/bin/python: can't open file '/b/s/swarming_bot.2.zip': [Errno 2] No such file or directory\n",
+   "event_type": "bot_error"
+  },
+  {
+   "ts": "2016-08-25T01:27:54.692980",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d81f9b1402a111",
+   "ts": "2016-08-25T01:26:26.847200",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Internal exception occured: [Errno 30] Read-only file system\nTraceback (most recent call last):\n  File \"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\", line 625, in run_manifest\n    file_path.rmtree(work_dir)\n  File \"/b/s/swarming_bot.2.zip/utils/file_path.py\", line 1115, in rmtree\nIOError: [Errno 30] Read-only file system\n",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d81f9b1402a111",
+   "ts": "2016-08-25T01:26:26.181030",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T01:15:56.250860",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "swarming_bot.zip failure during run_isolated --clean:\n/usr/bin/python: can't open file '/b/s/swarming_bot.2.zip': [Errno 2] No such file or directory\n",
+   "event_type": "bot_error"
+  },
+  {
+   "ts": "2016-08-25T01:15:55.309860",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Failed to delete work directory /b/s/w: [Errno 30] Read-only file system",
+   "event_type": "bot_error"
+  },
+  {
+   "task_id": "30d812e5ef53ab11",
+   "ts": "2016-08-25T01:14:29.313940",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "Execution failed: internal error (1).",
+   "event_type": "task_error"
+  },
+  {
+   "task_id": "30d812e5ef53ab11",
+   "ts": "2016-08-25T01:14:28.825660",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d812e5ef53ab11",
+   "ts": "2016-08-25T01:12:51.759030",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "message": "\u003cDevice 1/33 HT4ADJT03339\u003e: Failed to set CPU frequency",
+   "event_type": "bot_log"
+  },
+  {
+   "task_id": "30d812e5ef53ab11",
+   "ts": "2016-08-25T01:12:46.274240",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d7e19623a23411",
+   "ts": "2016-08-25T00:42:07.891980",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d7e19623a23411",
+   "ts": "2016-08-25T00:18:45.661760",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-25T00:14:21.376550",
+   "quarantined": false,
+   "version": "d25e3073ba599aad998b283c5e2f1b0fa65a8e89",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-25T00:14:10.342440",
+   "quarantined": true,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "message": "Bot self-quarantined",
+   "event_type": "request_update"
+  },
+  {
+   "task_id": "30d776cad2cbdf11",
+   "ts": "2016-08-25T00:14:01.000430",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d776cad2cbdf11",
+   "ts": "2016-08-24T22:23:10.779740",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d7104dd63e7811",
+   "ts": "2016-08-24T21:56:12.874020",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d7104dd63e7811",
+   "ts": "2016-08-24T20:30:48.842540",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d698d6eb925311",
+   "ts": "2016-08-24T20:23:00.688050",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d698d6eb925311",
+   "ts": "2016-08-24T18:20:17.457540",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d6066096db0311",
+   "ts": "2016-08-24T18:10:22.408920",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d6066096db0311",
+   "ts": "2016-08-24T15:40:16.104560",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d5a2d3fb1f5a11",
+   "ts": "2016-08-24T15:29:57.321610",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d5a2d3fb1f5a11",
+   "ts": "2016-08-24T13:50:55.072450",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d55f049f1ac611",
+   "ts": "2016-08-24T13:29:20.248610",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d55f049f1ac611",
+   "ts": "2016-08-24T12:37:09.212310",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "message": "\u003cDevice 1/8 HT4ADJT03339\u003e: Failed to set CPU frequency",
+   "event_type": "bot_log"
+  },
+  {
+   "task_id": "30d55f049f1ac611",
+   "ts": "2016-08-24T12:37:03.130800",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30d52c9364edca11",
+   "ts": "2016-08-24T12:22:50.734380",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30d52c9364edca11",
+   "ts": "2016-08-24T11:41:42.360540",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-24T11:32:06.852970",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-24T11:31:17.536440",
+   "quarantined": false,
+   "version": "ea6cf9c725b32262e03d32747fa088ad2f36af31",
+   "message": "Starting new swarming bot: /b/s/swarming_bot.1.zip",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "task_id": "30cc83d1c0cd0811",
+   "ts": "2016-08-22T19:25:29.327900",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30cc83d1c0cd0811",
+   "ts": "2016-08-22T19:21:16.672850",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30cc35c0a082aa11",
+   "ts": "2016-08-22T19:13:05.647190",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30cc35c0a082aa11",
+   "ts": "2016-08-22T17:55:17.746840",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30cbf928f7327211",
+   "ts": "2016-08-22T17:53:58.447290",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30cbf928f7327211",
+   "ts": "2016-08-22T16:49:40.643330",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30cb4ce9eced2611",
+   "ts": "2016-08-22T16:25:39.819270",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30cb4ce9eced2611",
+   "ts": "2016-08-22T13:41:13.644240",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30cabfd376ac2a11",
+   "ts": "2016-08-22T13:28:35.116750",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30cabfd376ac2a11",
+   "ts": "2016-08-22T11:08:32.869050",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-22T11:08:23.904780",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "task_id": "30bfc9c4cac55a11",
+   "ts": "2016-08-20T08:09:46.594520",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bfc9c4cac55a11",
+   "ts": "2016-08-20T08:02:34.213990",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-20T07:47:47.983870",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-20T07:46:52.597350",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "message": "Periodic reboot: running longer than 46122s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-20T07:46:52.033860",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_restart"
+  },
+  {
+   "task_id": "30bf8236ba848711",
+   "ts": "2016-08-20T07:46:30.099820",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bf8236ba848711",
+   "ts": "2016-08-20T06:44:03.942800",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bf10a58ccdc311",
+   "ts": "2016-08-20T06:26:51.043800",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bf10a58ccdc311",
+   "ts": "2016-08-20T04:39:49.092950",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30beedda1d81a211",
+   "ts": "2016-08-20T04:32:11.215180",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30beedda1d81a211",
+   "ts": "2016-08-20T04:02:27.447740",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bebaede2470311",
+   "ts": "2016-08-20T03:43:30.292740",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bebaede2470311",
+   "ts": "2016-08-20T03:06:35.349330",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30be96bd868ed211",
+   "ts": "2016-08-20T02:54:32.008580",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30be96bd868ed211",
+   "ts": "2016-08-20T02:27:12.384910",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30be381f06acc511",
+   "ts": "2016-08-20T02:18:08.616820",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30be381f06acc511",
+   "ts": "2016-08-20T00:43:43.818580",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30be01c748d1d411",
+   "ts": "2016-08-20T00:32:09.779710",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30be01c748d1d411",
+   "ts": "2016-08-19T23:43:43.034730",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bdb4dca1b9b811",
+   "ts": "2016-08-19T23:38:18.535360",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bdb4dca1b9b811",
+   "ts": "2016-08-19T22:19:56.985550",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bd4dbd71828011",
+   "ts": "2016-08-19T22:18:25.974110",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bd4dbd71828011",
+   "ts": "2016-08-19T20:27:23.508850",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bcdd38731bff11",
+   "ts": "2016-08-19T20:20:53.111210",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bcdd38731bff11",
+   "ts": "2016-08-19T18:24:44.739470",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-19T18:21:24.986980",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-19T18:20:31.444960",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "message": "Periodic reboot: running longer than 41159s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-19T18:20:30.735870",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_restart"
+  },
+  {
+   "ts": "2016-08-19T18:20:23.645720",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-19T18:19:07.006350",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "message": "Periodic reboot: running longer than 40286s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-19T18:19:06.276320",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_restart"
+  },
+  {
+   "ts": "2016-08-19T18:18:59.108790",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "task_id": "30bcb0c0753f6711",
+   "ts": "2016-08-19T17:41:05.592930",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bcb0c0753f6711",
+   "ts": "2016-08-19T17:36:21.039080",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bc88c1f5214811",
+   "ts": "2016-08-19T17:21:59.278010",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bc88c1f5214811",
+   "ts": "2016-08-19T16:52:01.904480",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-19T16:50:26.479040",
+   "quarantined": false,
+   "version": "02c8f32f330cfcd83929680dcbf2e23183416d78",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-19T16:50:02.280040",
+   "quarantined": true,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "message": "Bot self-quarantined",
+   "event_type": "request_update"
+  },
+  {
+   "task_id": "30bc374d47dcc711",
+   "ts": "2016-08-19T16:49:44.649430",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bc374d47dcc711",
+   "ts": "2016-08-19T15:23:42.022560",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bbdcac2a086e11",
+   "ts": "2016-08-19T15:03:03.168930",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bbdcac2a086e11",
+   "ts": "2016-08-19T13:44:43.893750",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bb69c817a1cc11",
+   "ts": "2016-08-19T13:26:27.295060",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bb69c817a1cc11",
+   "ts": "2016-08-19T11:39:12.378130",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30bafb70246c9a11",
+   "ts": "2016-08-19T11:18:39.179620",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bafb70246c9a11",
+   "ts": "2016-08-19T09:37:59.755950",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-19T09:37:33.676180",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-19T09:36:38.048640",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "message": "Periodic reboot: running longer than 48070s",
+   "event_type": "bot_rebooting"
+  },
+  {
+   "ts": "2016-08-19T09:36:37.388950",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_restart"
+  },
+  {
+   "task_id": "30bace60b0e10e11",
+   "ts": "2016-08-19T09:36:22.699150",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30bace60b0e10e11",
+   "ts": "2016-08-19T08:49:09.604420",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30ba6112c86cd311",
+   "ts": "2016-08-19T08:37:43.419450",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30ba6112c86cd311",
+   "ts": "2016-08-19T06:50:00.385390",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30ba057146423d11",
+   "ts": "2016-08-19T06:26:51.857000",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30ba057146423d11",
+   "ts": "2016-08-19T05:09:13.057850",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b98e2ecd7a6211",
+   "ts": "2016-08-19T04:23:13.895850",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b98e2ecd7a6211",
+   "ts": "2016-08-19T02:59:50.030990",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b966a428bbf711",
+   "ts": "2016-08-19T02:49:21.307860",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b966a428bbf711",
+   "ts": "2016-08-19T02:15:51.319660",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b94c707e8e1311",
+   "ts": "2016-08-19T02:14:47.056370",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b94c707e8e1311",
+   "ts": "2016-08-19T01:47:57.401710",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b91be3f4c77211",
+   "ts": "2016-08-19T01:39:26.978920",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b91be3f4c77211",
+   "ts": "2016-08-19T00:54:15.460880",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b8d2274e97d811",
+   "ts": "2016-08-19T00:53:01.696680",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b8d2274e97d811",
+   "ts": "2016-08-18T23:34:20.782470",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b8a22e1f8b0011",
+   "ts": "2016-08-18T23:17:36.349170",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b8a22e1f8b0011",
+   "ts": "2016-08-18T22:41:21.741320",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b80e4bc274b811",
+   "ts": "2016-08-18T22:39:38.944280",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b80e4bc274b811",
+   "ts": "2016-08-18T19:59:52.948090",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "request_task"
+  },
+  {
+   "ts": "2016-08-18T19:48:22.162050",
+   "quarantined": false,
+   "version": "db641763858b2b2a231e7b53ac678808cf1dd8cd",
+   "event_type": "bot_connected"
+  },
+  {
+   "ts": "2016-08-18T19:48:05.510320",
+   "quarantined": true,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "message": "Bot self-quarantined",
+   "event_type": "request_update"
+  },
+  {
+   "task_id": "30b7d4d206d8da11",
+   "ts": "2016-08-18T19:47:55.546470",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b7d4d206d8da11",
+   "ts": "2016-08-18T18:57:28.224330",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b78aa88066cf11",
+   "ts": "2016-08-18T18:57:03.102190",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b78aa88066cf11",
+   "ts": "2016-08-18T17:36:18.054530",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b7496168f34311",
+   "ts": "2016-08-18T17:29:55.873480",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b7496168f34311",
+   "ts": "2016-08-18T16:24:42.211640",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b6ed6771c5cf11",
+   "ts": "2016-08-18T16:16:10.351060",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b6ed6771c5cf11",
+   "ts": "2016-08-18T14:44:06.586850",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b6d0bbfe4bbf11",
+   "ts": "2016-08-18T14:42:51.531870",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  },
+  {
+   "task_id": "30b6d0bbfe4bbf11",
+   "ts": "2016-08-18T14:13:39.645230",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "request_task"
+  },
+  {
+   "task_id": "30b67297130b6911",
+   "ts": "2016-08-18T14:06:22.911240",
+   "quarantined": false,
+   "version": "acb95115315364cf77b93221144b91c844db60d1",
+   "event_type": "task_completed"
+  }
+ ]
+}];
