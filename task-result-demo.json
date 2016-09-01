@@ -1,0 +1,106 @@
+var results = [{
+ "cipd_pins": {
+  "packages": [
+   {
+    "path": "skimage",
+    "version": "9c2343d2023900448f4dc9e3649d7fd94c34460c",
+    "package_name": "skia/bots/skimage"
+   },
+   {
+    "path": "skp",
+    "version": "6624df5d56ede33a0abc9ac5fecaad5f375b39da",
+    "package_name": "skia/bots/skp"
+   },
+   {
+    "path": "svg",
+    "version": "f597d5c1b11ecd8276990a1a54b43912dedecf05",
+    "package_name": "skia/bots/svg"
+   }
+  ],
+  "client_package": {
+   "version": "83d44f16b333431463a97b433bfa8f3185f67990",
+   "package_name": "infra/tools/cipd/linux-armv6l"
+  }
+ },
+ "bot_dimensions": [
+  {
+   "value": [
+    "1"
+   ],
+   "key": "android_devices"
+  },
+  {
+   "value": [
+    "M",
+    "MMB29K"
+   ],
+   "key": "device_os"
+  },
+  {
+   "value": [
+    "sprout"
+   ],
+   "key": "device_type"
+  },
+  {
+   "value": [
+    "skia-rpi-019"
+   ],
+   "key": "id"
+  },
+  {
+   "value": [
+    "Android"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "Skia"
+   ],
+   "key": "pool"
+  }
+ ],
+ "bot_version": "0ed7392a7b501eeb4b1c5d33d97b6430ff7579d9",
+ "task_id": "abcdef001",
+ "internal_failure": false,
+ "costs_usd": [
+  0.11260657135350755
+ ],
+ "outputs_ref": {
+  "isolatedserver": "https://isolateserver.appspot.com",
+  "namespace": "default-gzip",
+  "isolated": "c276f795caa17e0f9314e54f7ad2abb0c1ccedec"
+ },
+ "server_versions": [
+  "2316-bae452c"
+ ],
+ "exit_code": "0",
+ "name": "test_skia/Android/780354851f/Test-Android-GCC-AndroidOne-GPU-Mali400MP2-Arm7-Debug/4432",
+ "failure": false,
+ "state": "COMPLETED",
+ "performance_stats": {
+  "isolated_download": {
+   "duration": 30.995241165161133,
+   "items_hot": "eJwB+AEH/gEBDAkBDgMLFgQVBRQCHwQBBAgECAoDBwERFhADAwkBAQYXEgECDCQeFgQPFQMLHiobBwEZDwEZDAMOBFEdJjwFAwEEKQEbIw9RKDkjeStJBhoinAFCAxNDJxoTAgYlCQsWNOcBCAYQUF1SBEwLAwo9OVBJNhkqRq8BERhLeuACMxE+J1+fAaQB9wJ4RYcDBwkadj4cuwIrTgJEJhsOBQcMDSpFFjEHXjUBhQGXAfMDJRItFbECN08lkAEsBwEtBBwcZwM7bxiPARIDnQFGNAEPIAgEKWqlAj3sAaoBQP0BzgEI/AFCjAFN3wMGblHTAVCvAlsFESFfjAKxAcgC5AIP6QHHAR8ZKPUBUpABNEWzBIQBWDhrGRhIKggmZCMbngHpARA9sgOEEpQKuQPZBqADwwS/AYgBIg7sBJQBJRoMMQqREQMuQi6NDJQDrAGrBsoDFyNtmwJxWaQBvQFf8AG6BaoF5gK+FfsFgQuqEuoaIPlb+V37DzRMHEbnBfMKaIQC8ArdGoYS4hDCA70CNNIRoxLYApkGoVnagwHbJemAAeAB8XjCC/fHAb5exNgCmfACx6YCgs8JwPkI0mvWuWCa+gb8gAO88AGka7BJ8OQBiIgImN0FrOklxNYI5L0giI+GAdiptgHclCX49QvI+KoB8O38A9z4N6uClSA=",
+   "items_cold": "eJwBHQDi/7kFvhDZo88MvOvqEODwDfiXcdyViwG4lakL4Mo89XIQRg==",
+   "initial_size": "20700968237",
+   "initial_number_items": "4697"
+  },
+  "isolated_upload": {
+   "duration": 4.074575901031494,
+   "items_cold": "eJwBKgDV/78O6bUB2qEDBaGFBsuOAq0CqSLLAvzhAoUG00G8AtWxCJkCknTEBPmNCJFtEn8="
+  },
+  "bot_overhead": 188.15524220466614
+ },
+ "modified_ts": "2016-09-01T19:00:11.909780",
+ "bot_id": "skia-rpi-019",
+ "duration": 2455.3132059574127,
+ "created_ts": "2016-09-01T18:15:25.969600",
+ "try_number": "1",
+ "completed_ts": "2016-09-01T19:00:11.909780",
+ "started_ts": "2016-09-01T18:15:56.553860",
+ "kind": "swarming#taskItem",
+ "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/Td2w8F8-V172VTckcY_lxEnAzTs\""
+}
+];

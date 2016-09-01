@@ -1,0 +1,89 @@
+var requests=[{
+ "created_ts": "2016-09-01T18:15:25.969600",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "test_skia/Android/780354851f/Test-Android-GCC-AndroidOne-GPU-Mali400MP2-Arm7-Debug/4432",
+ "tags": [
+  "allow_milo:1",
+  "buildername:Test-Android-GCC-AndroidOne-GPU-Mali400MP2-Arm7-Debug",
+  "buildnumber:4432",
+  "data:780354851f47530e42295e6c19d0d9efea9ef792",
+  "device_type:sprout",
+  "master:client.skia.android",
+  "name:test_skia",
+  "os:Android",
+  "pool:Skia",
+  "priority:90",
+  "revision:0b629ec73210161a6ba869a44a3c4ffd5a27dab9",
+  "slavename:skiabot-linux-swarm-104",
+  "stepname:test_skia on Android",
+  "user:"
+ ],
+ "priority": "90",
+ "parent_task_id": "",
+ "user": "",
+ "expiration_secs": "72000",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "sprout",
+    "key": "device_type"
+   },
+   {
+    "value": "Android",
+    "key": "os"
+   },
+   {
+    "value": "Skia",
+    "key": "pool"
+   }
+  ],
+  "idempotent": false,
+  "cipd_input": {
+   "packages": [
+    {
+     "path": "skimage",
+     "version": "version:4",
+     "package_name": "skia/bots/skimage"
+    },
+    {
+     "path": "skp",
+     "version": "version:6",
+     "package_name": "skia/bots/skp"
+    },
+    {
+     "path": "svg",
+     "version": "version:1",
+     "package_name": "skia/bots/svg"
+    }
+   ],
+   "client_package": {
+    "version": "git_revision:26deefff659f87c8589a43046982f7a4900e83cc",
+    "package_name": "infra/tools/cipd/${platform}"
+   },
+   "server": "https://chrome-infra-packages.appspot.com"
+  },
+  "extra_args": [
+   "--workdir",
+   "../../..",
+   "swarm_test",
+   "buildername=Test-Android-GCC-AndroidOne-GPU-Mali400MP2-Arm7-Debug",
+   "mastername=client.skia.android",
+   "buildnumber=4432",
+   "slavename=skiabot-linux-swarm-104",
+   "reason=Triggered by Skia swarm_trigger Recipe",
+   "swarm_out_dir=${ISOLATED_OUTDIR}",
+   "revision=0b629ec73210161a6ba869a44a3c4ffd5a27dab9"
+  ],
+  "io_timeout_secs": "2400",
+  "execution_timeout_secs": "14400",
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "780354851f47530e42295e6c19d0d9efea9ef792"
+  },
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/pSYMwoaK2ZuSOJigtPAeglJXPXY\""
+}
+];
