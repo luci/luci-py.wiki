@@ -22,6 +22,7 @@ var requests=[{
  "parent_task_id": "",
  "user": "",
  "expiration_secs": "72000",
+ "service_account": "1234@example.com",
  "properties": {
   "dimensions": [
    {
@@ -85,5 +86,195 @@ var requests=[{
  },
  "kind": "swarming#taskItem",
  "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/pSYMwoaK2ZuSOJigtPAeglJXPXY\""
+},
+{
+ "created_ts": "2016-09-13T12:20:50.826310",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "views_unittests (with patch)/Mac-10.10/7952b27f12/mac_chromium_10.10_rel_ng/127611",
+ "tags": [
+  "buildername:mac_chromium_10.10_rel_ng",
+  "buildnumber:127611",
+  "cpu:x86-64",
+  "data:7952b27f12066d4fba6f5ce7ba08d49f483d559d",
+  "gpu:none",
+  "master:tryserver.chromium.mac",
+  "name:views_unittests",
+  "os:Mac-10.10",
+  "patch_project:chromium",
+  "pool:Chrome",
+  "priority:30",
+  "project:chromium",
+  "purpose:CQ",
+  "purpose:pre-commit",
+  "rietveld:https://codereview.chromium.org/2336153002/#ps1",
+  "slavename:build182-m4",
+  "stepname:views_unittests (with patch) on Mac-10.10",
+  "user:perezju@chromium.org"
+ ],
+ "priority": "30",
+ "parent_task_id": "",
+ "user": "perezju@chromium.org",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "x86-64",
+    "key": "cpu"
+   },
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Mac-10.10",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "7952b27f12066d4fba6f5ce7ba08d49f483d559d"
+  },
+  "extra_args": [
+   "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "execution_timeout_secs": "3600",
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/JcCFOkdETWsY3i59CRC-r0F4BZA\""
+},
+{
+ "created_ts": "2016-09-13T12:20:00.034720",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "telemetry_gpu_unittests (with patch)/Mac-10.10/502e450cbf/mac_chromium_10.10_rel_ng/127611",
+ "tags": [
+  "buildername:mac_chromium_10.10_rel_ng",
+  "buildnumber:127611",
+  "cpu:x86-64",
+  "data:502e450cbf616185e927ad4da05380895f840651",
+  "gpu:none",
+  "master:tryserver.chromium.mac",
+  "name:telemetry_gpu_unittests",
+  "os:Mac-10.10",
+  "patch_project:chromium",
+  "pool:Chrome",
+  "priority:30",
+  "project:chromium",
+  "purpose:CQ",
+  "purpose:pre-commit",
+  "rietveld:https://codereview.chromium.org/2336153002/#ps1",
+  "slavename:build182-m4",
+  "stepname:telemetry_gpu_unittests (with patch) on Mac-10.10",
+  "user:perezju@chromium.org"
+ ],
+ "priority": "30",
+ "parent_task_id": "",
+ "user": "perezju@chromium.org",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "x86-64",
+    "key": "cpu"
+   },
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Mac-10.10",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": false,
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "502e450cbf616185e927ad4da05380895f840651"
+  },
+  "extra_args": [
+   "--isolated-script-test-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "execution_timeout_secs": "3600",
+  "grace_period_secs": "30",
+  "secret_bytes": "<REDACTED>",
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/a6mA2rpVGGsJR41bIBB7D6ismNw\""
+},
+{
+ "created_ts": "2016-09-13T18:11:44.455620",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "url_unittests (with patch)/Ubuntu-12.04/f200e3b03a/linux_chromium_rel_ng/296772",
+ "tags": [
+  "buildername:linux_chromium_rel_ng",
+  "buildnumber:296772",
+  "cpu:x86-64",
+  "data:f200e3b03a8dd03aca687887dc95cff77d7210ca",
+  "gpu:none",
+  "master:tryserver.chromium.linux",
+  "name:url_unittests",
+  "os:Ubuntu-12.04",
+  "patch_project:chromium",
+  "pool:Chrome",
+  "priority:30",
+  "project:chromium",
+  "purpose:CQ",
+  "purpose:pre-commit",
+  "rietveld:https://codereview.chromium.org/2333353002/#ps40001",
+  "slavename:slave792-c4",
+  "stepname:url_unittests (with patch) on Ubuntu-12.04",
+  "user:bokan@chromium.org"
+ ],
+ "priority": "30",
+ "parent_task_id": "",
+ "user": "bokan@chromium.org",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "x86-64",
+    "key": "cpu"
+   },
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Ubuntu-12.04",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "f200e3b03a8dd03aca687887dc95cff77d7210ca"
+  },
+  "extra_args": [
+   "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "execution_timeout_secs": "3600",
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/46lSufw7tZLeXete6pCTpm6o4bA\""
 }
 ];
