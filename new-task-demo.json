@@ -1,0 +1,45 @@
+var newResponse = {
+ "request": {
+  "created_ts": "2016-09-21T12:05:52.426600",
+  "authenticated": "user:somebody@example.com",
+  "name": "whatever task (retry)",
+  "tags": [
+   "heartbeat:1",
+   "os:Mac",
+   "pool:default",
+   "priority:5",
+   "service_account:none",
+   "user:",
+   "user:kjlubick@google.com"
+  ],
+  "priority": "5",
+  "parent_task_id": "",
+  "user": "somebody@example.com",
+  "service_account": "none",
+  "expiration_secs": "600",
+  "properties": {
+   "dimensions": [
+    {
+     "value": "Mac",
+     "key": "os"
+    },
+    {
+     "value": "default",
+     "key": "pool"
+    }
+   ],
+   "idempotent": false,
+   "inputs_ref": {
+    "isolatedserver": "https://isolateserver-dev.appspot.com",
+    "namespace": "default-gzip",
+    "isolated": "3125a16ce5a88f551a6c89e8899a555ab37f8d25"
+   },
+   "io_timeout_secs": "1200",
+   "execution_timeout_secs": "3600",
+   "grace_period_secs": "30"
+  }
+ },
+ "task_id": "abcdef003",
+ "kind": "swarming#tasksItem",
+ "etag": "\"nZtp7Gv7iXSzHRucCHh_lIxPAvU/ZM1ezj1MRXzWkiVFy7MD30BVh8o\""
+};

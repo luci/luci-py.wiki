@@ -276,5 +276,397 @@ var requests=[{
  },
  "kind": "swarming#taskItem",
  "etag": "\"VUOtti0gMbV6zQIHYKG9EBHfFLk/46lSufw7tZLeXete6pCTpm6o4bA\""
+},
+{
+ "created_ts": "2016-09-15T15:13:26.149590",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "browser_tests (without patch)/Ubuntu-12.04/387e17903e/linux_chromium_rel_ng/298350:3:5",
+ "tags": [
+  "buildername:linux_chromium_rel_ng",
+  "buildnumber:298350",
+  "cpu:x86-64",
+  "data:387e17903e38334c7d3cf9708794e7682ab338c7",
+  "gpu:none",
+  "master:tryserver.chromium.linux",
+  "name:browser_tests",
+  "os:Ubuntu-12.04",
+  "patch_project:chromium",
+  "pool:Chrome",
+  "priority:30",
+  "project:chromium",
+  "purpose:CQ",
+  "purpose:pre-commit",
+  "rietveld:https://codereview.chromium.org/2334283004/#ps40001",
+  "service_account:none",
+  "slavename:slave851-c4",
+  "stepname:browser_tests (without patch) on Ubuntu-12.04",
+  "user:melandory@chromium.org"
+ ],
+ "priority": "30",
+ "parent_task_id": "",
+ "user": "melandory@chromium.org",
+ "service_account": "none",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "x86-64",
+    "key": "cpu"
+   },
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Ubuntu-12.04",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "387e17903e38334c7d3cf9708794e7682ab338c7"
+  },
+  "extra_args": [
+   "--gtest_filter=PluginsTest.Plugins",
+   "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "env": [
+   {
+    "value": "3",
+    "key": "GTEST_SHARD_INDEX"
+   },
+   {
+    "value": "5",
+    "key": "GTEST_TOTAL_SHARDS"
+   }
+  ],
+  "execution_timeout_secs": "3600",
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"BzZ6GY1GC-W_5GO6P8W8W0rI_U8/xXUVA5OAKIXuJcHG7qx4FvusvXs\""
+},
+{
+ "created_ts": "2016-09-15T14:18:06.945260",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "unit_tests (with patch)/Mac-10.10/d5754b7d9d/mac_chromium_10.10_rel_ng/128479",
+ "tags": [
+  "buildername:mac_chromium_10.10_rel_ng",
+  "buildnumber:128479",
+  "cpu:x86-64",
+  "data:d5754b7d9dd8f8fccd1202ec7b36e66681ecce3f",
+  "gpu:none",
+  "master:tryserver.chromium.mac",
+  "name:unit_tests",
+  "os:Mac-10.10",
+  "patch_project:chromium",
+  "pool:Chrome",
+  "priority:30",
+  "project:chromium",
+  "purpose:CQ",
+  "purpose:pre-commit",
+  "rietveld:https://codereview.chromium.org/2341673004/#ps40001",
+  "service_account:none",
+  "slavename:build181-m4",
+  "stepname:unit_tests (with patch) on Mac-10.10",
+  "user:peria@chromium.org"
+ ],
+ "priority": "30",
+ "parent_task_id": "",
+ "user": "peria@chromium.org",
+ "service_account": "none",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "x86-64",
+    "key": "cpu"
+   },
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Mac-10.10",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "d5754b7d9dd8f8fccd1202ec7b36e66681ecce3f"
+  },
+  "extra_args": [
+   "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "execution_timeout_secs": "3600",
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"BzZ6GY1GC-W_5GO6P8W8W0rI_U8/rWpQ8e5y9T8Ciie9yHkMFi96Beg\""
+},
+{
+ "created_ts": "2016-09-15T15:04:55.797770",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "mojo_public_bindings_unittests/Android/76c70a7254/Android Swarm Builder/7854",
+ "tags": [
+  "android_devices:6",
+  "buildername:Android Swarm Builder",
+  "buildnumber:7854",
+  "data:76c70a7254669145bb02b3a2e1be66ec356f8b2c",
+  "device_os:KTU84P",
+  "device_type:hammerhead",
+  "master:chromium.android",
+  "name:mojo_public_bindings_unittests",
+  "os:Android",
+  "pool:Chrome",
+  "priority:25",
+  "project:chromium",
+  "purpose:CI",
+  "purpose:post-commit",
+  "service_account:none",
+  "slavename:slave36-c1",
+  "stepname:mojo_public_bindings_unittests on Android",
+  "user:"
+ ],
+ "priority": "25",
+ "parent_task_id": "",
+ "user": "",
+ "service_account": "none",
+ "expiration_secs": "3600",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "6",
+    "key": "android_devices"
+   },
+   {
+    "value": "KTU84P",
+    "key": "device_os"
+   },
+   {
+    "value": "hammerhead",
+    "key": "device_type"
+   },
+   {
+    "value": "Android",
+    "key": "os"
+   },
+   {
+    "value": "Chrome",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "cipd_input": {
+   "packages": [
+    {
+     "path": "bin",
+     "version": "git_revision:3ff24775a900b675866fbcacf2a8f98a18b2a16a",
+     "package_name": "infra/tools/luci/logdog/butler/${platform}"
+    }
+   ],
+   "client_package": {
+    "version": "git_revision:26deefff659f87c8589a43046982f7a4900e83cc",
+    "package_name": "infra/tools/cipd/${platform}"
+   },
+   "server": "https://chrome-infra-packages.appspot.com"
+  },
+  "extra_args": [
+   "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json"
+  ],
+  "io_timeout_secs": "1200",
+  "execution_timeout_secs": "30",
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "76c70a7254669145bb02b3a2e1be66ec356f8b2c"
+  },
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"BzZ6GY1GC-W_5GO6P8W8W0rI_U8/KYm41YQDUr7sV6z5_qok6xJciBI\""
+},
+{
+ "created_ts": "2016-09-15T03:07:50.309220",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "compile_skia/Windows/fb79f055d1/Build-Win-MSVC-x86-Debug-Exceptions/10001",
+ "tags": [
+  "allow_milo:1",
+  "buildername:Build-Win-MSVC-x86-Debug-Exceptions",
+  "buildnumber:10001",
+  "data:fb79f055d1f4116cf1c7c8e22e0e679420cac98a",
+  "gpu:none",
+  "master:client.skia.compile",
+  "name:compile_skia",
+  "os:Windows",
+  "pool:Skia",
+  "priority:90",
+  "revision:14e7a602d0cae354417ea963940b092d298adf4d",
+  "slavename:skiabot-linux-swarm-003",
+  "stepname:compile_skia on Windows",
+  "user:"
+ ],
+ "priority": "90",
+ "parent_task_id": "",
+ "user": "",
+ "expiration_secs": "72000",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "none",
+    "key": "gpu"
+   },
+   {
+    "value": "Windows",
+    "key": "os"
+   },
+   {
+    "value": "Skia",
+    "key": "pool"
+   }
+  ],
+  "idempotent": true,
+  "cipd_input": {
+   "packages": [
+    {
+     "path": "t",
+     "version": "version:1",
+     "package_name": "skia/bots/win_toolchain"
+    }
+   ],
+   "client_package": {
+    "version": "git_revision:26deefff659f87c8589a43046982f7a4900e83cc",
+    "package_name": "infra/tools/cipd/${platform}"
+   },
+   "server": "https://chrome-infra-packages.appspot.com"
+  },
+  "extra_args": [
+   "--workdir",
+   "../../..",
+   "swarm_compile",
+   "buildername=Build-Win-MSVC-x86-Debug-Exceptions",
+   "mastername=client.skia.compile",
+   "buildnumber=1",
+   "slavename=skiabot-dummy-compile-slave",
+   "reason=Triggered by Skia swarm_trigger Recipe",
+   "swarm_out_dir=${ISOLATED_OUTDIR}",
+   "revision=14e7a602d0cae354417ea963940b092d298adf4d"
+  ],
+  "io_timeout_secs": "2400",
+  "execution_timeout_secs": "14400",
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "fb79f055d1f4116cf1c7c8e22e0e679420cac98a"
+  },
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"BzZ6GY1GC-W_5GO6P8W8W0rI_U8/eO_8OnVdompcBM4S4sHna7sD5iI\""
+},{
+ "created_ts": "2016-09-20T13:28:54.886100",
+ "authenticated": "bot:whitelisted-ip",
+ "name": "perf_skia/Android/0b48fc685a/Perf-Android-Clang-Nexus6p-CPU-Snapdragon810-arm64-Release-GN_Android/149",
+ "tags": [
+  "allow_milo:1",
+  "buildername:Perf-Android-Clang-Nexus6p-CPU-Snapdragon810-arm64-Release-GN_Android",
+  "buildnumber:149",
+  "data:0b48fc685a54b14c1cf16a767839ddd125f2f56e",
+  "device_type:angler",
+  "master:client.skia.android",
+  "name:perf_skia",
+  "os:Android",
+  "pool:Skia",
+  "priority:90",
+  "revision:16b15ddd4d33302fc459d0d1ee97658291d559b9",
+  "service_account:none",
+  "slavename:skiabot-linux-swarm-127",
+  "stepname:perf_skia on Android",
+  "user:"
+ ],
+ "priority": "90",
+ "parent_task_id": "",
+ "user": "",
+ "service_account": "none",
+ "expiration_secs": "72000",
+ "properties": {
+  "dimensions": [
+   {
+    "value": "angler",
+    "key": "device_type"
+   },
+   {
+    "value": "Android",
+    "key": "os"
+   },
+   {
+    "value": "Skia",
+    "key": "pool"
+   }
+  ],
+  "idempotent": false,
+  "cipd_input": {
+   "packages": [
+    {
+     "path": "skimage",
+     "version": "version:8",
+     "package_name": "skia/bots/skimage"
+    },
+    {
+     "path": "skp",
+     "version": "version:9",
+     "package_name": "skia/bots/skp"
+    },
+    {
+     "path": "svg",
+     "version": "version:3",
+     "package_name": "skia/bots/svg"
+    }
+   ],
+   "client_package": {
+    "version": "git_revision:26deefff659f87c8589a43046982f7a4900e83cc",
+    "package_name": "infra/tools/cipd/${platform}"
+   },
+   "server": "https://chrome-infra-packages.appspot.com"
+  },
+  "extra_args": [
+   "--workdir",
+   "../../..",
+   "swarm_perf",
+   "buildername=Perf-Android-Clang-Nexus6p-CPU-Snapdragon810-arm64-Release-GN_Android",
+   "mastername=client.skia.android",
+   "buildnumber=149",
+   "slavename=skiabot-linux-swarm-127",
+   "reason=Triggered by Skia swarm_trigger Recipe",
+   "swarm_out_dir=${ISOLATED_OUTDIR}",
+   "revision=16b15ddd4d33302fc459d0d1ee97658291d559b9"
+  ],
+  "io_timeout_secs": "2400",
+  "execution_timeout_secs": "14400",
+  "inputs_ref": {
+   "isolatedserver": "https://isolateserver.appspot.com",
+   "namespace": "default-gzip",
+   "isolated": "0b48fc685a54b14c1cf16a767839ddd125f2f56e"
+  },
+  "grace_period_secs": "30"
+ },
+ "kind": "swarming#taskItem",
+ "etag": "\"zPQQ4RChOE0VvLWxJU29zFKQKZQ/CsEerzHussDn6uV5wDLwOWWOROA\""
 }
+
+
 ];
