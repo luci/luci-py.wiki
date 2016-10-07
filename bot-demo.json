@@ -44,10 +44,12 @@ var bots = [{
  "is_dead": false,
  "quarantined": false,
  "state": "{\"audio\":null,\"bot_group_cfg_version\":\"hash:12f402fb3d7c64\",\"cores\":[\"4\"],\"cost_usd_hour\":0.15270219184027778,\"cpu\":[\"armv7l\",\"armv7l-32\"],\"cwd\":\"/b/s\",\"devices\":{\"HT4ADJT03339\":{\"battery\":{\"health\":2,\"level\":100,\"power\":[\"USB\"],\"status\":5,\"temperature\":245,\"voltage\":4347},\"build\":{\"board.platform\":\"tegra132\",\"build.fingerprint\":\"google/volantis/flounder:L/LRW77/1438570:userdebug/dev-keys\",\"build.id\":\"LRW77\",\"build.version.sdk\":\"21\",\"product.board\":\"flounder\",\"product.cpu.abi\":\"arm64-v8a\"},\"cpu\":{\"cur\":\"1020000\",\"governor\":\"interactive\"},\"disk\":{\"cache\":{\"free_mb\":242.59999999999999,\"size_mb\":248.0},\"data\":{\"free_mb\":23246.900000000001,\"size_mb\":26226.0},\"system\":{\"free_mb\":1620.5999999999999,\"size_mb\":2550.5}},\"imei\":\"Requires READ_PHONE_STATE: Neither user 2000 nor current process has android.permission.READ_PHONE_STATE.\",\"ip\":{},\"max_uid\":null,\"mem\":{\"avail\":824744,\"buffers\":4324,\"cached\":696996,\"free\":123424,\"total\":1777836,\"used\":953092},\"other_packages\":[\"com.htc.android.qxdm2sd\"],\"port_path\":\"1/16\",\"processes\":161,\"state\":\"available\",\"temp\":{\"CPU-therm\":32.5,\"GPU-therm\":29.0,\"MEM-therm\":27.5,\"PLL-therm\":32.5,\"battery\":24.5},\"uptime\":753.60000000000002}},\"disks\":{\"/b\":{\"free_mb\":9968.3999999999996,\"size_mb\":26836.900000000001},\"/boot\":{\"free_mb\":40.399999999999999,\"size_mb\":59.899999999999999},\"/home/chrome-bot\":{\"free_mb\":987.60000000000002,\"size_mb\":988.89999999999998},\"/tmp\":{\"free_mb\":974.60000000000002,\"size_mb\":975.89999999999998},\"/var\":{\"free_mb\":971.39999999999998,\"size_mb\":975.89999999999998}},\"gpu\":[\"none\"],\"hostname\":\"test-bot-001\",\"ip\":\"192.168.1.205\",\"locale\":\"Unknown\",\"machine_type\":[\"n1-highcpu-4\"],\"nb_files_in_temp\":7,\"periodic_reboot_secs\":43200,\"pid\":707,\"ram\":926,\"running_time\":654,\"sleep_streak\":17,\"started_ts\":1472241164,\"temp\":{\"thermal_zone0\":40.780000000000001},\"uptime\":21953,\"user\":\"chrome-bot\"}",
- "version": "7da49e298d6436077a2eeecc5aa5d67e0c462c65",
+ "version": "abcdoeraymeyouandme",
  "first_seen_ts": "2016-04-22T13:34:56.134500",
  "task_name": "perf_skia/Android/82f801ac94/Perf-Android-GCC-Nexus9-CPU-Denver-Arm64-Debug/230",
  "last_seen_ts": "2016-08-26T20:35:04.990120",
+ "lease_expiration_ts": "2017-08-26T20:35:04.990120",
+ "lease_id": "8g998sj4ji6983jg55j38y9fkj",
  "bot_id": "test-bot-001",
  "kind": "swarming#botItem",
  "etag": "\"Lp3tdFRN5ApBBbEUh2k5NDkZ5qc/5AKB739fmh7sDtYgGRlnd9F3GvM\""
@@ -178,5 +180,133 @@ var bots = [{
  "bot_id": "test-bot-003",
  "kind": "swarming#botItem",
  "etag": "\"9uV3MSId5G1JHdTRWJ-1mia23II/dS-b8sR_QBbQgixKIfPsIhtFURc\""
+},
+{
+ "authenticated_as": "bot:whitelisted-ip",
+ "dimensions": [
+  {
+   "value": [
+    "4"
+   ],
+   "key": "cores"
+  },
+  {
+   "value": [
+    "arm",
+    "arm-32",
+    "armv7l",
+    "armv7l-32"
+   ],
+   "key": "cpu"
+  },
+  {
+   "value": [
+    "none"
+   ],
+   "key": "gpu"
+  },
+  {
+   "value": [
+    "test-bot-004"
+   ],
+   "key": "id"
+  },
+  {
+   "value": [
+    "n1-highcpu-4"
+   ],
+   "key": "machine_type"
+  },
+  {
+   "value": [
+    "Android"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "Skia",
+    "default"
+   ],
+   "key": "pool"
+  }
+ ],
+ "task_id": "",
+ "external_ip": "172.23.215.237",
+ "is_dead": false,
+ "quarantined": true,
+ "state": "{\"bot_group_cfg_version\":\"hash:b823254b05c5cf\",\"error\":\"u'skia_reboot_time'\\nTraceback (most recent call last):\\n  File \\\"/b/s/swarming_bot.2.zip/bot_code/bot_main.py\\\", line 161, in get_state\\n    state = bot_config.get_state(botobj)\\n  File \\\"/b/s/swarming_bot.2.zip/config/bot_config.py\\\", line 818, in get_state\\n    if not state[u'skia_reboot_time']:\\nKeyError: u'skia_reboot_time'\\n\",\"quarantined\":true,\"sleep_streak\":99}",
+ "version": "ab862924180f4fad4e02a44afaae2e0a432fc4d1",
+ "first_seen_ts": "2016-09-22T12:04:35.482490",
+ "last_seen_ts": "2016-09-22T13:01:02.056620",
+ "bot_id": "test-bot-004",
+ "kind": "swarming#botItem",
+ "etag": "\"MMSQVL282HyoH1_rIQklymdIqvw/5IavLXblmXtHSKkG92-uA0CcIM4\""
+},
+{
+ "authenticated_as": "bot:whitelisted-ip",
+ "dimensions": [
+  {
+   "value": [
+    "16"
+   ],
+   "key": "cores"
+  },
+  {
+   "value": [
+    "x86",
+    "x86-64"
+   ],
+   "key": "cpu"
+  },
+  {
+   "value": [
+    "none"
+   ],
+   "key": "gpu"
+  },
+  {
+   "value": [
+    "test-bot-005"
+   ],
+   "key": "id"
+  },
+  {
+   "value": [
+    "n1-standard-16"
+   ],
+   "key": "machine_type"
+  },
+  {
+   "value": [
+    "Windows",
+    "Windows-2008ServerR2-SP1"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "Skia"
+   ],
+   "key": "pool"
+  },
+  {
+   "value": [
+    "us-central1-c"
+   ],
+   "key": "zone"
+  }
+ ],
+ "task_id": "",
+ "external_ip": "198.162.112.35",
+ "is_dead": false,
+ "quarantined": false,
+ "state": "{\"audio\":[],\"bot_group_cfg_version\":\"hash:12f402fb3d7c64\",\"cost_usd_hour\":1.4492538140190971,\"cpu\":\"Intel(R) Xeon(R) CPU @ 2.30GHz\",\"cwd\":\"c:\\\\b\\\\s\",\"cygwin\":[false],\"disks\":{\"c:\\\\\":{\"free_mb\":170680.89999999999,\"size_mb\":307198.0}},\"gpu\":[],\"hostname\":\"skia-vm-035.c.skia-buildbots.google.com.internal\",\"integrity\":[\"medium\"],\"ip\":\"10.240.0.104\",\"locale\":\"en_US.cp1252\",\"nb_files_in_temp\":1,\"periodic_reboot_secs\":43200,\"pid\":2500,\"ram\":61440,\"running_time\":35532,\"sleep_streak\":11,\"started_ts\":1475464592,\"uptime\":35553,\"user\":\"chrome-bot\"}",
+ "version": "02aa9441fa1d8aa587edf4bd4660d8817d4f2f4d",
+ "first_seen_ts": "2016-05-16T17:33:18.821100",
+ "last_seen_ts": "2016-10-03T13:08:45.832650",
+ "bot_id": "test-bot-005",
+ "kind": "swarming#botItem",
+ "etag": "\"uUtUP-BTh6FRaGg32Khwm1anFyY/oiNocw1mgGnd7GO0hX1LGvM0DzE\""
 }
 ];

@@ -26,7 +26,8 @@ var list = {
     "rietveld:https://codereview.chromium.org/2240883002/#ps40001",
     "slavename:vm1248-m4",
     "stepname:mash_unittests (with patch) on Windows-7-SP1",
-    "user:msramek@chromium.org"
+    "user:msramek@chromium.org",
+    "sk_revision:497630a2af7569d4c6c0f6df0b232f5e0196a8a5",
    ],
    "internal_failure": false,
    "bot_dimensions": [
