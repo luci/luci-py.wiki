@@ -27,7 +27,8 @@ var list = {
     "slavename:vm1248-m4",
     "stepname:mash_unittests (with patch) on Windows-7-SP1",
     "user:msramek@chromium.org",
-    "sk_revision:497630a2af7569d4c6c0f6df0b232f5e0196a8a5",
+    "source_revision:497630a2af7569d4c6c0f6df0b232f5e0196a8a5",
+    "source_repo:https://skia.googlesource.com/skia.git/+/%s",
    ],
    "internal_failure": false,
    "bot_dimensions": [
