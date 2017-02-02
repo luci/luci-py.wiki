@@ -643,6 +643,7 @@ var requests=[{
    },
    "server": "https://chrome-infra-packages.appspot.com"
   },
+  "command": ["kitchen${EXECUTABLE_SUFFIX}", "cook", "-recipe-engine-path", "recipes-py", "-python-path", "third_party", "-timestamps", "-repository", "https://chromium.googlesource.com/chromium/tools/build", "-revision", "", "-recipe", "run_presubmit", "-cache-dir", "cache", "-temp-dir", "tmp", "-properties", "{\"a\": \"b\", \"blamelist\": [\"nodir@chromium.org\"], \"buildername\": \"Infra Presubmit\", \"category\": \"git_cl_try\", \"dry_run\": \"true\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_issue\": 405708, \"patch_project\": \"infra/infra\", \"patch_ref\": \"refs/changes/08/405708/4\", \"patch_repository_url\": \"https://chromium.googlesource.com/infra/infra\", \"patch_set\": 4, \"patch_storage\": \"gerrit\", \"repo_name\": \"infra\", \"runhooks\": true, \"x\": \"y\"}", "-logdog-host", "luci-logdog-dev.appspot.com", "-logdog-project", "infra-experimental", "-logdog-tee", "-logdog-enable-annotee"],
   "extra_args": [
    "--workdir",
    "../../..",
@@ -666,7 +667,6 @@ var requests=[{
  },
  "kind": "swarming#taskItem",
  "etag": "\"zPQQ4RChOE0VvLWxJU29zFKQKZQ/CsEerzHussDn6uV5wDLwOWWOROA\""
-}
-
+},
 
 ];

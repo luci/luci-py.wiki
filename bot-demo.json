@@ -51,7 +51,7 @@ var bots = [{
  "lease_expiration_ts": "2017-08-26T20:35:04.990120",
  "lease_id": "8g998sj4ji6983jg55j38y9fkj",
  "bot_id": "test-bot-001",
- "kind": "swarming#botItem",
+ "kind": "swarming#botItem","deleted":false,
  "etag": "\"Lp3tdFRN5ApBBbEUh2k5NDkZ5qc/5AKB739fmh7sDtYgGRlnd9F3GvM\""
 },
 {
@@ -104,7 +104,7 @@ var bots = [{
  "first_seen_ts": "2016-05-26T12:06:16.753160",
  "last_seen_ts": "2016-08-30T19:45:44.316030",
  "bot_id": "test-bot-002",
- "kind": "swarming#botItem",
+ "kind": "swarming#botItem","deleted":false,
  "etag": "\"9uV3MSId5G1JHdTRWJ-1mia23II/09PjQmBKu5-Y1ysqQ0xJWydyTtA\""
 },
 {
@@ -178,7 +178,7 @@ var bots = [{
  "task_name": "webgl2_conformance_tests on Intel GPU on Mac/Mac-10.10/66980e7cf3/Mac 10.10 Release (Intel)/16406:8:15",
  "last_seen_ts": "2016-08-27T01:58:54.422250",
  "bot_id": "test-bot-003",
- "kind": "swarming#botItem",
+ "kind": "swarming#botItem","deleted":false,
  "etag": "\"9uV3MSId5G1JHdTRWJ-1mia23II/dS-b8sR_QBbQgixKIfPsIhtFURc\""
 },
 {
@@ -240,7 +240,7 @@ var bots = [{
  "first_seen_ts": "2016-09-22T12:04:35.482490",
  "last_seen_ts": "2016-09-22T13:01:02.056620",
  "bot_id": "test-bot-004",
- "kind": "swarming#botItem",
+ "kind": "swarming#botItem","deleted":false,
  "etag": "\"MMSQVL282HyoH1_rIQklymdIqvw/5IavLXblmXtHSKkG92-uA0CcIM4\""
 },
 {
@@ -306,7 +306,82 @@ var bots = [{
  "first_seen_ts": "2016-05-16T17:33:18.821100",
  "last_seen_ts": "2016-10-03T13:08:45.832650",
  "bot_id": "test-bot-005",
- "kind": "swarming#botItem",
+ "kind": "swarming#botItem","deleted":false,
  "etag": "\"uUtUP-BTh6FRaGg32Khwm1anFyY/oiNocw1mgGnd7GO0hX1LGvM0DzE\""
-}
+},
+{
+ "authenticated_as": "bot:test-bot-003.golo.chromium.org",
+ "dimensions": [
+  {
+   "value": [
+    "4"
+   ],
+   "key": "cores"
+  },
+  {
+   "value": [
+    "x86",
+    "x86-64"
+   ],
+   "key": "cpu"
+  },
+  {
+   "value": [
+    "8086",
+    "8086:0a2e"
+   ],
+   "key": "gpu"
+  },
+  {
+   "value": [
+    "0"
+   ],
+   "key": "hidpi"
+  },
+  {
+   "value": [
+    "test-bot-006"
+   ],
+   "key": "id"
+  },
+  {
+   "value": [
+    "n1-standard-4"
+   ],
+   "key": "machine_type"
+  },
+  {
+   "value": [
+    "Mac",
+    "Mac-10.10"
+   ],
+   "key": "os"
+  },
+  {
+   "value": [
+    "Chrome"
+   ],
+   "key": "pool"
+  },
+  {
+   "value": [
+    "7.0"
+   ],
+   "key": "xcode_version"
+  }
+ ],
+ "task_id": "30e275c3a6f0c611",
+ "external_ip": "74.125.248.84",
+ "is_dead": true,
+ "quarantined": false,
+ "state": "{\"audio\":[],\"bot_group_cfg_version\":\"hash:ae90cd0a173874\",\"cost_usd_hour\":0.4482928927951389,\"cpu\":\"Intel(R) Core(TM) i7-4578U CPU @ 3.00GHz\",\"cwd\":\"/b/s\",\"disks\":{\"/\":{\"free_mb\":152758.20000000001,\"size_mb\":238208.0}},\"gpu\":[\"Intel Iris\"],\"hostname\":\"test-bot-003.golo.chromium.org\",\"ip\":\"192.168.147.149\",\"locale\":\"Unknown\",\"model\":\"Macmini7,1\",\"nb_files_in_temp\":66,\"periodic_reboot_secs\":43200,\"pid\":266,\"ram\":16384,\"running_time\":24522,\"sleep_streak\":27,\"started_ts\":1472237277,\"uptime\":56801,\"user\":\"chrome-bot\",\"xcode\":{\"/Applications/Xcode7.0.app\":{\"build version\":\"7A220\",\"device support\":[\"6.0\",\"6.1\",\"7.0\",\"7.1\",\"8.0\",\"8.1\",\"8.2\",\"8.3\",\"8.4\",\"9.0 (13A340)\",\"9.2\"],\"version\":\"7.0\"}}}",
+ "version": "7da49e298d6436077a2eeecc5aa5d67e0c462c65",
+ "first_seen_ts": "2016-08-17T15:15:23.770010",
+ "task_name": "webgl2_conformance_tests on Intel GPU on Mac/Mac-10.10/66980e7cf3/Mac 10.10 Release (Intel)/16406:8:15",
+ "last_seen_ts": "2016-08-27T01:58:54.422250",
+ "bot_id": "test-bot-006",
+ "kind": "swarming#botItem",
+ "deleted": true,
+ "etag": "\"9uV3MSId5G1JHdTRWJ-1mia23II/dS-b8sR_QBbQgixKIfPsIhtFURc\""
+},
 ];

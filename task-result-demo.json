@@ -97,7 +97,7 @@ var results = [{
  "bot_id": "skia-rpi-019",
  "duration": 2455.3132059574127,
  "created_ts": "2016-09-01T18:15:25.969600",
- "try_number": "1",
+ "try_number": "2",
  "completed_ts": "2016-09-01T19:00:11.909780",
  "started_ts": "2016-09-01T18:15:56.553860",
  "kind": "swarming#taskItem",
